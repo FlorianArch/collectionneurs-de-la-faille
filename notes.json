@@ -1,0 +1,16 @@
+[
+ {
+  "v": "0.1.0",
+  "tag": "bêta",
+  "date": "2026-12-15",
+  "items": [
+   "Première version numérotée de l’appli, encore en bêta.",
+   "Cartes : affichage par défaut en 2 colonnes avec le nom et le prix.",
+   "Cartes : 13 cartes de Radiance sans type sont maintenant classées (sorts, unités, équipements) et apparaissent dans les filtres.",
+   "Collection : album par extension, cartes manquantes grisées, pages à faire glisser, recherche.",
+   "Decks : vitrine illustrée, onglets Cartes / Analyse / Achats ; le bandeau ne clignote plus.",
+   "Échanges : collection complète de chaque pote, propositions d’échange avec recherche, notifications dans la cloche, validation une fois les cartes échangées en vrai.",
+   "Notifications de nouvelle version avec lien vers la note de patch."
+  ]
+ }
+]

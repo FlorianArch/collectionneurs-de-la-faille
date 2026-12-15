@@ -2,7 +2,7 @@
 
 Ce fichier recense toutes les critiques et demandes de Florian sur l'appli.
 **À relire avant chaque modification, et à vérifier point par point avant chaque mise en ligne.**
-Toute nouvelle critique s'ajoute ici, dans la bonne rubrique, avec sa date.
+Les nouvelles critiques ne s'ajoutent ici qu'après accord de Florian (on lui demande à chaque fois), dans la bonne rubrique, avec la date.
 
 ## Principes généraux
 
