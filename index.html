@@ -27,15 +27,19 @@ svg.i{width:20px;height:20px;flex:none;fill:currentColor;vertical-align:-4px}
 header{background:var(--fond);border-bottom:1px solid var(--trait);position:sticky;top:0;z-index:5;transition:transform .18s ease}
 header.up{transform:translateY(-100%)}
 .hd{max-width:1240px;margin:auto;padding:var(--e2) var(--e3);display:flex;align-items:center;gap:var(--e2);min-height:56px}
-.hd h1{font-size:var(--t-sous-titre);color:var(--texte);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(min-width:600px){.hd h1{font-size:var(--t-titre)}}
+.hd h1{font-size:var(--t-titre);color:var(--texte);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd h1 .app{display:none}
+@media(min-width:700px){.hd h1 .app{display:inline}.hd h1 .scr{display:none}}
 #st{font-size:var(--t-legende);color:var(--texte-2)}#st:empty{display:none}
 .langs{display:flex;gap:var(--e1);flex:none}
 .langs button{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid transparent;border-radius:var(--rayon);padding:0}
 .langs button[aria-pressed=true]{border-color:var(--accent)}
 .langs svg{width:26px;height:18px;border-radius:var(--rayon-petit)}
-#acctbtn{flex:none;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
-#saisie[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-texte);font-weight:600}
+#acctbtn{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;color:var(--texte-2)}
+#acctbtn span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fond);color:var(--accent);font:600 var(--t-sous-titre)/1 var(--f-titre);border:1px solid var(--accent)}
+#acctbtn svg{width:26px;height:26px}
+#saisie{border-color:transparent;color:var(--texte)}
+#saisie[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-texte)}
 .cbar{max-width:1240px;margin:auto;padding:0 var(--e3) var(--e2);display:grid;gap:var(--e2)}
 .cbar .r{display:flex;gap:var(--e2);align-items:center}
 .cbar input{flex:1;font-size:16px;padding:var(--e2) var(--e3);border-radius:var(--rayon);border:1px solid var(--trait-fort);background:var(--surface);color:var(--texte);min-height:44px}
@@ -60,9 +64,9 @@ header.up{transform:translateY(-100%)}
 .tabbar small{font-size:var(--t-legende)}
 </style>
 <header id="hdr">
-  <div class="hd"><h1>Les collectionneurs de la faille</h1><span id="st" role="status"></span>
-    <button class="btn" id="saisie" aria-pressed="false" title="Toucher une carte ajoute un exemplaire">Saisie</button>
-    <button class="btn" id="acctbtn" hidden></button>
+  <div class="hd"><h1><span class="app">Les collectionneurs de la faille</span><span class="scr" id="scr">Cartes</span></h1><span id="st" role="status"></span>
+    <button class="ib" id="saisie" aria-pressed="false" aria-label="Ajout rapide" title="Ajout rapide"><svg class="i"><use href="#i-plus"/></svg></button>
+    <button id="acctbtn" hidden></button>
     <div class="langs" role="group" aria-label="Langue / Language">
       <button data-lang="fr" aria-pressed="true" title="Français" aria-label="Français"><svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg></button>
       <button data-lang="en" aria-pressed="false" title="English" aria-label="English"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg></button>
@@ -298,6 +302,7 @@ dialog::backdrop{background:var(--voile)}
 
 <!-- Icônes : Fluent UI System Icons (Microsoft, licence MIT) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M17.7542 13.9999C18.9962 13.9999 20.003 15.0068 20.003 16.2488V17.1673C20.003 17.7406 19.8238 18.2997 19.4905 18.7662C17.9446 20.9294 15.4203 22.0011 12.0005 22.0011C8.57997 22.0011 6.05698 20.9289 4.51483 18.7646C4.18295 18.2988 4.00439 17.7409 4.00439 17.1689V16.2488C4.00439 15.0068 5.01123 13.9999 6.25323 13.9999H17.7542ZM17.7542 15.4999H6.25323C5.83966 15.4999 5.50439 15.8352 5.50439 16.2488V17.1689C5.50439 17.4289 5.58556 17.6825 5.73642 17.8942C6.99329 19.6582 9.09766 20.5011 12.0005 20.5011C14.9037 20.5011 17.0099 19.6581 18.2701 17.8947C18.4216 17.6827 18.503 17.4285 18.503 17.1673V16.2488C18.503 15.8352 18.1678 15.4999 17.7542 15.4999ZM12.0005 2.00464C14.7619 2.00464 17.0005 4.24321 17.0005 7.00464C17.0005 9.76606 14.7619 12.0046 12.0005 12.0046C9.23906 12.0046 7.00049 9.76606 7.00049 7.00464C7.00049 4.24321 9.23906 2.00464 12.0005 2.00464ZM12.0005 3.50464C10.0675 3.50464 8.50049 5.07164 8.50049 7.00464C8.50049 8.93764 10.0675 10.5046 12.0005 10.5046C13.9335 10.5046 15.5005 8.93764 15.5005 7.00464C15.5005 5.07164 13.9335 3.50464 12.0005 3.50464Z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M3.75391 12.5H20.2458C20.66 12.5 20.9958 12.1642 20.9958 11.75C20.9958 11.3358 20.66 11 20.2458 11H3.75391C3.33969 11 3.00391 11.3358 3.00391 11.75C3.00391 12.1642 3.33969 12.5 3.75391 12.5Z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.39705 4.55379L4.46967 4.46967C4.73594 4.2034 5.1526 4.1792 5.44621 4.39705L5.53033 4.46967L12 10.939L18.4697 4.46967C18.7626 4.17678 19.2374 4.17678 19.5303 4.46967C19.8232 4.76256 19.8232 5.23744 19.5303 5.53033L13.061 12L19.5303 18.4697C19.7966 18.7359 19.8208 19.1526 19.6029 19.4462L19.5303 19.5303C19.2641 19.7966 18.8474 19.8208 18.5538 19.6029L18.4697 19.5303L12 13.061L5.53033 19.5303C5.23744 19.8232 4.76256 19.8232 4.46967 19.5303C4.17678 19.2374 4.17678 18.7626 4.46967 18.4697L10.939 12L4.46967 5.53033C4.2034 5.26406 4.1792 4.8474 4.39705 4.55379L4.46967 4.46967L4.39705 4.55379Z"/></symbol>
@@ -576,7 +581,9 @@ function saveDeck(){const d=curDeck;if(!d)return;d.at=Date.now();const id=d._id;
 function delDeck(id){delete decks[id];if(store)write('d'+id,()=>store.del('decks',id));else lsSave()}
 
 function refreshAll(){renderCards();renderColl();if(curDeck&&!$('#dedit').hidden)renderDeck();renderDeckList();updBar();renderAcct();if(location.hash==='#echanges')renderTrades()}
-function updBar(){const on=addMode&&curDeck&&location.hash==='#cartes';$('#deckbar').style.display=on?'block':'none';if(on){$('#dbn').textContent=curDeck.name||'';$('#dbc').textContent=mainN(curDeck)+NB+'/'+NB+'40'}}
+function updBar(){const dk=addMode&&curDeck&&location.hash==='#cartes';$('#deckbar').style.display=dk||saisie?'block':'none';
+  if(dk){$('#dbn').textContent=curDeck.name||'';$('#dbc').textContent=mainN(curDeck)+NB+'/'+NB+'40'}
+  else if(saisie){$('#dbn').textContent='Ajout rapide';$('#dbc').textContent='Touche une carte'}}
 
 /* compte et groupe */
 const CFG=window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&!/^REMPLACER/.test(window.FIREBASE_CONFIG.apiKey)?window.FIREBASE_CONFIG:null;
@@ -643,7 +650,9 @@ async function doImport(){const l=lsRead(),{S}=fb;const uid=user.uid;const ops=[
 
 function renderAcct(){const b=$('#acctbtn');if(!b)return;renderInvite();
   b.hidden=!CFG;if(!CFG)return;
-  b.textContent=user?(me.name||'Mon compte'):'Se connecter';
+  const nm=(me.name||user?.displayName||'').trim();
+  b.innerHTML=user&&nm?`<span>${esc([...nm][0].toUpperCase())}</span>`:ic('person');
+  b.setAttribute('aria-label',user?'Mon compte':'Se connecter');b.title=user?(nm||'Mon compte'):'Se connecter';
   const box=$('#acctb');if(!$('#acct').open)return;
   if(!user){box.innerHTML=`<h2>Connexion</h2><div style="display:flex;gap:var(--e2);flex-wrap:wrap"><button class="btn pri" id="gsign">Se connecter avec Google</button><button class="btn ter" data-close>Fermer</button></div>`;return}
   box.innerHTML=`<h2>Mon compte</h2>
@@ -721,7 +730,7 @@ $('#cq').addEventListener('input',()=>{cshown=48;later('cq',renderColl,150)});
 $('#newdeck').onclick=()=>{if(!ready)return toast(fr()?'Tes données se chargent encore':'Your data is still loading');const id=newId();decks[id]=blank();openDeck(id);saveDeck();renderDeckList();$('#dname').focus();$('#dname').select()};
 $('#dclose').onclick=()=>{curDeck=null;addMode=false;$('#dedit').hidden=true;$('#dhome').hidden=false;renderDeckList();updBar()};
 $('#daddc').onclick=()=>{addMode=true;saisie=false;$('#saisie').setAttribute('aria-pressed','false');location.hash='cartes'};
-$('#dbback').onclick=()=>{addMode=false;location.hash='decks'};
+$('#dbback').onclick=()=>{if(saisie&&!addMode){$('#saisie').click();return}addMode=false;location.hash='decks'};
 $('#dname').addEventListener('input',e=>{curDeck.name=e.target.value;saveDeck();renderDeckList()});
 $('#dleg').onchange=e=>{curDeck.leg=e.target.value;if(curDeck.champ&&!(BY[curDeck.champ].g||[]).includes(legTag(curDeck)))curDeck.champ='';saveDeck();renderDeck()};
 $('#dchamp').onchange=e=>{curDeck.champ=e.target.value;saveDeck();renderDeck()};
@@ -741,7 +750,7 @@ $('#acct').addEventListener('click',e=>{const t_=e.target;
 $('#acct').addEventListener('change',e=>{if(e.target.id==='meshare')setMe({shared:e.target.checked});if(e.target.id==='mename'){const v=e.target.value.trim();if(v)setMe({name:v})}});
 document.addEventListener('click',e=>{if(e.target.id==='gsign2')signIn();if(e.target.id==='shareon')setMe({shared:true});if(e.target.closest('[data-acct]')){$('#acct').showModal();renderAcct()}});
 
-$('#saisie').onclick=()=>{saisie=!saisie;$('#saisie').setAttribute('aria-pressed',saisie);if(saisie){F.sort='set';$('#sort').value='set'}renderCards();if(saisie)toast('Touche une carte pour l’ajouter')};
+$('#saisie').onclick=()=>{saisie=!saisie;$('#saisie').setAttribute('aria-pressed',saisie);if(saisie){F.sort='set';$('#sort').value='set'}updBar();renderCards()};
 $('#cols').onclick=()=>{cols2=!cols2;try{localStorage.setItem('rb-cols',cols2?'2':'3')}catch(e){}renderCards()};
 $('#filtbtn').onclick=()=>{const f=$('#filt');f.hidden=!f.hidden;$('#filtbtn').setAttribute('aria-expanded',!f.hidden)};
 let invHidden=false;try{invHidden=localStorage.getItem('rb-inv')==='1'}catch(e){}
@@ -754,6 +763,7 @@ document.addEventListener('input',e=>{if(e.target.id==='pq'){pq=e.target.value.t
 function route(){const v=(location.hash||'#cartes').slice(1);if($('#dlg').open)$('#dlg').close();const ok=['cartes','collection','decks','echanges','galerie'].includes(v)?v:'cartes';
   if(ok!=='cartes')addMode=false;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
+  $('#scr').textContent={cartes:'Cartes',collection:'Collection',decks:'Decks',echanges:'Échanges',galerie:'Galerie'}[ok];
   document.querySelectorAll('.tabbar a').forEach(a=>{const on=a.dataset.v===ok;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   $('#cbar').hidden=ok!=='cartes';$('#saisie').hidden=ok!=='cartes'||(addMode&&!!curDeck);if(ok!=='cartes'&&saisie){saisie=false;$('#saisie').setAttribute('aria-pressed','false')}$('#hdr').classList.remove('up');renderInvite();
   updBar();renderCards();if(ok==='collection')renderColl();if(ok==='decks'&&curDeck)renderDeck();if(ok==='echanges')renderTrades()}
