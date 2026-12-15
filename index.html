@@ -33,6 +33,7 @@ header.up{transform:translateY(-100%)}
 .hd h1 span:first-child{font-size:.5em;letter-spacing:.16em;color:var(--texte-2);margin-bottom:2px}
 @media(min-width:700px){.hd h1{font-size:32px}}
 #st{font-size:var(--t-legende);color:var(--texte-2)}#st:empty{display:none}
+@media(max-width:699px){.hd{flex-wrap:wrap}#st{order:9;flex-basis:100%;margin-top:calc(-1 * var(--e1))}}
 .langs{display:flex;gap:var(--e1);flex:none}
 .langs button{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid transparent;border-radius:var(--rayon);padding:0}
 .langs button[aria-pressed=true]{border-color:var(--accent)}
@@ -54,7 +55,7 @@ header.up{transform:translateY(-100%)}
 .ib[aria-pressed=true],.ib[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
 .ib b{position:absolute;top:-6px;right:-6px;background:var(--accent);color:var(--accent-texte);font-size:11px;line-height:1;padding:3px 5px;border-radius:var(--rayon-petit)}
 .doms{display:flex;justify-content:space-between;gap:var(--e1);align-items:center}
-.doms .dm{width:44px;height:44px;flex:none;border-radius:50%;border:3px solid var(--fond);outline:2px solid transparent;padding:0}
+.doms .dm{width:36px;height:36px;flex:none;border-radius:50%;border:3px solid var(--fond);outline:2px solid transparent;padding:0}
 .doms .dm[aria-pressed=true]{outline-color:var(--texte)}
 #deckbar{display:none;background:var(--accent-fond);border-top:1px solid var(--trait)}
 #deckbar div{max-width:1240px;margin:auto;padding:var(--e1) var(--e3);display:flex;gap:var(--e3);align-items:center}
@@ -94,6 +95,7 @@ header.up{transform:translateY(-100%)}
 
 <style>
 main{max-width:1240px;margin:auto;padding:var(--e3) var(--e3) calc(var(--e8) + 40px)}
+body[data-v=collection] main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .view{display:none}.view.on{display:block}
 .btn{background:none;border:1px solid var(--trait-fort);border-radius:var(--rayon);padding:var(--e2) var(--e4);min-height:44px;display:inline-flex;align-items:center;gap:var(--e2);text-decoration:none;color:var(--texte)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-texte);font-weight:600}
@@ -173,34 +175,89 @@ th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
 .jauge u{display:block;height:100%;background:var(--accent)}
 .jauge em{font-style:normal;font-variant-numeric:tabular-nums;width:3.2em;text-align:right;color:var(--texte-2);font-size:var(--t-legende)}
 .note{font-size:var(--t-legende);color:var(--texte-3);margin-top:var(--e2)}
+.mut{color:var(--texte-2);font-size:var(--t-legende)}
+.alb-h{display:flex;align-items:center;gap:var(--e3);justify-content:space-between}
+.setpick{position:relative;display:inline-flex;align-items:center;gap:var(--e2);min-height:44px;font:600 var(--t-titre)/1.1 var(--f-titre);color:var(--texte);cursor:pointer}
+.setpick svg{transform:rotate(-90deg);color:var(--accent)}
+.setpick select{position:absolute;inset:0;opacity:0;width:100%;font-size:16px;cursor:pointer}
+.alb-bar{height:4px;background:var(--surface-2);border-radius:var(--rayon-petit);overflow:hidden;margin:var(--e1) 0 var(--e3)}
+.alb-bar i{display:block;height:100%;background:var(--accent)}
+.alb-f .mut{white-space:nowrap}
+.alb-f{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);margin-bottom:var(--e3)}
+.seg{display:flex;border:1px solid var(--trait-fort);border-radius:var(--rayon)}
+.seg button{background:none;border:0;padding:0 var(--e3);min-height:36px;color:var(--texte-2);font-size:var(--t-legende)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-texte);font-weight:600}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(var(--ac,4),minmax(0,1fr));gap:6px;align-content:start;padding-right:1px}
+.page .k .tag{right:3px;bottom:3px;padding:3px 5px}
+.alb-n{display:flex;align-items:center;justify-content:center;gap:var(--e4);margin-top:var(--e3)}
+.alb-n .ib{border-color:transparent}.alb-n .ib:disabled{opacity:.3}
 </style>
 <section class="view" id="v-collection">
-  <div class="sec">
-    <p class="resume" id="cres1"></p>
-    <h2 data-t="col.prog"></h2>
-    <table><thead><tr><th data-t="col.set"></th><th class="r" data-t="col.owned"></th><th class="r" data-t="col.total"></th><th style="width:40%" data-t="col.base"></th></tr></thead><tbody id="cbars"></tbody></table>
+  <div class="alb-h">
+    <label class="setpick"><span id="asetl"></span><svg class="i" aria-hidden="true"><use href="#i-left"/></svg><select id="aset" aria-label="Extension"></select></label>
+    <span class="num mut" id="aprog"></span>
   </div>
-  <div class="sec">
-    <h2 data-t="col.mine"></h2>
-    <label class="lbl" style="margin-bottom:var(--e4);max-width:480px"><span data-t="col.search"></span><input id="cq" type="search" autocomplete="off"></label>
-    <div class="clist" id="cres"></div>
-    <div class="more"><button class="btn" id="cmore" data-t="c.more"></button></div>
-  </div>
+  <div class="alb-bar"><i id="abar"></i></div>
+  <div class="alb-f"><div class="seg" id="afilt" role="group" aria-label="Afficher"><button data-af="all" aria-pressed="true">Toutes</button><button data-af="own" aria-pressed="false">Possédées</button><button data-af="miss" aria-pressed="false">Manquantes</button></div><span class="num mut" id="atot"></span></div>
+  <div class="pages" id="pages"></div>
+  <div class="alb-n"><button class="ib" id="aprev" aria-label="Page précédente"><svg class="i"><use href="#i-left"/></svg></button><span class="num mut" id="apage"></span><button class="ib" id="anext" aria-label="Page suivante"><svg class="i" style="transform:scaleX(-1)"><use href="#i-left"/></svg></button></div>
 </section>
 
 <style>
-.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--e3)}
-.dk{background:var(--surface);border:1px solid var(--trait);border-left:4px solid var(--dc,var(--trait-fort));border-radius:var(--rayon);padding:var(--e3) var(--e4);cursor:pointer;display:grid;gap:var(--e1);text-align:left}
-.dk b{font:700 var(--t-titre)/1.1 var(--f-titre)}
-.dk span{font-size:var(--t-legende);color:var(--texte-2)}
-.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:var(--e6);align-items:start}
-@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}}
-.acts{display:flex;gap:var(--e2);flex-wrap:wrap;margin-bottom:var(--e5);align-items:center}
+.acts{display:flex;gap:var(--e2);flex-wrap:wrap;margin-bottom:var(--e4);align-items:center}
 .acts .sp{flex:1}
-.form{display:grid;gap:var(--e3);margin-bottom:var(--e6)}
-.dsec{margin-bottom:var(--e6)}
-.dsec h3,.side h3{font-size:var(--t-titre);display:flex;justify-content:space-between;align-items:baseline;gap:var(--e2);padding-bottom:var(--e2);border-bottom:1px solid var(--trait-fort)}
-.dsec h3 small,.side h3 small{font:500 var(--t-courant) var(--f-texte);color:var(--texte-2);font-variant-numeric:tabular-nums}
+.art{position:relative;overflow:hidden;background:var(--surface-2)}
+.art .vis{position:absolute;left:0;top:-12%;width:100%;pointer-events:none}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.dlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2)}
+@media(min-width:700px){.dlist{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--e3)}}
+.dk{background:var(--surface);border:1px solid var(--trait);border-radius:var(--rayon);padding:0;cursor:pointer;display:grid;text-align:left;overflow:hidden;color:var(--texte)}
+.dk .art{aspect-ratio:16/10}
+.dk .bd{padding:var(--e2) var(--e3) var(--e3);display:grid;gap:2px}
+.dk b{font:600 var(--t-sous-titre)/1.2 var(--f-titre);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk span{font-size:var(--t-legende);color:var(--texte-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk .alb-bar{margin:var(--e1) 0 0}
+.dban{position:relative;margin:calc(-1 * var(--e3)) calc(-1 * var(--e3)) var(--e3)}
+.dban .art{aspect-ratio:16/8;max-height:300px;width:100%}
+.dban .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--voile),transparent 35%,transparent 45%,var(--fond))}
+.dban .ib{position:absolute;top:var(--e2);background:var(--voile);border-color:transparent;color:var(--texte);z-index:2}
+.dban .dbk{left:var(--e3)}
+.dmenu{position:absolute;top:var(--e2);right:var(--e3);z-index:3}
+.dmenu summary{list-style:none}.dban .dmenu .ib{position:relative;top:0}.dmenu summary::-webkit-details-marker{display:none}
+.dmenu>div{position:absolute;right:0;top:48px;background:var(--surface);border:1px solid var(--trait-fort);border-radius:var(--rayon);display:grid;min-width:200px}
+.dmenu>div button{background:none;border:0;text-align:left;padding:var(--e3) var(--e4);min-height:44px;color:var(--texte)}
+.dmenu>div button.dgr{color:var(--erreur)}
+.dttl{position:absolute;left:var(--e3);right:var(--e3);bottom:var(--e2);display:grid;z-index:2}
+.dttl input{background:none;border:0;border-bottom:1px solid transparent;padding:0;font:600 var(--t-titre)/1.2 var(--f-titre);color:var(--texte);border-radius:var(--rayon);width:100%}
+.dttl input:focus{border-bottom-color:var(--accent);outline:none}
+.dttl span{font-size:var(--t-legende);color:var(--texte-2)}
+.dtabs{margin-bottom:var(--e3)}.dtabs button{flex:1;min-height:40px;font-size:var(--t-courant)}
+.dsel{display:grid;grid-template-columns:1fr 1fr;gap:var(--e2);margin-bottom:var(--e3)}
+.dsel select{font-size:16px;padding:0 var(--e2);border-radius:var(--rayon);border:1px solid var(--trait-fort);background:var(--surface);color:var(--texte);min-height:44px;width:100%}
+.chips{display:flex;gap:var(--e2);overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--e3)) var(--e3);padding:0 var(--e3)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:none;border:1px solid var(--trait-fort);border-radius:var(--rayon);padding:0 var(--e3);min-height:36px;color:var(--texte-2);font-size:var(--t-legende);font-variant-numeric:tabular-nums}
+.chips button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-fond)}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(min-width:520px){.dgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
+.dgrid .dq{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;background:var(--voile);height:30px}
+.dgrid .dq button{background:none;border:0;width:30px;height:30px;display:grid;place-items:center;color:var(--texte);padding:0}
+.dgrid .dq svg{width:16px;height:16px}
+.dgrid .dq output{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.dgrid .ms,.dgrid .chp{position:absolute;left:3px;top:3px;font-size:11px;line-height:1;padding:3px 5px;border-radius:var(--rayon-petit);background:var(--fond);pointer-events:none}
+.dgrid .ms{color:var(--alerte);border:1px solid var(--alerte)}
+.dgrid .chp{color:var(--accent);border:1px solid var(--accent)}
+.dgrid .vd{grid-column:1/-1}
+.dpan h3{font-size:var(--t-sous-titre);display:flex;justify-content:space-between;align-items:baseline;gap:var(--e2);padding-bottom:var(--e2);border-bottom:1px solid var(--trait-fort);margin-top:var(--e4)}
+.dpan h3 small{font:500 var(--t-legende) var(--f-texte);color:var(--texte-2);font-variant-numeric:tabular-nums}
+.dfoot{position:fixed;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));z-index:5;background:var(--fond);border-top:1px solid var(--trait)}
+.dfoot>div{max-width:1240px;margin:auto;padding:var(--e2) var(--e3);display:flex;align-items:center;gap:var(--e3)}
+.dfoot b{font:600 var(--t-sous-titre) var(--f-titre);font-variant-numeric:tabular-nums}
+.dfoot .lk{flex:1;background:none;border:0;text-align:left;padding:0;min-height:44px;font-size:var(--t-legende);display:flex;align-items:center;gap:var(--e1)}
+.dfoot .lk.ok{color:var(--ok)}.dfoot .lk.ko{color:var(--alerte)}
+body[data-v=decks] main{padding-bottom:calc(var(--e8) + 110px)}
 .row{display:flex;align-items:center;gap:var(--e3);padding:var(--e1) 0;border-bottom:1px solid var(--trait);min-height:48px}
 .row .c{width:24px;text-align:center;font:700 var(--t-sous-titre) var(--f-titre);color:var(--texte-2);font-variant-numeric:tabular-nums;flex:none}
 .row .n{flex:1;cursor:pointer;background:none;border:0;padding:var(--e1) 0;text-align:left;display:grid}
@@ -224,28 +281,26 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
 </style>
 <section class="view" id="v-decks">
   <div id="dhome">
-    <div class="acts"><h2 style="font-size:var(--t-titre)" class="sp" data-t="d.mine"></h2><button class="btn pri" id="newdeck"><svg class="i"><use href="#i-plus"/></svg><span data-t="d.new"></span></button></div>
+    <div class="acts"><h2 style="font-size:var(--t-titre)" class="sp" data-t="d.mine"></h2><button class="btn pri" id="newdeck"><svg class="i"><use href="#i-plus"/></svg>Nouveau</button></div>
     <div class="dlist" id="dlist"></div>
   </div>
   <div id="dedit" hidden>
-    <div class="acts"><button class="btn ter" id="dclose"><svg class="i"><use href="#i-left"/></svg><span data-t="d.mine"></span></button><span class="sp"></span><button class="btn pri" id="daddc"><svg class="i"><use href="#i-plus"/></svg><span data-t="d.add"></span></button><button class="btn" id="dexp" data-t="d.export"></button><button class="btn dgr" id="ddel" data-t="d.del"></button></div>
-    <div id="dconf"></div>
-    <div class="ed">
-      <div>
-        <div class="form">
-          <label class="lbl"><span data-t="d.name"></span><input id="dname" maxlength="60"></label>
-          <label class="lbl"><span data-t="d.legend"></span><select id="dleg"></select></label>
-          <label class="lbl"><span data-t="d.champ"></span><select id="dchamp"></select></label>
-        </div>
-        <div id="dsecs"></div>
-      </div>
-      <div class="side">
-        <div><h3 data-t="d.valid"></h3><div class="chk" id="dchk"></div></div>
-        <div><h3><span data-t="d.curve"></span> <small id="davg"></small></h3><div class="courbe" id="dcurve"></div></div>
-        <div><h3><span data-t="d.buy"></span> <small id="dmissn"></small></h3><div id="dmiss"></div></div>
-        <div id="dexpbox" hidden><h3 data-t="d.list"></h3><textarea id="dexpt" readonly style="margin-top:var(--e3)"></textarea><button class="btn" id="dcopy" style="margin-top:var(--e2)" data-t="d.copy"></button></div>
-      </div>
+    <div class="dban"><div id="dart"></div>
+      <button class="ib dbk" id="dclose" aria-label="Mes decks"><svg class="i"><use href="#i-left"/></svg></button>
+      <details class="dmenu" id="dmenu"><summary class="ib" aria-label="Plus d’actions"><svg class="i"><use href="#i-more"/></svg></summary><div><button id="dexp">Copier la liste du deck</button><button class="dgr" id="ddel">Supprimer le deck</button></div></details>
+      <div class="dttl"><input id="dname" maxlength="60" aria-label="Nom du deck"><span id="dsub"></span></div>
     </div>
+    <div id="dconf"></div>
+    <div class="seg dtabs" id="dtabs" role="group"><button data-dt="cartes" aria-pressed="true">Cartes</button><button data-dt="analyse" aria-pressed="false">Analyse</button><button data-dt="achats" aria-pressed="false">Achats<span id="dmissc"></span></button></div>
+    <div id="dt-cartes">
+      <div class="dsel"><select id="dleg" aria-label="Légende"></select><select id="dchamp" aria-label="Champion choisi"></select></div>
+      <div class="chips" id="dsecc"></div>
+      <div class="dgrid" id="dsecs"></div>
+    </div>
+    <div id="dt-analyse" class="dpan" hidden><h3 data-t="d.valid"></h3><div class="chk" id="dchk"></div><h3><span data-t="d.curve"></span> <small id="davg"></small></h3><div class="courbe" id="dcurve"></div></div>
+    <div id="dt-achats" class="dpan" hidden><h3><span data-t="d.buy"></span> <small id="dmissn"></small></h3><div id="dmiss"></div>
+      <div id="dexpbox" hidden><h3 data-t="d.list"></h3><textarea id="dexpt" readonly style="margin-top:var(--e3)"></textarea><button class="btn" id="dcopy" style="margin-top:var(--e2)" data-t="d.copy"></button></div></div>
+    <div class="dfoot"><div><b id="dcount" class="num"></b><button class="lk" id="dlegal"></button><button class="btn pri" id="daddc"><svg class="i"><use href="#i-plus"/></svg>Ajouter</button></div></div>
   </div>
 </section>
 
@@ -279,7 +334,7 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
   </div>
 </section>
 </main>
-<footer style="max-width:1240px;margin:auto;padding:0 var(--e4) var(--e6);font-size:var(--t-legende);color:var(--texte-3)">Cartes et visuels : Riot Games. Prix : Cardmarket.</footer>
+<footer id="foot" style="max-width:1240px;margin:auto;padding:0 var(--e4) var(--e6);font-size:var(--t-legende);color:var(--texte-3)">Cartes et visuels : Riot Games. Prix : Cardmarket.</footer>
 
 <style>
 dialog{border:1px solid var(--trait-fort);padding:0;overflow:hidden;border-radius:var(--rayon);background:var(--surface);color:var(--texte);width:min(880px,96vw);max-height:92vh}
@@ -309,6 +364,7 @@ dialog::backdrop{background:var(--voile)}
 <!-- Icônes : Fluent UI System Icons (Microsoft, licence MIT) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-person" viewBox="0 0 24 24"><path d="M17.7542 13.9999C18.9962 13.9999 20.003 15.0068 20.003 16.2488V17.1673C20.003 17.7406 19.8238 18.2997 19.4905 18.7662C17.9446 20.9294 15.4203 22.0011 12.0005 22.0011C8.57997 22.0011 6.05698 20.9289 4.51483 18.7646C4.18295 18.2988 4.00439 17.7409 4.00439 17.1689V16.2488C4.00439 15.0068 5.01123 13.9999 6.25323 13.9999H17.7542ZM17.7542 15.4999H6.25323C5.83966 15.4999 5.50439 15.8352 5.50439 16.2488V17.1689C5.50439 17.4289 5.58556 17.6825 5.73642 17.8942C6.99329 19.6582 9.09766 20.5011 12.0005 20.5011C14.9037 20.5011 17.0099 19.6581 18.2701 17.8947C18.4216 17.6827 18.503 17.4285 18.503 17.1673V16.2488C18.503 15.8352 18.1678 15.4999 17.7542 15.4999ZM12.0005 2.00464C14.7619 2.00464 17.0005 4.24321 17.0005 7.00464C17.0005 9.76606 14.7619 12.0046 12.0005 12.0046C9.23906 12.0046 7.00049 9.76606 7.00049 7.00464C7.00049 4.24321 9.23906 2.00464 12.0005 2.00464ZM12.0005 3.50464C10.0675 3.50464 8.50049 5.07164 8.50049 7.00464C8.50049 8.93764 10.0675 10.5046 12.0005 10.5046C13.9335 10.5046 15.5005 8.93764 15.5005 7.00464C15.5005 5.07164 13.9335 3.50464 12.0005 3.50464Z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M7.75 12C7.75 12.9665 6.9665 13.75 6 13.75C5.0335 13.75 4.25 12.9665 4.25 12C4.25 11.0335 5.0335 10.25 6 10.25C6.9665 10.25 7.75 11.0335 7.75 12ZM13.75 12C13.75 12.9665 12.9665 13.75 12 13.75C11.0335 13.75 10.25 12.9665 10.25 12C10.25 11.0335 11.0335 10.25 12 10.25C12.9665 10.25 13.75 11.0335 13.75 12ZM18 13.75C18.9665 13.75 19.75 12.9665 19.75 12C19.75 11.0335 18.9665 10.25 18 10.25C17.0335 10.25 16.25 11.0335 16.25 12C16.25 12.9665 17.0335 13.75 18 13.75Z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M3.75391 12.5H20.2458C20.66 12.5 20.9958 12.1642 20.9958 11.75C20.9958 11.3358 20.66 11 20.2458 11H3.75391C3.33969 11 3.00391 11.3358 3.00391 11.75C3.00391 12.1642 3.33969 12.5 3.75391 12.5Z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.39705 4.55379L4.46967 4.46967C4.73594 4.2034 5.1526 4.1792 5.44621 4.39705L5.53033 4.46967L12 10.939L18.4697 4.46967C18.7626 4.17678 19.2374 4.17678 19.5303 4.46967C19.8232 4.76256 19.8232 5.23744 19.5303 5.53033L13.061 12L19.5303 18.4697C19.7966 18.7359 19.8208 19.1526 19.6029 19.4462L19.5303 19.5303C19.2641 19.7966 18.8474 19.8208 18.5538 19.6029L18.4697 19.5303L12 13.061L5.53033 19.5303C5.23744 19.8232 4.76256 19.8232 4.46967 19.5303C4.17678 19.2374 4.17678 18.7626 4.46967 18.4697L10.939 12L4.46967 5.53033C4.2034 5.26406 4.1792 4.8474 4.39705 4.55379L4.46967 4.46967L4.39705 4.55379Z"/></symbol>
@@ -462,17 +518,37 @@ new IntersectionObserver(es=>{if(es[0].isIntersecting&&location.hash!=='#collect
 /* mise à jour d'une seule carte sans tout redessiner */
 function patchTile(id){const el=document.querySelector(`#res .k[data-id="${id}"]`);if(!el)return;const c=BY[id];const d=document.createElement('div');d.innerHTML=tile(c);const nw=d.firstElementChild;const v=el.querySelector('.vis'),nv=nw.querySelector('.vis');if(v&&v.style.background){nv.setAttribute('style',v.getAttribute('style'))}el.replaceWith(nw);lazy()}
 /* ---------- collection ---------- */
+let aSet='OGN',aF='all',aGeom='';
+function albGeom(){const w=Math.min(innerWidth,1240)-24,top=$('#pages').getBoundingClientRect().top+scrollY,av=innerHeight-top-64-($('.tabbar').offsetHeight||72);
+  const fit=cols=>{const ch=(w-(cols-1)*6)/cols*1039/744;return Math.max(2,Math.floor((av+6)/(ch+6)))};
+  let cols=w<520?4:w<900?6:8,rows=fit(cols);if(rows<3&&cols===4){cols=5;rows=fit(5)}return {cols,rows}}
 function renderColl(){if(!CARDS.length)return;
   const ids=Object.keys(coll).filter(id=>BY[id]&&coll[id]>0);
   const tot=ids.reduce((a,i)=>a+coll[i],0);
   const val=ids.reduce((a,i)=>a+(price(BY[i])||0)*coll[i],0);
   $('#ncol').textContent=tot||'';
-  $('#cres1').innerHTML=tot?`<b>${tot}</b> ${tot>1?'cartes':'carte'}, <b>${ids.length}</b> ${ids.length>1?'différentes':'différente'}, cote estimée <b>${eur(Math.round(val*100)/100)}</b>`:'';
-  $('#cbars').innerHTML=Object.entries(lb().S).map(([k,v])=>{const all=CARDS.filter(c=>c.set===k&&!c.v);const h=all.filter(c=>own(c.i)).length;const p=all.length?Math.round(h/all.length*100):0;return `<tr><td>${v}</td><td class="r">${h}</td><td class="r">${all.length}</td><td><div class="jauge"><i><u style="width:${p}%"></u></i><em>${p}${NB}%</em></div></td></tr>`}).join('');
-  const q=$('#cq').value.trim().toLowerCase();
-  const list=CARDS.filter(c=>own(c.i)&&(!q||srch(c).includes(q)));
-  $('#cres').innerHTML=list.length?list.slice(0,cshown).map(crow).join(''):(ids.length?`<div class="vide">${fr()?'Aucune carte de ta collection ne correspond.':'No card in your collection matches.'}</div>`:`<div class="vide">${fr()?'Ta collection est vide.':'Your collection is empty. Add the cards you own with the + button under each card.'}<a class="btn pri" href="#cartes">${fr()?'Ajouter des cartes':'Add cards'}</a></div>`);
-  $('#cmore').hidden=list.length<=cshown;lazy()}
+  if(location.hash!=='#collection')return;
+  const S=lb().S;
+  $('#aset').innerHTML=Object.entries(S).map(([k,v])=>{const all=CARDS.filter(c=>c.set===k&&!c.v);const h=all.filter(c=>own(c.i)).length;return `<option value="${k}"${k===aSet?' selected':''}>${v} (${h}/${all.length})</option>`}).join('');
+  const base=CARDS.filter(c=>c.set===aSet&&!c.v),h=base.filter(c=>own(c.i)).length,pc=base.length?Math.round(h/base.length*100):0;
+  $('#asetl').textContent=S[aSet];$('#aprog').textContent=`${h}${NB}/${NB}${base.length} · ${pc}${NB}%`;$('#abar').style.width=pc+'%';
+  $('#atot').textContent=tot?`${tot} ${tot>1?'cartes':'carte'} · ${Math.round(val).toLocaleString('fr-FR')}${NB}€`:'';
+  document.querySelectorAll('#afilt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.af===aF));
+  const list=aF==='own'?CARDS.filter(c=>c.set===aSet&&own(c.i)):aF==='miss'?base.filter(c=>!own(c.i)):base;
+  const {cols,rows}=albGeom(),per=cols*rows,np=Math.max(1,Math.ceil(list.length/per));
+  const pg=$('#pages'),keep=pg.scrollLeft,sig=aSet+aF+cols+rows;
+  pg.style.setProperty('--ac',cols);
+  const card=c=>{const q=own(c.i);return `<article class="k${q?'':' no'}" data-id="${c.i}"><div class="im"><button class="vis" data-open="${c.i}" data-bg="${bg(c)}" aria-label="${esc(disp(c))}${q?', '+q:''}"></button>${q?`<b class="tag">${q}</b>`:''}</div></article>`};
+  pg.innerHTML=list.length?Array.from({length:np},(_,p)=>`<div class="page">${list.slice(p*per,(p+1)*per).map(card).join('')}</div>`).join(''):`<div class="page" style="display:block"><div class="vide">${aF==='miss'?'Extension complète.':aF==='own'?'Aucune carte de cette extension.':''}${aF==='own'?'<a class="btn pri" href="#cartes">Ajouter des cartes</a>':''}</div></div>`;
+  pg.scrollLeft=sig===aGeom?keep:0;aGeom=sig;pageNav();lazy()}
+function pageNav(){const pg=$('#pages'),n=pg.children.length,i=Math.round(pg.scrollLeft/(pg.clientWidth||1));
+  $('#apage').textContent=n>1?`Page ${i+1}${NB}/${NB}${n}`:'';$('#aprev').disabled=i<=0;$('#anext').disabled=i>=n-1;$('#aprev').hidden=$('#anext').hidden=n<2}
+$('#pages').addEventListener('scroll',()=>later('pn',pageNav,60),{passive:true});
+$('#aprev').onclick=()=>{const pg=$('#pages');pg.scrollBy({left:-pg.clientWidth,behavior:'smooth'})};
+$('#anext').onclick=()=>{const pg=$('#pages');pg.scrollBy({left:pg.clientWidth,behavior:'smooth'})};
+$('#aset').onchange=e=>{aSet=e.target.value;renderColl()};
+$('#afilt').onclick=e=>{const b=e.target.closest('[data-af]');if(!b)return;aF=b.dataset.af;renderColl()};
+addEventListener('resize',()=>later('alb',()=>{if(location.hash==='#collection')renderColl()},200));
 
 /* ---------- decks ---------- */
 function dqty(id){if(!curDeck)return 0;const c=BY[id];return ((curDeck[sec(c)]||{})[id]||0)+(id===curDeck.champ?1:0)}
@@ -482,14 +558,21 @@ const blank=()=>({name:fr()?'Nouveau deck':'New deck',leg:'',champ:'',main:{},ru
 const mainN=d=>count(d.main)+(d.champ?1:0);
 const sizes=d=>fr()?`${mainN(d)}${NB}/${NB}40 cartes, ${count(d.runes)}${NB}/${NB}12 runes, ${count(d.bf)}${NB}/${NB}3 champs`:`${mainN(d)}/40 cards, ${count(d.runes)}/12 runes, ${count(d.bf)}/3 battlefields`;
 
+/* illustration d'une légende : splash du champion (Data Dragon de Riot), sinon le haut de la carte, sans déformation */
+const DD={'Jarvan IV':'JarvanIV',"K'Sante":'KSante',"Kai'Sa":'Kaisa',"Kha'Zix":'Khazix',LeBlanc:'Leblanc','Lee Sin':'LeeSin','Master Yi':'MasterYi','Miss Fortune':'MissFortune',"Rek'Sai":'RekSai','Renata Glasc':'Renata'};
+const NOTCH=new Set(['Yordle','Dog','Shurima','Noxus','Demacia','Ionia','Piltover','Zaun','Bilgewater','Freljord','Targon','Ixtal','Void','Shadow Isles','Bandle City']);
+function art(l){if(!l)return '<div class="art"></div>';const ch=(l.g||[]).find(g=>!NOTCH.has(g));const k=ch?(DD[ch]||ch.replace(/[^A-Za-z]/g,'')):'';
+  return `<div class="art"><i class="vis" style="background:${bg(l)};background-size:1000% 1000%"></i>${k?`<img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${k}_0.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`}
 function renderDeckList(){
   const list=Object.entries(decks).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
   $('#ndk').textContent=list.length||'';
-  $('#dlist').innerHTML=list.length?list.map(([id,d])=>{const l=BY[d.leg];const ld=l?l.d.filter(x=>x!=='colorless'):[];return `<button class="dk" data-deck="${esc(id)}" style="--dc:${ld.length?dc(ld[0]):'var(--trait-fort)'}"><b>${esc(d.name||'')}</b><span>${l?esc((l.g||[''])[0]+', '+nm(l)):(fr()?'Légende à choisir':'No legend yet')}</span><span class="num">${sizes(d)}</span></button>`}).join(''):`<div class="vide">${fr()?'Tu n’as pas encore de deck.':'You have no deck yet.'}</div>`}
+  $('#dlist').innerHTML=list.length?list.map(([id,d])=>{const l=BY[d.leg];const ld=l?l.d.filter(x=>x!=='colorless'):[];const n=mainN(d);return `<button class="dk" data-deck="${esc(id)}">${art(l)}<div class="bd"><b>${esc(d.name||'')}</b><span class="num">${l?esc((l.g||[''])[0])+' · ':''}${n}${NB}/${NB}40</span><div class="alb-bar"><i style="width:${Math.min(100,n/40*100)}%"></i></div></div></button>`}).join(''):`<div class="vide">${fr()?'Tu n’as pas encore de deck.':'You have no deck yet.'}</div>`}
 
 function fillLegends(){const legs=CARDS.filter(c=>c.t==='legend'&&!c.v).sort((a,b)=>((a.g||[''])[0]).localeCompare((b.g||[''])[0]));
   $('#dleg').innerHTML=`<option value="">${fr()?'Choisir une légende':'Choose a legend'}</option>`+legs.map(c=>`<option value="${c.i}">${esc((c.g||['?'])[0]+', '+nm(c))} (${c.d.map(d=>lb().D[d]||d).join(fr()?' et ':' and ')})</option>`).join('')}
-function openDeck(id){curDeck=decks[id];curDeck._id=id;$('#dhome').hidden=true;$('#dedit').hidden=false;$('#dexpbox').hidden=true;$('#dconf').innerHTML='';
+let dTab='cartes',dSec='main',dFails=0;
+function setDTab(t_){dTab=t_;document.querySelectorAll('#dtabs [data-dt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dt===t_));['cartes','analyse','achats'].forEach(k=>$('#dt-'+k).hidden=k!==t_)}
+function openDeck(id){curDeck=decks[id];curDeck._id=id;$('#dhome').hidden=true;$('#dedit').hidden=false;$('#dexpbox').hidden=true;$('#dconf').innerHTML='';$('#dmenu').open=false;dSec='main';setDTab('cartes');scrollTo(0,0);
   $('#dname').value=curDeck.name||'';renderDeck()}
 
 function needOf(k){const d=curDeck;let n=0;for(const s of ['main','runes','bf','side'])for(const[i,q]of Object.entries(d[s]||{}))if(BY[i]&&key(BY[i])===k)n+=q;if(d.champ&&BY[d.champ]&&key(BY[d.champ])===k)n++;return n}
@@ -500,14 +583,17 @@ function renderDeck(){const d=curDeck;if(!d)return;
   const champs=CARDS.filter(c=>c.t==='unit'&&(c.st||[]).includes('champion')&&!c.v&&tag&&(c.g||[]).includes(tag));
   $('#dchamp').innerHTML=`<option value="">${tag?(fr()?'Choisir un champion':'Choose a champion'):(fr()?'Choisis d’abord une légende':'Choose a legend first')}</option>`+champs.map(c=>`<option value="${c.i}">${esc(disp(c))}, ${fr()?'coût':'cost'} ${c.e} (${esc(c.c)})</option>`).join('');
   $('#dchamp').value=d.champ||'';$('#dchamp').disabled=!tag;
-  const S=fr()?[['main','Deck principal',40],['runes','Runes',12],['bf','Champs de bataille',3],['side','Réserve',null]]:[['main','Main deck',40],['runes','Runes',12],['bf','Battlefields',3],['side','Sideboard',null]];
-  $('#dsecs').innerHTML=S.map(([s,l,n])=>{let ids=Object.keys(d[s]||{}).filter(i=>BY[i]);
-    if(s==='main'&&d.champ&&BY[d.champ]&&!ids.includes(d.champ))ids.push(d.champ);
-    ids.sort((a,b)=>(a===d.champ?-1:b===d.champ?1:0)||(BY[a].e??99)-(BY[b].e??99)||disp(BY[a]).localeCompare(disp(BY[b])));
-    const tot=s==='main'?mainN(d):count(d[s]);
-    return `<div class="dsec"><h3>${l}<small>${tot}${n?NB+'/'+NB+n:''}</small></h3>${ids.length?ids.map(i=>{const c=BY[i];const isCh=s==='main'&&i===d.champ;const qq=((d[s]||{})[i]||0)+(isCh?1:0);const miss=Math.max(0,needOf(key(c))-ownName(key(c)));
-      return `<div class="row" data-id="${i}"><span class="c">${c.e??''}</span><button class="n" data-open="${i}">${esc(nm(c))}<small>${esc(sb(c)||lb().T[c.t])}${isCh?`<span class="tag">, ${fr()?'champion choisi':'chosen champion'}</span>`:''}</small></button>${miss&&c.t!=='rune'?`<span class="miss"><i class="dot"></i>${fr()?miss+' à avoir':miss+' missing'}</span>`:''}<div class="qty"><button data-dq="-1" data-s="${s}" aria-label="-">${ic('minus')}</button><output>${qq}</output><button data-dq="1" data-s="${s}" aria-label="+">${ic('plus')}</button></div></div>`}).join(''):`<div class="vd">${s==='side'?(fr()?'Vide.':'Empty.'):(fr()?'Vide.':'Empty.')}</div>`}</div>`}).join('');
-  checks();curve();missing()}
+  const l=BY[d.leg];$('#dart').innerHTML=art(l);$('#dsub').textContent=l?disp(l):(fr()?'Choisis une légende':'Choose a legend');
+  const S=[['main','Principal',40],['runes','Runes',12],['bf','Champs',3],['side','Réserve',null]];
+  $('#dsecc').innerHTML=S.map(([s_,lab,n])=>{const tot=s_==='main'?mainN(d):count(d[s_]);return `<button data-ds="${s_}" aria-pressed="${s_===dSec}">${lab} ${tot}${n?NB+'/'+NB+n:''}</button>`}).join('');
+  let ids=Object.keys(d[dSec]||{}).filter(i=>BY[i]);
+  if(dSec==='main'&&d.champ&&BY[d.champ]&&!ids.includes(d.champ))ids.push(d.champ);
+  ids.sort((a,b)=>(a===d.champ?-1:b===d.champ?1:0)||(BY[a].e??99)-(BY[b].e??99)||disp(BY[a]).localeCompare(disp(BY[b])));
+  $('#dsecs').innerHTML=ids.length?ids.map(i=>{const c=BY[i];const isCh=dSec==='main'&&i===d.champ;const qq=((d[dSec]||{})[i]||0)+(isCh?1:0);const miss=c.t==='rune'?0:Math.max(0,needOf(key(c))-ownName(key(c)));
+    return `<article class="k" data-id="${i}"><div class="im"><button class="vis" data-open="${i}" data-bg="${bg(c)}" aria-label="${esc(disp(c))}, ${qq}"></button>${isCh?'<i class="chp">Champion</i>':miss?`<i class="ms">manque ${miss}</i>`:''}<div class="dq"><button data-dq="-1" data-s="${dSec}" aria-label="Retirer un ${esc(nm(c))}">${ic('minus')}</button><output>${qq}</output><button data-dq="1" data-s="${dSec}" aria-label="Ajouter un ${esc(nm(c))}">${ic('plus')}</button></div></div></article>`}).join(''):`<div class="vd">${fr()?'Vide. Touche « Ajouter » pour choisir des cartes.':'Empty.'}</div>`;
+  $('#dcount').textContent=mainN(d)+NB+'/'+NB+'40';
+  checks();curve();missing();lazy();
+  $('#dlegal').className='lk '+(dFails?'ko':'ok');$('#dlegal').innerHTML=dFails?`${ic('x')}${dFails} ${dFails>1?'règles':'règle'} à régler`:`${ic('check')}Deck valide`}
 
 function checks(){const d=curDeck,ld=legDomains(d),tag=legTag(d),out=[],F_=fr();
   const main=Object.entries(d.main||{}).filter(([i])=>BY[i]);const mn=mainN(d);const c_=F_?NB+':':':';
@@ -523,6 +609,7 @@ function checks(){const d=curDeck,ld=legDomains(d),tag=legTag(d),out=[],F_=fr();
   const rN=count(d.runes);out.push([rN===12,F_?`Runes${c_} ${rN} sur 12`:`Runes${c_} ${rN} of 12`]);
   const bf=Object.keys(d.bf||{}).filter(i=>BY[i]);const bfN=count(d.bf);const bfOk=bfN===3&&new Set(bf.map(i=>BY[i].n)).size===3;
   out.push([bfOk,F_?`Champs de bataille${c_} ${bfN} sur 3, tous différents`:`Battlefields${c_} ${bfN} of 3, all different`]);
+  dFails=out.filter(x=>!x[0]).length;
   $('#dchk').innerHTML=out.map(([ok,x])=>`<div><span class="${ok?'y':'n'}" aria-label="${ok?'OK':'!'}">${ic(ok?'check':'x')}</span><span>${esc(x)}</span></div>`).join('')}
 
 function curve(){const d=curDeck,b=Array(8).fill(0);let s=0,n=0;
@@ -535,6 +622,7 @@ function missing(){const d=curDeck,seen=new Set(),rows=[];let tot=0,cost=0;
   const ids=[...(d.champ?[d.champ]:[]),...Object.keys(d.main||{}),...Object.keys(d.bf||{})];
   for(const i of ids){const c=BY[i];if(!c)continue;const k=key(c);if(seen.has(k))continue;seen.add(k);const m=Math.max(0,needOf(k)-ownName(k));
     if(m){tot+=m;const p=price(c);if(p)cost+=p*m;rows.push(`<div class="row"><span class="c">${m}</span><button class="n" data-open="${i}">${esc(nm(c))}<small>${esc(c.c)}</small></button>${p!=null?`<span class="pr">${eur(p)}</span>`:''}<a class="btn ter" href="${esc(cmUrl(c,fr()))}" target="_blank" rel="noopener" aria-label="Cardmarket">${ic('ext')}</a></div>`)}}
+  $('#dmissc').textContent=tot?' '+tot:'';
   $('#dmissn').textContent=tot?cnt(tot,'carte','cartes','card','cards')+(cost?(fr()?', env. ':', about ')+eur(Math.round(cost*100)/100):''):'';
   $('#dmiss').innerHTML=rows.join('')||`<div class="vd">${fr()?'Tu possèdes toutes les cartes de ce deck, runes non comprises.':'You own every card of this deck, runes excluded.'}</div>`}
 
@@ -731,18 +819,19 @@ document.addEventListener('click',e=>{
 });
 $('#q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();shown=48;later('q',renderCards,150)});
 $('#sort').onchange=e=>{F.sort=e.target.value;renderCards()};
-$('#cmore').onclick=()=>{cshown+=48;renderColl()};
-$('#cq').addEventListener('input',()=>{cshown=48;later('cq',renderColl,150)});
 $('#newdeck').onclick=()=>{if(!ready)return toast(fr()?'Tes données se chargent encore':'Your data is still loading');const id=newId();decks[id]=blank();openDeck(id);saveDeck();renderDeckList();$('#dname').focus();$('#dname').select()};
 $('#dclose').onclick=()=>{curDeck=null;addMode=false;$('#dedit').hidden=true;$('#dhome').hidden=false;renderDeckList();updBar()};
 $('#daddc').onclick=()=>{addMode=true;saisie=false;$('#saisie').setAttribute('aria-pressed','false');location.hash='cartes'};
 $('#dbback').onclick=()=>{if(saisie&&!addMode){$('#saisie').click();return}addMode=false;location.hash='decks'};
 $('#dname').addEventListener('input',e=>{curDeck.name=e.target.value;saveDeck();renderDeckList()});
-$('#dleg').onchange=e=>{curDeck.leg=e.target.value;if(curDeck.champ&&!(BY[curDeck.champ].g||[]).includes(legTag(curDeck)))curDeck.champ='';saveDeck();renderDeck()};
+$('#dleg').onchange=e=>{curDeck.leg=e.target.value;renderDeckList();if(curDeck.champ&&!(BY[curDeck.champ].g||[]).includes(legTag(curDeck)))curDeck.champ='';saveDeck();renderDeck()};
 $('#dchamp').onchange=e=>{curDeck.champ=e.target.value;saveDeck();renderDeck()};
-$('#dexp').onclick=()=>{$('#dexpt').value=exportText();$('#dexpbox').hidden=false;$('#dexpt').scrollIntoView({block:'nearest'})};
+$('#dexp').onclick=()=>{$('#dmenu').open=false;$('#dexpt').value=exportText();$('#dexpbox').hidden=false;setDTab('achats');$('#dexpt').scrollIntoView({block:'center'})};
+$('#dtabs').onclick=e=>{const b=e.target.closest('[data-dt]');if(b)setDTab(b.dataset.dt)};
+$('#dsecc').onclick=e=>{const b=e.target.closest('[data-ds]');if(b){dSec=b.dataset.ds;renderDeck()}};
+$('#dlegal').onclick=()=>setDTab('analyse');
 $('#dcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#dexpt').value);toast(fr()?'Liste copiée':'List copied')}catch(e){$('#dexpt').select();toast(fr()?'Liste sélectionnée, copie-la':'List selected, copy it')}};
-$('#ddel').onclick=()=>{const F_=fr(),nmD=esc(curDeck.name||'');$('#dconf').innerHTML=`<div class="conf"><span>${F_?`Supprimer «${NB}${nmD}${NB}»${NB}?`:`Delete “${nmD}”?`}</span><button class="btn dgr" id="ddel2">${F_?'Supprimer le deck':'Delete the deck'}</button><button class="btn ter" id="ddel0">${F_?'Annuler':'Cancel'}</button></div>`;
+$('#ddel').onclick=()=>{$('#dmenu').open=false;const F_=fr(),nmD=esc(curDeck.name||'');$('#dconf').innerHTML=`<div class="conf"><span>${F_?`Supprimer «${NB}${nmD}${NB}»${NB}?`:`Delete “${nmD}”?`}</span><button class="btn dgr" id="ddel2">${F_?'Supprimer le deck':'Delete the deck'}</button><button class="btn ter" id="ddel0">${F_?'Annuler':'Cancel'}</button></div>`;
   $('#ddel2').onclick=()=>{delDeck(curDeck._id);$('#dclose').click();toast(F_?'Deck supprimé':'Deck deleted')};$('#ddel0').onclick=()=>{$('#dconf').innerHTML=''}};
 
 
@@ -767,10 +856,10 @@ $('#invgo').onclick=()=>signIn();$('#invx').onclick=()=>{invHidden=true;try{loca
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pote]');if(b){potes=b.dataset.pote;pq='';renderTrades();scrollTo(0,0);return}if(e.target.closest('#poteback')){potes=null;renderTrades();scrollTo(0,0)}});
 document.addEventListener('input',e=>{if(e.target.id==='pq'){pq=e.target.value.trim().toLowerCase();later('pq',()=>{const pos=e.target.selectionStart;renderTrades();const i=$('#pq');if(i){i.focus();i.setSelectionRange(pos,pos)}},200)}});
 function route(){const v=(location.hash||'#cartes').slice(1);if($('#dlg').open)$('#dlg').close();const ok=['cartes','collection','decks','echanges','galerie'].includes(v)?v:'cartes';
-  if(ok!=='cartes')addMode=false;
+  if(ok!=='cartes')addMode=false;document.body.dataset.v=ok;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('.tabbar a').forEach(a=>{const on=a.dataset.v===ok;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  $('#cbar').hidden=ok!=='cartes';$('#saisie').hidden=ok!=='cartes'||(addMode&&!!curDeck);if(ok!=='cartes'&&saisie){saisie=false;$('#saisie').setAttribute('aria-pressed','false')}$('#hdr').classList.remove('up');renderInvite();
+  $('#cbar').hidden=ok!=='cartes';$('#foot').hidden=ok==='collection';$('#saisie').hidden=ok!=='cartes'||(addMode&&!!curDeck);if(ok!=='cartes'&&saisie){saisie=false;$('#saisie').setAttribute('aria-pressed','false')}$('#hdr').classList.remove('up');renderInvite();
   updBar();renderCards();if(ok==='collection')renderColl();if(ok==='decks'&&curDeck)renderDeck();if(ok==='echanges')renderTrades()}
 addEventListener('hashchange',route);
 $('#galsw').innerHTML='<h3>Couleurs</h3><div class="rowb">'+'fond surface surface-2 trait trait-fort texte texte-2 texte-3 accent accent-fond ok alerte erreur info'.split(' ').map(v=>`<span class="badge"><i class="dot" style="background:var(--${v})"></i>${v}</span>`).join('')+'</div>';
