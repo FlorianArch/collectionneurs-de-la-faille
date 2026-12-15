@@ -887,6 +887,8 @@ function renderTrades(){const box=$('#trades');if(!box)return;
     <div class="seg vseg" role="group"><button data-pv="coll" aria-pressed="${pView==='coll'}">${ic('lib')}Sa collection</button><button data-pv="ech" aria-pressed="${pView==='ech'}">${ic('swap')}Échanger</button></div>
     ${pView==='coll'?albMarkup('p'):`<div class="seg vseg" id="xseg" role="group"></div>${albMarkup('x')}<div class="dfoot"><div><span class="lk" id="xsum"></span><button class="btn ter" id="xclear">${ic('del')}Vider</button><button class="btn pri" id="xsend">${ic('send')}Envoyer</button></div></div>`}`}
   if(pView==='coll'){const q=id=>f.coll[id]||0,n=Object.values(f.coll).reduce((a,b)=>a+b,0);
+    /* en changeant de pote, ouvrir une extension où il a des cartes */
+    const st=ALB.p||(ALB.p={set:'OGN',f:'his',sig:'',left:0});if(st.pote!==potes){st.pote=potes;const per={};Object.keys(f.coll).forEach(i=>{if(BY[i])per[BY[i].set]=(per[BY[i].set]||0)+f.coll[i]});if(!per[st.set]){const best=Object.entries(per).sort((a,b)=>b[1]-a[1])[0];if(best)st.set=best[0]}}
     drawAlbum('p',{qty:q,tot:n?`${n} ${n>1?'cartes':'carte'}`:'',
       filters:[['his','Ses cartes',c=>q(c.i)],['new','Nouvelles',c=>q(c.i)&&!ownName(key(c))]],
       empty:{his:'Aucune carte de cette extension.',new:'Rien de nouveau pour toi ici.'},
