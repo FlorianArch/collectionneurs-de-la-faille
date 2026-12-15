@@ -253,7 +253,8 @@ th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
 .dfoot b{font:600 var(--t-sous-titre) var(--f-titre);font-variant-numeric:tabular-nums}
 .dfoot .lk{flex:1;background:none;border:0;text-align:left;padding:0;min-height:44px;font-size:var(--t-legende);display:flex;align-items:center;gap:var(--e1)}
 .dfoot .lk.ok{color:var(--ok)}.dfoot .lk.ko{color:var(--alerte)}
-body[data-v=echanges] main{padding-bottom:calc(var(--e8) + 110px)}
+body[data-v=echanges] main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body[data-v=echanges][data-pv=ech] main{padding-bottom:calc(134px + env(safe-area-inset-bottom))}
 body[data-v=decks] main{padding-bottom:calc(var(--e8) + 110px)}
 .row{display:flex;align-items:center;gap:var(--e3);padding:var(--e1) 0;border-bottom:1px solid var(--trait);min-height:48px}
 .row .c{width:24px;text-align:center;font:700 var(--t-sous-titre) var(--f-titre);color:var(--texte-2);font-variant-numeric:tabular-nums;flex:none}
@@ -817,7 +818,7 @@ function renderTrades(){const box=$('#trades');if(!box)return;
   const share=me.shared?'':'<div class="conf" style="border-color:var(--trait-fort)"><span style="flex:1">Ta collection n’est pas partagée : tes potes ne peuvent pas te proposer d’échange.</span><button class="btn" id="shareon">Partager</button></div>';
   if(!F_.length){box.innerHTML=share+'<div class="vide">Personne d’autre ne partage sa collection pour l’instant.</div>';return}
   if(!potes||!friends[potes])potes=F_[0][0];
-  const f=friends[potes],d=draft(potes),nG=sumQ(d.get),nD=sumQ(d.give);
+  const f=friends[potes],d=draft(potes),nG=sumQ(d.get),nD=sumQ(d.give);document.body.dataset.pv=pView;
   if(!box.querySelector('.pals')||box.dataset.k!==potes+pView+F_.length+!!me.shared){box.dataset.k=potes+pView+F_.length+!!me.shared;
     box.innerHTML=`${share}<div class="pals" role="group" aria-label="Mes potes">${F_.map(([id,x])=>`<button data-pote="${esc(id)}" aria-pressed="${id===potes}"><span class="av">${initial(x.name)}</span>${esc(x.name)}</button>`).join('')}</div>
     <div class="seg vseg" role="group"><button data-pv="coll" aria-pressed="${pView==='coll'}">Sa collection</button><button data-pv="ech" aria-pressed="${pView==='ech'}">Proposer un échange</button></div>
