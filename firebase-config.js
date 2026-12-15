@@ -2,7 +2,8 @@
 // Ces valeurs ne sont pas secrètes : la sécurité vient des règles (firestore.rules).
 window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyDIHsIquvqk7OnfggQYI05pdckvpYjGeus",
-  authDomain: "collectionneurs-de-la-faille.firebaseapp.com",
+  // Sur Firebase Hosting, la connexion passe par le même domaine que le site (plus fiable sur Safari).
+  authDomain: /\.(web\.app|firebaseapp\.com)$/.test(location.hostname) ? location.hostname : "collectionneurs-de-la-faille.firebaseapp.com",
   projectId: "collectionneurs-de-la-faille",
   storageBucket: "collectionneurs-de-la-faille.firebasestorage.app",
   messagingSenderId: "808216483031",
