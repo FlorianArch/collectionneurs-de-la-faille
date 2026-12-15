@@ -31,7 +31,8 @@ service cloud.firestore {
     }
 
     // Propositions d'échange entre deux membres.
-    // L'auteur (from) crée la proposition ; le destinataire (to) l'accepte ou la refuse ;
+    // L'auteur (from) crée la proposition ; le destinataire (to) l'accepte, la refuse ou y répond
+    // par une contre-proposition (nouvelle proposition dans l'autre sens, l'ancienne passe à « countered ») ;
     // l'auteur peut l'annuler tant qu'elle est en attente. Une fois acceptée, chacun valide
     // (appliedFrom / appliedTo) quand les cartes ont été échangées en vrai. Chacun ne marque que ses propres
     // champs « vu » et « appliqué ». Le contenu (cartes, personnes) ne change jamais.
@@ -54,7 +55,7 @@ service cloud.firestore {
         (resource.data.to == request.auth.uid
           && changes().hasOnly(['status', 'seenTo', 'seenFrom', 'appliedTo', 'upd'])
           && (request.resource.data.appliedTo == resource.data.appliedTo || (resource.data.status == 'accepted' && request.resource.data.appliedTo == true))
-          && (sameStatus() || (resource.data.status == 'pending' && request.resource.data.status in ['accepted', 'declined'])))
+          && (sameStatus() || (resource.data.status == 'pending' && request.resource.data.status in ['accepted', 'declined', 'countered'])))
         ||
         (resource.data.from == request.auth.uid
           && changes().hasOnly(['status', 'seenFrom', 'seenTo', 'appliedFrom', 'upd'])

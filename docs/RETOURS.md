@@ -12,6 +12,7 @@ Les nouvelles critiques ne s'ajoutent ici qu'après accord de Florian (on lui de
 - **Disposition naturelle.** Les éléments doivent être alignés et harmonieux (mêmes hauteurs, mêmes fonds, mêmes bordures pour les contrôles d'une même rangée). *(15/12/2026)*
 - **Rien ne doit être coupé ni dépasser** : ni texte tronqué, ni élément qui passe sous un bandeau. *(15/12/2026)*
 - **Les images ne doivent jamais être étirées ou déformées.** *(15/12/2026)*
+- **Rien ne doit clignoter quand on appuie sur un bouton.** *(15/12/2026)*
 - Entièrement gratuit (offre Firebase Spark), en français, nom de Florian absent de l'adresse. Style de référence : STYLE_UI.md de Lumea, aux couleurs de Riftbound. *(déc. 2026)*
 - Vérifier sur téléphone (320 à 430 px de large) **et** sur ordinateur avant de livrer.
 
@@ -48,6 +49,10 @@ Les nouvelles critiques ne s'ajoutent ici qu'après accord de Florian (on lui de
 - Pour chaque pote : sa collection + un onglet pour **faire une demande d'échange**, en choisissant parmi **toutes ses cartes et toutes les miennes**. *(15/12/2026)*
 - Une proposition reçue s'annonce par une **notification sur une cloche en haut à droite** ; toucher la ligne de la notification ouvre **directement la proposition**. *(15/12/2026)*
 - **L'échange se fait en vrai : accepter ne modifie pas les collections.** Une fois accepté, chacun **acquitte** l'échange quand les cartes ont réellement été échangées, et c'est seulement là que sa collection est mise à jour. *(15/12/2026)*
+
+## Versions
+
+- Versionnage **X.Y.Z**, en bêta tant que X = 0. À chaque nouvelle version : une **notification** dans l'appli et une **note de patch** accessible par un lien. *(15/12/2026)*
 
 ## Messages et partage
 

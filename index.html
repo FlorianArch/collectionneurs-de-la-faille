@@ -41,7 +41,7 @@ header.up{transform:translateY(-100%)}
 #bell{flex:none;border-color:transparent;color:var(--texte)}
 #bell b{top:2px;right:2px}
 #acctbtn{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;color:var(--texte-2)}
-#acctbtn span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fond);color:var(--accent);font:600 var(--t-sous-titre)/1 var(--f-titre);border:1px solid var(--accent)}
+#acctbtn span.hav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fond);color:var(--accent);font:600 var(--t-sous-titre)/1 var(--f-titre);border:1px solid var(--accent)}
 #acctbtn svg{width:26px;height:26px}
 #saisie{border-color:transparent;color:var(--texte)}
 #saisie[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-texte)}
@@ -323,6 +323,7 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
 .pals{display:flex;gap:var(--e4);overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--e3)) var(--e3);padding:var(--e1) var(--e3)}
 .pals::-webkit-scrollbar{display:none}
 .pals button{flex:none;background:none;border:0;padding:0;display:grid;justify-items:center;gap:var(--e1);font-size:var(--t-legende);color:var(--texte-2);min-width:52px}
+.av{position:relative;overflow:hidden}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
 .pals .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fond);color:var(--accent);border:1px solid var(--accent);font:600 var(--t-titre)/1 var(--f-titre)}
 .pals button[aria-pressed=true]{color:var(--texte)}
 .pals button[aria-pressed=true] .av{background:var(--accent);color:var(--accent-texte)}
@@ -353,6 +354,13 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
 .who{font-size:var(--t-legende);color:var(--texte-2)}
 #acct .ab,#ndlg .ab,#tdlg .ab{display:grid;gap:var(--e4);padding:var(--e5);overflow:auto;max-height:calc(92vh - 2px)}
 #acct .ab p{margin:0}
+.icme{display:flex;align-items:center;gap:var(--e4)}
+.icme .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fond);color:var(--accent);border:2px solid var(--accent);font:600 var(--t-page)/1 var(--f-titre);flex:none}
+.icgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:var(--e3) var(--e2)}
+.icgrid button{background:none;border:0;padding:0;display:grid;justify-items:center;gap:var(--e1);color:var(--texte-2)}
+.icgrid .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fond);color:var(--accent);border:2px solid var(--trait-fort);font:600 var(--t-titre)/1 var(--f-titre)}
+.icgrid small{font-size:11px;line-height:1.2;text-align:center}
+.icgrid button[aria-pressed=true] .av{border-color:var(--accent)}.icgrid button[aria-pressed=true]{color:var(--texte)}
 </style>
 <section class="view" id="v-echanges"><div id="trades"></div></section>
 <section class="view" id="v-galerie">
@@ -386,7 +394,7 @@ dialog::backdrop{background:var(--voile)}
 .kv dt{color:var(--texte-2)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .dlf{display:flex;gap:var(--e3);align-items:center;flex-wrap:wrap}
 .dlx{position:sticky;top:0;justify-self:end;grid-column:1/-1;margin:calc(-1*var(--e3)) calc(-1*var(--e3)) calc(-1*var(--e4)) 0}
-.toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--texte);color:var(--fond);padding:var(--e2) var(--e4);border-radius:var(--rayon);font-size:var(--t-courant);opacity:0;transition:opacity .15s;pointer-events:none;z-index:20;display:flex;gap:var(--e3);align-items:center;white-space:nowrap;max-width:94vw}
+.toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--texte);color:var(--fond);padding:var(--e2) var(--e4);border-radius:var(--rayon);font-size:var(--t-courant);opacity:0;transition:opacity .15s;pointer-events:none;z-index:20;display:flex;gap:var(--e3);align-items:center;max-width:min(94vw,520px);width:max-content;text-align:center}
 .toast.on.act{pointer-events:auto}
 .toast button{background:none;border:0;color:var(--fond);font-weight:700;text-decoration:underline;min-height:36px;padding:0 var(--e2)}
 .toast.on{opacity:1}
@@ -412,6 +420,10 @@ dialog::backdrop{background:var(--voile)}
 <symbol id="i-okc" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20m0 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17m-1.25 9.94 4.47-4.47a.75.75 0 0 1 1.13.98l-.07.08-5 5a.75.75 0 0 1-.98.07l-.08-.07-2.5-2.5a.75.75 0 0 1 .98-1.13l.08.07zl4.47-4.47z"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><path d="M16.1 17.16a8 8 0 1 1 1.06-1.06l4.62 4.62a.75.75 0 1 1-1.06 1.06zM17.5 11a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0"/></symbol>
 <symbol id="i-news" viewBox="0 0 24 24"><path d="M18.75 20H5.25a3.25 3.25 0 0 1-3.24-3.07L2 16.75V6.25c0-1.2.93-2.17 2.1-2.24L4.25 4h12.5c1.2 0 2.17.93 2.24 2.1l.01.15V7h.75c1.2 0 2.17.93 2.24 2.1l.01.15v7.5a3.25 3.25 0 0 1-3.07 3.24zH5.25zm-13.5-1.5h13.5c.92 0 1.67-.7 1.74-1.6l.01-.15v-7.5c0-.38-.28-.7-.65-.74l-.1-.01H19v7.75c0 .38-.28.7-.65.74l-.1.01a.75.75 0 0 1-.74-.65l-.01-.1v-10c0-.38-.28-.7-.65-.74l-.1-.01H4.25c-.38 0-.7.28-.74.65l-.01.1v10.5c0 .92.7 1.67 1.6 1.74zh13.5zm7-4h3a.75.75 0 0 1 .1 1.5h-3.1a.75.75 0 0 1-.1-1.5zh3zm-3-3.5c.4 0 .74.34.74.75v3.5c0 .41-.33.75-.75.75h-3.5a.75.75 0 0 1-.74-.75v-3.5c0-.41.33-.75.75-.75zm-.76 1.5h-2v2h2zm3.76-1.5h3a.75.75 0 0 1 .1 1.5h-3.1a.75.75 0 0 1-.1-1.49zh3zm-6.5-3.5h9.5a.75.75 0 0 1 .1 1.5h-9.6a.75.75 0 0 1-.1-1.5zh9.5z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M20.95 3.05a3.6 3.6 0 0 0-5.06 0L3.94 15c-.4.4-.7.92-.82 1.48l-1.1 4.6a.75.75 0 0 0 .9.9l4.6-1.1A3 3 0 0 0 9 20.07L20.95 8.11a3.6 3.6 0 0 0 0-5.06m-4 1.06a2.08 2.08 0 1 1 2.94 2.94l-.89.89L16.06 5zM15 6.06 17.94 9l-10 10a1.6 1.6 0 0 1-.76.43l-3.42.8.82-3.4q.1-.45.42-.77z"/></symbol>
+<symbol id="i-padd" viewBox="0 0 24 24"><path d="M17.5 12a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11m-5.48 2q-.45.7-.7 1.5H4.24a.75.75 0 0 0-.75.75v.58c0 .53.2 1.05.54 1.46C5.3 19.76 7.26 20.5 10 20.5q.9 0 1.68-.1.37.74.91 1.36Q11.4 22 10 22q-4.74.01-7.1-2.74a3.8 3.8 0 0 1-.9-2.43v-.58C2 15 3.01 14 4.25 14zm5.48 0h-.09a.5.5 0 0 0-.4.41l-.01.09V17H14.4a.5.5 0 0 0-.4.41v.18c.04.2.2.37.4.4l.1.01H17v2.59c.05.2.2.37.41.4l.09.01h.09a.5.5 0 0 0 .4-.41l.01-.09V18h2.6a.5.5 0 0 0 .4-.41v-.18a.5.5 0 0 0-.4-.4l-.1-.01H18v-2.59a.5.5 0 0 0-.41-.4zM10 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M8.67 15.73q.37.27.83.27a1.4 1.4 0 0 0 1.33-.88l.61-1.86a2.9 2.9 0 0 1 1.82-1.81l1.78-.58a1.44 1.44 0 0 0-.06-2.74l-1.75-.57a2.9 2.9 0 0 1-1.82-1.82l-.58-1.78a1.45 1.45 0 0 0-2.73.02l-.59 1.8a2.9 2.9 0 0 1-1.77 1.78l-1.77.57a1.44 1.44 0 0 0 .01 2.73l1.76.57a2.9 2.9 0 0 1 1.82 1.83l.58 1.77q.15.44.53.7m-.38-4.25-.36-.4A4.4 4.4 0 0 0 6.21 10l-1.6-.5 1.61-.53A4.4 4.4 0 0 0 8.95 6.2l.52-1.58.51 1.59a4.4 4.4 0 0 0 2.79 2.77l1.61.52-1.58.52a4.4 4.4 0 0 0-2.78 2.77l-.51 1.59-.52-1.59q-.25-.71-.7-1.3m8.04 9.3q-.29-.2-.4-.55l-.34-1a1.3 1.3 0 0 0-.82-.83l-.99-.32A1.15 1.15 0 0 1 13 17a1.1 1.1 0 0 1 .77-1.08l1-.33a1.3 1.3 0 0 0 .8-.82l.33-.99a1.14 1.14 0 0 1 2.16-.02l.33 1.01a1.3 1.3 0 0 0 .82.82l.99.32a1.14 1.14 0 0 1 .04 2.17l-1.01.33a1.3 1.3 0 0 0-.82.82l-.32.99a1.14 1.14 0 0 1-1.76.56M15.3 17a2.8 2.8 0 0 1 1.7 1.7 2.8 2.8 0 0 1 1.7-1.7 2.8 2.8 0 0 1-1.72-1.7A2.8 2.8 0 0 1 15.3 17"/></symbol>
+<symbol id="i-alarm" viewBox="0 0 24 24"><path d="M12 7.75a.75.75 0 0 0-1.5 0v5c0 .41.34.75.75.75h3.5a.75.75 0 0 0 0-1.5H12zM3.48 9.1A4 4 0 1 1 9.1 3.48a9 9 0 0 1 5.8 0 4 4 0 1 1 5.62 5.62 9 9 0 0 1-1.65 8.71l1.91 1.91a.75.75 0 1 1-1.06 1.06l-1.9-1.9a8.96 8.96 0 0 1-11.63 0l-1.91 1.9a.75.75 0 0 1-1.06-1.06l1.9-1.9A9 9 0 0 1 3.49 9.1M3.5 6q.02.96.62 1.65a9 9 0 0 1 3.53-3.53A2.5 2.5 0 0 0 3.5 6m16.38 1.65a2.5 2.5 0 0 0-3.53-3.53 9 9 0 0 1 3.53 3.53M4.5 12a7.5 7.5 0 1 0 15 0 7.5 7.5 0 0 0-15 0"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M3.75391 12.5H20.2458C20.66 12.5 20.9958 12.1642 20.9958 11.75C20.9958 11.3358 20.66 11 20.2458 11H3.75391C3.33969 11 3.00391 11.3358 3.00391 11.75C3.00391 12.1642 3.33969 12.5 3.75391 12.5Z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.39705 4.55379L4.46967 4.46967C4.73594 4.2034 5.1526 4.1792 5.44621 4.39705L5.53033 4.46967L12 10.939L18.4697 4.46967C18.7626 4.17678 19.2374 4.17678 19.5303 4.46967C19.8232 4.76256 19.8232 5.23744 19.5303 5.53033L13.061 12L19.5303 18.4697C19.7966 18.7359 19.8208 19.1526 19.6029 19.4462L19.5303 19.5303C19.2641 19.7966 18.8474 19.8208 18.5538 19.6029L18.4697 19.5303L12 13.061L5.53033 19.5303C5.23744 19.8232 4.76256 19.8232 4.46967 19.5303C4.17678 19.2374 4.17678 18.7626 4.46967 18.4697L10.939 12L4.46967 5.53033C4.2034 5.26406 4.1792 4.8474 4.39705 4.55379L4.46967 4.46967L4.39705 4.55379Z"/></symbol>
@@ -623,6 +635,13 @@ const blank=()=>({name:fr()?'Nouveau deck':'New deck',leg:'',champ:'',main:{},ru
 const mainN=d=>count(d.main)+(d.champ?1:0);
 const sizes=d=>fr()?`${mainN(d)}${NB}/${NB}40 cartes, ${count(d.runes)}${NB}/${NB}12 runes, ${count(d.bf)}${NB}/${NB}3 champs`:`${mainN(d)}/40 cards, ${count(d.runes)}/12 runes, ${count(d.bf)}/3 battlefields`;
 
+/* ---------- icônes de compte : portrait officiel du champion de chaque légende (Data Dragon de Riot) ---------- */
+let DDV='';try{DDV=localStorage.getItem('rb-ddv')||''}catch(e){}
+fetch('https://ddragon.leagueoflegends.com/api/versions.json').then(r=>r.json()).then(v=>{if(v&&v[0]&&v[0]!==DDV){DDV=v[0];try{localStorage.setItem('rb-ddv',DDV)}catch(e){}renderAcct();if(location.hash==='#echanges')renderTrades()}}).catch(()=>{});
+const champKey=ch=>DD[ch]||ch.replace(/[^A-Za-z]/g,'');
+function champs(){const m=new Map();CARDS.filter(c=>c.t==='legend'&&!c.v).forEach(c=>{const ch=(c.g||[]).find(g=>!NOTCH.has(g));if(ch&&!m.has(ch))m.set(ch,champKey(ch))});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))}
+const portrait=k=>`https://ddragon.leagueoflegends.com/cdn/${DDV}/img/champion/${k}.png`;
+const avatar=(name,icon,cls='av')=>`<span class="${cls}">${initial(name)}${icon&&DDV?`<img src="${portrait(esc(icon))}" alt="" onerror="this.remove()">`:''}</span>`;
 /* illustration d'une légende : splash du champion (Data Dragon de Riot), sinon le haut de la carte, sans déformation */
 const DD={'Jarvan IV':'JarvanIV',"K'Sante":'KSante',"Kai'Sa":'Kaisa',"Kha'Zix":'Khazix',LeBlanc:'Leblanc','Lee Sin':'LeeSin','Master Yi':'MasterYi','Miss Fortune':'MissFortune',"Rek'Sai":'RekSai','Renata Glasc':'Renata'};
 const NOTCH=new Set(['Yordle','Dog','Shurima','Noxus','Demacia','Ionia','Piltover','Zaun','Bilgewater','Freljord','Targon','Ixtal','Void','Shadow Isles','Bandle City']);
@@ -747,7 +766,7 @@ function updBar(){const dk=addMode&&curDeck&&location.hash==='#cartes';$('#deckb
 const CFG=window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&!/^REMPLACER/.test(window.FIREBASE_CONFIG.apiKey)?window.FIREBASE_CONFIG:null;
 const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 let fb=null,user=null,me={},member=false,friends={},unsubs=[],friendUnsubs={};
-function stopAll(){unsubs.forEach(u=>u());unsubs=[];TRADES={};applying=new Set();Object.values(friendUnsubs).forEach(a=>a.forEach(u=>u()));friendUnsubs={};friends={}}
+function stopAll(){unsubs.forEach(u=>u());unsubs=[];friendsReady=false;TRADES={};applying=new Set();Object.values(friendUnsubs).forEach(a=>a.forEach(u=>u()));friendUnsubs={};friends={}}
 async function connect(){
   if(!CFG){lsLoad();ready=true;status('local');refreshAll();return}
   try{
@@ -782,12 +801,12 @@ function watchFriends(){const {S}=fb,db=fb.db;
   unsubs.push(S.onSnapshot(S.query(S.collection(db,'players'),S.where('shared','==',true)),snap=>{
     const seen=new Set();
     snap.docs.forEach(d=>{const id=d.id;if(id===user.uid)return;seen.add(id);
-      friends[id]=Object.assign(friends[id]||{coll:{},decks:{}},{name:d.data().name||'?'});
+      friends[id]=Object.assign(friends[id]||{coll:{},decks:{}},{name:d.data().name||'?',icon:d.data().icon||''});
       if(!friendUnsubs[id]){const base=n=>S.collection(db,'players',id,n);
         friendUnsubs[id]=[S.onSnapshot(base('coll'),s=>{const c={};s.docs.forEach(x=>{const q=x.data().q;if(q>0)c[x.id]=q});friends[id].coll=c;tradeRefresh()},()=>{}),
           S.onSnapshot(base('decks'),s=>{const c={};s.docs.forEach(x=>{c[x.id]=x.data()});friends[id].decks=c;tradeRefresh()},()=>{})]}});
     Object.keys(friends).forEach(id=>{if(!seen.has(id)){(friendUnsubs[id]||[]).forEach(u=>u());delete friendUnsubs[id];delete friends[id]}});
-    tradeRefresh();buildFilters()},e=>console.error(e)))}
+    friendsReady=true;tradeRefresh();buildFilters();renderBell()},e=>console.error(e)))}
 function tradeRefresh(){later('tr',()=>{if(location.hash==='#echanges')renderTrades();if($('#dlg').open&&$('#dlb').dataset.id)openCard($('#dlb').dataset.id)},200)}
 
 async function signIn(){const {A}=fb,p=new A.GoogleAuthProvider();
@@ -809,11 +828,14 @@ async function doImport(){const l=lsRead(),{S}=fb;const uid=user.uid;const ops=[
 function renderAcct(){const b=$('#acctbtn');if(!b)return;renderInvite();
   b.hidden=!CFG;hdrN();if(!CFG)return;
   const nm=(me.name||user?.displayName||'').trim();
-  b.innerHTML=user&&nm?`<span>${esc([...nm][0].toUpperCase())}</span>`:ic('person');
+  b.innerHTML=user&&nm?avatar(nm,me.icon,'av hav'):ic('person');
   b.setAttribute('aria-label',user?'Mon compte':'Se connecter');b.title=user?(nm||'Mon compte'):'Se connecter';
   const box=$('#acctb');if(!$('#acct').open)return;
   if(!user){box.innerHTML=`<h2>Connexion</h2><div style="display:flex;gap:var(--e2);flex-wrap:wrap"><button class="btn pri" id="gsign">Se connecter avec Google</button><button class="btn ter" data-close>Fermer</button></div><p class="note">Version ${APP_VERSION} bêta · <a href="#" data-notes>Notes de version</a></p>`;return}
+  if(pickIcon){box.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between"><h2>Choisis ton icône</h2><button class="btn ter" id="icback" aria-label="Retour">${ic('left')}</button></div>
+    <div class="icgrid">${champs().map(([ch,k])=>`<button data-icon="${k}" aria-pressed="${me.icon===k}" title="${esc(ch)}">${avatar(ch,k)}<small>${esc(ch)}</small></button>`).join('')}</div>`;return}
   box.innerHTML=`<h2>Mon compte</h2>
+  <div class="icme">${avatar(nm,me.icon)}<button class="btn" id="icpick">${ic('edit')}Changer d’icône</button></div>
   <label class="lbl">Pseudo<input id="mename" maxlength="30" value="${esc(me.name||'')}"></label>
   <label class="ck"><input type="checkbox" id="meshare"${me.shared?' checked':''}>Partager ma collection et mes decks</label>
   ${member?`<p class="note">${Object.keys(friends).length?'Partagent leur collection'+NB+': '+Object.values(friends).map(f=>esc(f.name)).join(', '):'Membre du groupe'}</p>`:`<div class="lbl"><label for="gcode">Code du groupe</label><div style="display:flex;gap:var(--e2)"><input id="gcode" autocomplete="off" style="flex:1"><button class="btn" id="gjoin">Rejoindre</button></div></div>`}
@@ -832,7 +854,7 @@ function missingOf(cl,dks){const {n}=byName(cl),nd=needs(dks),out={};for(const[k
 const anyId=k=>{const L=CARDS.filter(c=>key(c)===k);return (L.find(c=>!c.v)||L[0]||{}).i};
 function trRow(id,left,who){const c=BY[id];if(!c)return'';const p=price(c);
   return `<div class="row"><span class="c">${left}</span><button class="n" data-open="${c.i}">${esc(c.n+(c.s?', '+c.s:''))}<small class="who">${who}</small></button>${p!=null?`<span class="pr">${eur(p)}</span>`:''}</div>`}
-let potes=null,pView='coll',xSide='get';const DRAFT={};
+let potes=null,pView='coll',xSide='get',COUNTER=null;const DRAFT={};
 const draft=id=>DRAFT[id]||(DRAFT[id]={get:{},give:{}});
 const sumQ=o=>Object.values(o).reduce((a,b)=>a+b,0);
 const initial=n=>esc([...(n||'?').trim()][0]?.toUpperCase()||'?');
@@ -846,7 +868,7 @@ function renderTrades(){const box=$('#trades');if(!box)return;
   if(!potes||!friends[potes])potes=F_[0][0];
   const f=friends[potes],d=draft(potes),nG=sumQ(d.get),nD=sumQ(d.give);document.body.dataset.ech=pView;
   if(!box.querySelector('.pals')||box.dataset.k!==potes+pView+F_.length+!!me.shared){box.dataset.k=potes+pView+F_.length+!!me.shared;
-    box.innerHTML=`${share}<div class="pals" role="group" aria-label="Mes potes">${F_.map(([id,x])=>`<button data-pote="${esc(id)}" aria-pressed="${id===potes}"><span class="av">${initial(x.name)}</span>${esc(x.name)}</button>`).join('')}</div>
+    box.innerHTML=`${share}<div class="pals" role="group" aria-label="Mes potes">${F_.map(([id,x])=>`<button data-pote="${esc(id)}" aria-pressed="${id===potes}">${avatar(x.name,x.icon)}${esc(x.name)}</button>`).join('')}</div>
     <div class="seg vseg" role="group"><button data-pv="coll" aria-pressed="${pView==='coll'}">${ic('lib')}Sa collection</button><button data-pv="ech" aria-pressed="${pView==='ech'}">${ic('swap')}Échanger</button></div>
     ${pView==='coll'?albMarkup('p'):`<div class="seg vseg" id="xseg" role="group"></div>${albMarkup('x')}<div class="dfoot"><div><span class="lk" id="xsum"></span><button class="btn ter" id="xclear">${ic('del')}Vider</button><button class="btn pri" id="xsend">${ic('send')}Envoyer</button></div></div>`}`}
   if(pView==='coll'){const q=id=>f.coll[id]||0,n=Object.values(f.coll).reduce((a,b)=>a+b,0);
@@ -857,7 +879,7 @@ function renderTrades(){const box=$('#trades');if(!box)return;
   else{const get=xSide==='get',src=get?(id=>f.coll[id]||0):own,pick=get?d.get:d.give;
     const want=get?missingOf(coll,decks):missingOf(f.coll,f.decks);
     $('#xseg').innerHTML=`<button data-xs="get" aria-pressed="${get}">${ic('down')}Tu reçois${nG?' '+nG:''}</button><button data-xs="give" aria-pressed="${!get}">${ic('up')}Tu donnes${nD?' '+nD:''}</button>`;
-    $('#xsum').textContent=nG||nD?`Reçois ${nG} · donnes ${nD}`:'Touche les cartes à échanger';
+    $('#xsum').textContent=(COUNTER&&COUNTER.to===potes?'Contre-proposition · ':'')+(nG||nD?`Reçois ${nG} · donnes ${nD}`:'Touche les cartes à échanger');
     $('#xsend').disabled=!(nG||nD);$('#xclear').hidden=!(nG||nD);
     drawAlbum('x',{qty:src,extra:62,no5:true,tot:get?`Chez ${f.name}`:'Chez toi',
       filters:[['all','Toutes',c=>src(c.i)],['deck',get?'Tes decks':'Ses decks',c=>src(c.i)&&want[key(c)]],['sel','Choisies',c=>pick[c.i]]],
@@ -869,8 +891,8 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('[data-xs]');if(x){xSide=x.dataset.xs;renderTrades();return}
   const xp=e.target.closest('[data-xp]');if(xp&&potes){const id=xp.closest('[data-id]').dataset.id,d=draft(potes),pick=xSide==='get'?d.get:d.give,max=xSide==='get'?(friends[potes].coll[id]||0):own(id);
     const n=Math.max(0,Math.min(max,(pick[id]||0)+(+xp.dataset.xp)));if(n)pick[id]=n;else delete pick[id];renderTrades();return}
-  if(e.target.closest('#xclear')){DRAFT[potes]={get:{},give:{}};renderTrades();return}
-  if(e.target.closest('#xsend')){const d=draft(potes);showTrade({id:null,from:user.uid,to:potes,fromName:me.name,toName:friends[potes].name,give:{...d.give},take:{...d.get},status:'draft'});return}
+  if(e.target.closest('#xclear')){DRAFT[potes]={get:{},give:{}};if(COUNTER&&COUNTER.to===potes)COUNTER=null;renderTrades();return}
+  if(e.target.closest('#xsend')){const d=draft(potes);showTrade({id:null,counter:COUNTER&&COUNTER.to===potes?COUNTER.id:null,from:user.uid,to:potes,fromName:me.name,toName:friends[potes].name,give:{...d.give},take:{...d.get},status:'draft'});return}
 });
 
 /* ---------- propositions d'échange (Firestore : trades) ----------
@@ -882,7 +904,7 @@ function watchTrades(){const {S}=fb,db=fb.db,uid=user.uid,col=S.collection(db,'t
   unsubs.push(S.onSnapshot(S.query(col,S.where('to','==',uid)),on,e=>console.error(e)));
   unsubs.push(S.onSnapshot(S.query(col,S.where('from','==',uid)),on,e=>console.error(e)))}
 const mine=t=>t.from===user.uid;
-const unread=t=>t.status!=='cancelled'&&!(mine(t)?t.seenFrom:t.seenTo);
+const unread=t=>t.status!=='cancelled'&&t.status!=='countered'&&!(mine(t)?t.seenFrom:t.seenTo);
 const myDone=t=>mine(t)?t.appliedFrom:t.appliedTo,hisDone=t=>mine(t)?t.appliedTo:t.appliedFrom;
 const todo=t=>t.status==='accepted'&&!myDone(t);
 function hdrN(){$('.hd').style.setProperty('--nb',['#saisie','#bell','#acctbtn'].filter(x=>!$(x).hidden).length)}
@@ -895,27 +917,39 @@ function showNotes(){$('#ndlg').dataset.m='notes';$('#ndlb').innerHTML=`<div sty
   ${NOTES.map(n=>`<div class="pnote"><h3>Version ${esc(n.v)}${n.tag?` <small>${esc(n.tag)}</small>`:''}<small>${new Date(n.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</small></h3><ul>${n.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')||'<div class="vd">Aucune note.</div>'}`;
   if(!$('#ndlg').open)$('#ndlg').showModal();markV()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-notes]')){e.preventDefault();if($('#acct').open)$('#acct').close();showNotes()}});
-function renderBell(){$('#bell').hidden=false;hdrN();const n=(newV()?1:0)+(user&&member?Object.values(TRADES).filter(t=>unread(t)||todo(t)).length:0);$('#nbell').textContent=n;$('#nbell').hidden=!n;$('#bell').setAttribute('aria-label',n?`Notifications, ${n} non lue${n>1?'s':''}`:'Notifications')}
+function renderBell(){$('#bell').hidden=false;hdrN();const n=(newV()?1:0)+(user&&member?Object.values(TRADES).filter(t=>unread(t)||todo(t)).length:0)+news().length;$('#nbell').textContent=n;$('#nbell').hidden=!n;$('#bell').setAttribute('aria-label',n?`Notifications, ${n} non lue${n>1?'s':''}`:'Notifications')}
 function ago(ms){const m=Math.round((Date.now()-ms)/60000);return m<1?'à l’instant':m<60?`il y a ${m}${NB}min`:m<1440?`il y a ${Math.round(m/60)}${NB}h`:new Date(ms).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
 function tLine(t){const other=mine(t)?t.toName:t.fromName,nG=sumQ(mine(t)?t.take:t.give),nD=sumQ(mine(t)?t.give:t.take);
-  const acc=myDone(t)&&hisDone(t)?`Échange terminé avec ${esc(other)}`:myDone(t)?`Échange validé, en attente de ${esc(other)}`:`Échange accepté avec ${esc(other)} : à valider une fois les cartes échangées`;
-  const txt=t.status==='accepted'?acc:mine(t)?{pending:`Tu as proposé un échange à ${esc(other)}`,declined:`${esc(other)} a refusé ton échange`,cancelled:'Proposition annulée'}[t.status]
-    :{pending:`${esc(other)} te propose un échange`,declined:`Tu as refusé l’échange de ${esc(other)}`,cancelled:`${esc(other)} a annulé sa proposition`}[t.status];
-  return `<button class="tl${unread(t)||todo(t)?'':' lu'}" data-trade="${esc(t.id)}"><span class="av">${initial(other)}</span><span>${txt}<small>Tu reçois ${nG} · tu donnes ${nD} · ${ago(t.upd||t.at)}</small></span>${unread(t)||todo(t)?'<i aria-label="à voir"></i>':''}</button>`}
-function renderNotifs(){const vl=NOTES.length?`<button class="tl${newV()?'':' lu'}" data-notes="1"><span class="av">${ic('news')}</span><span>Nouvelle version ${APP_VERSION}${NOTES[0].tag?' ('+esc(NOTES[0].tag)+')':''}<small>Voir la note de patch</small></span>${newV()?'<i aria-label="non lue"></i>':''}</button>`:'';
+  const days=Math.floor((Date.now()-(t.upd||t.at))/864e5),late=todo(t)&&days>=3;
+  const acc=late?`Rappel : l’échange avec ${esc(other)} est accepté depuis ${days} jours, pense à le valider`:myDone(t)&&hisDone(t)?`Échange terminé avec ${esc(other)}`:myDone(t)?`Échange validé, en attente de ${esc(other)}`:`Échange accepté avec ${esc(other)} : à valider une fois les cartes échangées`;
+  const txt=t.status==='accepted'?acc:mine(t)?{pending:t.counter?`Tu as fait une contre-proposition à ${esc(other)}`:`Tu as proposé un échange à ${esc(other)}`,declined:`${esc(other)} a refusé ton échange`,cancelled:'Proposition annulée',countered:`${esc(other)} t’a fait une contre-proposition`}[t.status]
+    :{pending:t.counter?`${esc(other)} te fait une contre-proposition`:`${esc(other)} te propose un échange`,declined:`Tu as refusé l’échange de ${esc(other)}`,cancelled:`${esc(other)} a annulé sa proposition`,countered:`Tu as fait une contre-proposition à ${esc(other)}`}[t.status];
+  return `<button class="tl${unread(t)||todo(t)?'':' lu'}" data-trade="${esc(t.id)}">${avatar(other,(friends[mine(t)?t.to:t.from]||{}).icon)}<span>${txt}<small>Tu reçois ${nG} · tu donnes ${nD} · ${ago(t.upd||t.at)}</small></span>${unread(t)||todo(t)?'<i aria-label="à voir"></i>':''}</button>`}
+/* actualités : potes qui rejoignent le groupe, nouvelles cartes ou extensions (mémorisé sur l'appareil) */
+const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsW=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function news(){const out=[];
+  if(user&&member&&friendsReady){const kp=lsJ('rb-pals:'+user.uid,null);if(kp===null)lsW('rb-pals:'+user.uid,Object.keys(friends));else Object.entries(friends).filter(([id])=>!kp.includes(id)).forEach(([id,f])=>out.push({k:'pal',id,html:`${avatar(f.name,f.icon)}<span>${esc(f.name)} a rejoint le groupe<small>Voir sa collection</small></span>`}))}
+  if(CARDS.length){const kc=lsJ('rb-cards',null),sets=[...new Set(CARDS.map(c=>c.set))];if(kc===null)lsW('rb-cards',{n:CARDS.length,s:sets});else if(CARDS.length>kc.n){const ns=sets.filter(x=>!kc.s.includes(x));
+    out.push({k:'cards',html:`<span class="av">${ic('spark')}</span><span>${ns.length?'Nouvelle extension : '+ns.map(x=>esc(lb().S[x]||x)).join(', '):cnt(CARDS.length-kc.n,'nouvelle carte','nouvelles cartes')+' dans la base'}<small>${ns.length?cnt(CARDS.length-kc.n,'nouvelle carte','nouvelles cartes'):'Voir les cartes'}</small></span>`,set:ns[0]})}}
+  return out}
+function seenNews(){if(user&&member&&friendsReady)lsW('rb-pals:'+user.uid,Object.keys(friends));if(CARDS.length)lsW('rb-cards',{n:CARDS.length,s:[...new Set(CARDS.map(c=>c.set))]});renderBell()}
+let friendsReady=false;
+function renderNotifs(){const nw=news();const vl=NOTES.length?`<button class="tl${newV()?'':' lu'}" data-notes="1"><span class="av">${ic('news')}</span><span>Nouvelle version ${APP_VERSION}${NOTES[0].tag?' ('+esc(NOTES[0].tag)+')':''}<small>Voir la note de patch</small></span>${newV()?'<i aria-label="non lue"></i>':''}</button>`:'';
   const L=Object.values(TRADES).sort((a,b)=>((unread(b)||todo(b))-(unread(a)||todo(a)))||((b.upd||b.at)-(a.upd||a.at))).slice(0,40);
-  $('#ndlb').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between"><h2>Notifications</h2><button class="btn ter" data-close aria-label="Fermer">${ic('x')}</button></div><div class="tlist">${newV()?vl:''}${L.map(tLine).join('')}${newV()?'':vl}${L.length?'':'<div class="vd">Aucune proposition d’échange pour l’instant.</div>'}</div>`}
+  $('#ndlb').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between"><h2>Notifications</h2><button class="btn ter" data-close aria-label="Fermer">${ic('x')}</button></div><div class="tlist">${newV()?vl:''}${nw.map(n=>`<button class="tl" data-news="${n.k}"${n.id?` data-id="${esc(n.id)}"`:''}${n.set?` data-set="${n.set}"`:''}>${n.html}<i aria-label="non lue"></i></button>`).join('')}${L.map(tLine).join('')}${newV()?'':vl}${L.length||nw.length?'':'<div class="vd">Aucune notification pour l’instant.</div>'}</div>`;
+  if(nw.length)seenNews()}
 $('#bell').onclick=()=>{$('#ndlg').dataset.m='list';renderNotifs();$('#ndlg').showModal()};
-$('#ndlg').addEventListener('click',e=>{if(e.target.id==='ndlg'||e.target.closest('[data-close]'))return $('#ndlg').close();const l=e.target.closest('[data-trade]');if(l){$('#ndlg').close();openTrade(l.dataset.trade)}});
+$('#ndlg').addEventListener('click',e=>{if(e.target.id==='ndlg'||e.target.closest('[data-close]'))return $('#ndlg').close();const l=e.target.closest('[data-trade]');if(l){$('#ndlg').close();openTrade(l.dataset.trade);return}
+  const n=e.target.closest('[data-news]');if(n){$('#ndlg').close();if(n.dataset.news==='pal'){potes=n.dataset.id;pView='coll';location.hash='echanges';renderTrades()}else{if(n.dataset.set){F.s.clear();F.s.add(n.dataset.set);buildFilters()}location.hash='cartes';renderCards()}}});
 function openTrade(id){const t=TRADES[id];if(!t)return;showTrade(t);
   if(unread(t))fb.S.updateDoc(fb.S.doc(fb.db,'trades',id),mine(t)?{seenFrom:true}:{seenTo:true}).catch(e=>console.error(e))}
 function tSide(title,m){const ids=Object.keys(m||{}).filter(i=>BY[i]),n=sumQ(m),v=ids.reduce((a,i)=>a+(price(BY[i])||0)*m[i],0);
   return `<div class="tside"><h3>${title}<small>${n?cnt(n,'carte','cartes')+(v?' · '+eur(Math.round(v*100)/100):''):''}</small></h3>${ids.length?`<div class="tgrid">${ids.map(i=>`<button class="vis" data-open="${i}" style="background:${bg(BY[i])};background-size:1000% 1000%" aria-label="${esc(disp(BY[i]))} × ${m[i]}"><b class="tag">${m[i]}</b></button>`).join('')}</div>`:'<div class="vd">Rien.</div>'}</div>`}
 function showTrade(t,refresh){const me_=mine(t),other=me_?t.toName:t.fromName,get=me_?t.take:t.give,give=me_?t.give:t.take;
-  const st={pending:me_?['','En attente de sa réponse']:['','Il attend ta réponse'],accepted:myDone(t)&&hisDone(t)?['ok','Échange terminé : les deux collections sont à jour']:myDone(t)?['ok',`Tu as validé l’échange, ${esc(other)} doit encore le valider`]:['ok','Échange accepté : faites l’échange en vrai, puis valide-le ici'],declined:['ko','Échange refusé'],cancelled:['ko','Proposition annulée'],draft:['','Vérifie avant d’envoyer']}[t.status];
+  const st={pending:me_?['','En attente de sa réponse']:['','Il attend ta réponse'],accepted:myDone(t)&&hisDone(t)?['ok','Échange terminé : les deux collections sont à jour']:myDone(t)?['ok',`Tu as validé l’échange, ${esc(other)} doit encore le valider`]:['ok','Échange accepté : faites l’échange en vrai, puis valide-le ici'],declined:['ko','Échange refusé'],cancelled:['ko','Proposition annulée'],countered:['',me_?`${esc(other)} a répondu par une contre-proposition`:'Tu as répondu par une contre-proposition'],draft:['','Vérifie avant d’envoyer']}[t.status];
   const lack=!me_&&t.status==='pending'?Object.entries(give).filter(([i,q])=>own(i)<q).map(([i])=>nm(BY[i])):[];
   const acts=t.status==='draft'?`<button class="btn pri" id="tsend">${ic('send')}Envoyer la proposition</button><button class="btn ter" data-close>Modifier</button>`
-    :t.status==='pending'?(me_?`<button class="btn dgr" id="tcancel">${ic('x')}Annuler la proposition</button><button class="btn ter" data-close>Fermer</button>`:`<button class="btn pri" id="taccept"${lack.length?' disabled':''}>${ic('check')}Accepter</button><button class="btn" id="tdecline">${ic('x')}Refuser</button><button class="btn ter" data-close>Fermer</button>`)
+    :t.status==='pending'?(me_?`<button class="btn dgr" id="tcancel">${ic('x')}Annuler la proposition</button><button class="btn ter" data-close>Fermer</button>`:`<button class="btn pri" id="taccept"${lack.length?' disabled':''}>${ic('check')}Accepter</button><button class="btn" id="tcounter">${ic('edit')}Contre-proposer</button><button class="btn" id="tdecline">${ic('x')}Refuser</button>`)
     :t.status==='accepted'&&!myDone(t)?`<button class="btn pri" id="tdone">${ic('okc')}Cartes échangées, valider</button><button class="btn ter" data-close>Plus tard</button>`
     :`<button class="btn ter" data-close>Fermer</button>`;
   $('#tdlb').dataset.id=t.id||'';
@@ -932,11 +966,12 @@ function applySide(add,rem){Object.entries(add||{}).forEach(([i,q])=>{if(BY[i])s
 $('#tdlg').addEventListener('click',async e=>{const t=$('#tdlb')._t;
   if(e.target.id==='tdlg'||e.target.closest('[data-close]'))return $('#tdlg').close();
   if(e.target.closest('[data-open]'))return;
-  if(e.target.id==='tsend'){e.target.disabled=true;try{const now=Date.now();await fb.S.addDoc(fb.S.collection(fb.db,'trades'),{from:user.uid,to:t.to,fromName:me.name||'?',toName:t.toName||'?',give:t.give,take:t.take,status:'pending',at:now,upd:now,seenTo:false,seenFrom:true,appliedTo:false,appliedFrom:false});
-      DRAFT[t.to]={get:{},give:{}};$('#tdlg').close();toast('Proposition envoyée à '+t.toName);renderTrades()}catch(x){console.error(x);e.target.disabled=false;toast('Envoi impossible, réessaie')}return}
+  if(e.target.id==='tsend'){e.target.disabled=true;try{const now=Date.now();await fb.S.addDoc(fb.S.collection(fb.db,'trades'),{from:user.uid,to:t.to,fromName:me.name||'?',toName:t.toName||'?',give:t.give,take:t.take,...(t.counter?{counter:t.counter}:{}),status:'pending',at:now,upd:now,seenTo:false,seenFrom:true,appliedTo:false,appliedFrom:false});
+      DRAFT[t.to]={get:{},give:{}};if(t.counter&&TRADES[t.counter])await tUpdate(t.counter,{status:'countered',seenTo:true,seenFrom:false});if(COUNTER&&COUNTER.to===t.to)COUNTER=null;$('#tdlg').close();toast((t.counter?'Contre-proposition envoyée à ':'Proposition envoyée à ')+t.toName);renderTrades()}catch(x){console.error(x);e.target.disabled=false;toast('Envoi impossible, réessaie')}return}
   if(e.target.id==='taccept'){e.target.disabled=true;if(await tUpdate(t.id,{status:'accepted',seenTo:true,seenFrom:false}))toast('Échange accepté. Valide-le une fois les cartes échangées');return}
   if(e.target.id==='tdone'){if(applying.has(t.id))return;applying.add(t.id);e.target.disabled=true;const me_=mine(t);
     if(await tUpdate(t.id,me_?{appliedFrom:true,seenFrom:true,seenTo:false}:{appliedTo:true,seenTo:true,seenFrom:false})){if(me_)applySide(t.take,t.give);else applySide(t.give,t.take);toast('Échange validé, ta collection est à jour')}else{applying.delete(t.id);e.target.disabled=false}return}
+  if(e.target.closest('#tcounter')){DRAFT[t.from]={get:{...t.give},give:{...t.take}};COUNTER={id:t.id,to:t.from};potes=t.from;pView='ech';xSide='get';$('#tdlg').close();if(location.hash!=='#echanges')location.hash='echanges';else renderTrades();toast('Modifie l’échange puis envoie ta contre-proposition');return}
   if(e.target.id==='tdecline'){if(await tUpdate(t.id,{status:'declined',seenTo:true,seenFrom:false}))toast('Échange refusé');return}
   if(e.target.id==='tcancel'){if(await tUpdate(t.id,{status:'cancelled',seenTo:true,seenFrom:true}))toast('Proposition annulée')}});
 function friendsLine(c){const L=Object.values(friends).map(f=>{const q=Object.entries(f.coll).reduce((a,[i,n])=>a+(BY[i]&&key(BY[i])===key(c)?n:0),0);return q?`${esc(f.name)} ×${q}`:''}).filter(Boolean);return L.length?`<div class="note">Chez tes potes${NB}: ${L.join(', ')}</div>`:''}
@@ -977,7 +1012,10 @@ $('#ddel').onclick=()=>{$('#dmenu').open=false;const F_=fr(),nmD=esc(curDeck.nam
   $('#ddel2').onclick=()=>{delDeck(curDeck._id);$('#dclose').click();toast(F_?'Deck supprimé':'Deck deleted')};$('#ddel0').onclick=()=>{$('#dconf').innerHTML=''}};
 
 
-$('#acctbtn').onclick=()=>{$('#acct').showModal();renderAcct()};
+let pickIcon=false;
+$('#acctbtn').onclick=()=>{pickIcon=false;$('#acct').showModal();renderAcct()};
+$('#acct').addEventListener('click',e=>{if(e.target.closest('#icpick')){pickIcon=true;renderAcct();return}if(e.target.closest('#icback')){pickIcon=false;renderAcct();return}
+  const b=e.target.closest('[data-icon]');if(b){setMe({icon:b.dataset.icon});pickIcon=false;renderAcct();toast('Icône enregistrée')}});
 $('#acct').addEventListener('click',e=>{const t_=e.target;
   if(t_.id==='acct'||t_.closest('[data-close]'))return $('#acct').close();
   if(t_.id==='gsign')return signIn();
@@ -1010,7 +1048,7 @@ $('#galsw').innerHTML='<h3>Couleurs</h3><div class="rowb">'+'fond surface surfac
     for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('#st').textContent=ST[lang].load+', '+Math.round(n/1024)+NB+(fr()?'Ko':'KB')}
     CARDS=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
     CARDS.forEach(c=>{if(c.t==='other'&&c.m!=null)c.t='unit';BY[c.i]=c;c._s=(c.n+' '+(c.s||'')+' '+(c.fn||'')+' '+(c.fs||'')+' '+c.x+' '+(c.g||[]).join(' ')+' '+c.c).toLowerCase()});
-    status('conn');route();connect();
+    status('conn');route();connect();renderBell();
   }catch(e){status('nocards');$('#res').innerHTML=`<div class="vide">${fr()?'Les cartes n’ont pas pu être chargées. Vérifie ta connexion puis recharge la page.':'Cards could not be loaded. Check your connection and reload the page.'}</div>`}
 })();
 }
