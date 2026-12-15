@@ -20,7 +20,8 @@ Les nouvelles critiques ne s'ajoutent ici qu'après accord de Florian (on lui de
 
 - Le titre de l'appli doit être visible en haut, **jamais coupé**. *(15/12/2026)*
 - Police du titre : **Cinzel Decorative**. « Les collectionneurs » en petit, espacé, gris ; « de la faille » en grand, en laiton. *(15/12/2026)*
-- Pas de bouton texte « Saisie » ni de pseudo dans un cadre : des icônes (+ ajout rapide, cloche, rond avec l'initiale du compte). *(15/12/2026)*
+- Pas de bouton texte « Saisie » ni de pseudo dans un cadre : des icônes (+ ajout rapide, cloche, icône du compte). *(15/12/2026)*
+- Icône du compte : **portrait officiel du champion d'une légende**, choisi par l'utilisateur (l'initiale ne sert que si l'image ne charge pas). *(15/12/2026)*
 
 ## Boutons, onglets, barre du bas
 
@@ -28,12 +29,16 @@ Les nouvelles critiques ne s'ajoutent ici qu'après accord de Florian (on lui de
 - Mettre des icônes dans les boutons quand c'est possible, prises dans le jeu d'icônes Fluent UI (le lien partagé par Florian). *(15/12/2026)*
 - **Pas de nombres dans la barre d'onglets du bas.** *(15/12/2026)*
 
-## Onglet Cartes
+## Onglets Cartes et Collection
+
+- **Rôles séparés, sans filtre en double** : Cartes = la base pour chercher, saisir et construire ; Collection = le classeur pour la progression et les manquantes. Pas de « Possédées uniquement » dans Cartes. *(15/12/2026)*
+
+### Cartes
 
 - Bien tel quel. Les ronds de couleur (domaines) ne doivent pas être trop gros. *(15/12/2026)*
 - La recherche et les filtres doivent être alignés et harmonieux (même hauteur, même style). *(15/12/2026)*
 
-## Onglet Collection
+### Collection
 
 - Album à pages par extension (cartes manquantes grisées, pages qu'on fait glisser). *(15/12/2026)*
 - Choix de l'extension par un **menu déroulant sur le titre**, pas des pastilles qui dépassent. *(15/12/2026)*
@@ -42,17 +47,21 @@ Les nouvelles critiques ne s'ajoutent ici qu'après accord de Florian (on lui de
 
 - Liste en tuiles avec illustration de la légende ; dans un deck, bandeau illustré + onglets Cartes / Analyse / Achats, compteur fixé en bas. *(15/12/2026)*
 - Illustrations jolies pour chaque légende, **jamais étirées**. *(15/12/2026)*
+- La construction de deck suit les **règles officielles** : le champion choisi porte le même tag de champion que la légende, dans ses couleurs ; les autres champions de ces couleurs vont dans le deck principal. *(15/12/2026)*
 
 ## Onglet Échanges
 
 - Accès à la **collection complète** de chaque pote. *(15/12/2026)*
 - Pour chaque pote : sa collection + un onglet pour **faire une demande d'échange**, en choisissant parmi **toutes ses cartes et toutes les miennes**. *(15/12/2026)*
 - Une proposition reçue s'annonce par une **notification sur une cloche en haut à droite** ; toucher la ligne de la notification ouvre **directement la proposition**. *(15/12/2026)*
+- **Pas de filtres inutiles** : seulement « Ses cartes / Nouvelles » dans sa collection, « Toutes / Choisies » dans Échanger. *(15/12/2026)*
+- Les échanges en cours doivent se **voir et se valider ailleurs que dans la cloche** (rubrique « En cours »). *(15/12/2026)*
 - **L'échange se fait en vrai : accepter ne modifie pas les collections.** Une fois accepté, chacun **acquitte** l'échange quand les cartes ont réellement été échangées, et c'est seulement là que sa collection est mise à jour. *(15/12/2026)*
 
 ## Versions
 
 - Versionnage **X.Y.Z**, en bêta tant que X = 0. À chaque nouvelle version : une **notification** dans l'appli et une **note de patch** accessible par un lien. *(15/12/2026)*
+- **Ne pas spammer les potes de notifications** : changer de version avec parcimonie, en regroupant les modifications. *(15/12/2026)*
 
 ## Messages et partage
 
