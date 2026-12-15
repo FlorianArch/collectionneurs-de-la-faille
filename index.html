@@ -502,7 +502,7 @@ const dc=d=>`var(--d-${lb().D[d]?d:'colorless'})`;
 const eur=v=>v==null?'':(fr()?v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+NB+'€':'€'+v.toFixed(2));
 const cnt=(n,fs,fp,es,ep)=>fr()?(n===0?'aucune '+fs:n+' '+(n>1?fp:fs)):(n+' '+(n===1?es:ep));
 let CARDS=[],BY={},coll={},decks={},names={},ready=false,store=null,curDeck=null,addMode=false;
-const F={q:'',d:new Set(),t:new Set(),s:new Set(),r:new Set(),c:new Set(),var:false,own:false,sort:'set'};
+const F={q:'',d:new Set(),t:new Set(),s:new Set(),r:new Set(),c:new Set(),var:true,own:false,sort:'set'};
 let shown=48,cshown=48;
 
 let undoFn=null;
@@ -547,8 +547,8 @@ function buildFilters(){const x=lb();
 $('#fgrid').addEventListener('change',e=>{const i=e.target;if(i.id==='ffr')F.fr=i.checked;else if(i.id==='fown')F.own=i.checked;else if(i.id==='fvar')F.var=i.checked;else{const s=GSETS[+i.dataset.g];i.checked?s.add(i.value):s.delete(i.value)}shown=48;renderCards()});
 $('#doms').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;const k=b.dataset.dom;F.d.has(k)?F.d.delete(k):F.d.add(k);b.setAttribute('aria-pressed',F.d.has(k));shown=48;renderCards()});
 $('#srow').addEventListener('change',e=>{if(e.target.id!=='setsel')return;F.s.clear();if(e.target.value)F.s.add(e.target.value);shown=48;renderCards()});
-$('#clearf').onclick=()=>{GSETS.forEach(s=>s.clear());F.own=F.var=F.fr=false;buildFilters();shown=48;renderCards()};
-const nActive=()=>F.t.size+F.r.size+F.c.size+(F.own?1:0)+(F.var?1:0)+(F.fr?1:0);
+$('#clearf').onclick=()=>{GSETS.forEach(s=>s.clear());F.own=F.fr=false;F.var=true;buildFilters();shown=48;renderCards()};
+const nActive=()=>F.t.size+F.r.size+F.c.size+(F.own?1:0)+(F.var?0:1)+(F.fr?1:0);
 
 function legDomains(d){const l=BY[d.leg];return l?l.d.filter(x=>x!=='colorless'):[]}
 /* tag de champion de la légende (ex. Kennen pour « Yordle, Kennen ») : le champion choisi doit le porter, dans les couleurs de la légende */
@@ -639,7 +639,7 @@ function renderColl(){if(!CARDS.length)return;
   const val=ids.reduce((a,i)=>a+(price(BY[i])||0)*coll[i],0);
   if(location.hash!=='#collection')return;
   drawAlbum('a',{qty:own,tot:tot?`${tot} ${tot>1?'cartes':'carte'} · ${Math.round(val).toLocaleString('fr-FR')}${NB}€`:'',
-    filters:[['all','Toutes',c=>!c.v],['own','Possédées',c=>own(c.i)],['miss','Manquantes',c=>!c.v&&!own(c.i)]],
+    filters:[['all','Toutes',c=>true],['own','Possédées',c=>own(c.i)],['miss','Manquantes',c=>!own(c.i)]],
     empty:{miss:'Extension complète.',own:'Aucune carte de cette extension. <a class="btn pri" href="#cartes">Ajouter des cartes</a>'},
     card:c=>{const q=own(c.i);return `<article class="k${q?'':' no'}" data-id="${c.i}"><div class="im"><button class="vis" data-open="${c.i}" data-bg="${bg(c)}" aria-label="${esc(disp(c))}${q?', '+q:''}"></button>${q?`<b class="tag">${q}</b>`:''}</div></article>`}})}
 addEventListener('resize',()=>later('alb',()=>{if(location.hash==='#collection')renderColl();if(location.hash==='#echanges')renderTrades()},200));
