@@ -191,6 +191,8 @@ th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
 .alb-f{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);margin-bottom:var(--e3)}
 .seg{display:flex;border:1px solid var(--trait-fort);border-radius:var(--rayon)}
 .seg button{background:none;border:0;padding:0 var(--e3);min-height:36px;color:var(--texte-2);font-size:var(--t-courant)}
+.seg button,.dmenu>div button{display:inline-flex;align-items:center;justify-content:center;gap:var(--e2)}
+.dmenu>div button{justify-content:flex-start}
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-texte);font-weight:600}
 .pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .pages::-webkit-scrollbar{display:none}
@@ -254,7 +256,7 @@ th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
 .dfoot .lk{flex:1;background:none;border:0;text-align:left;padding:0;min-height:44px;font-size:var(--t-legende);display:flex;align-items:center;gap:var(--e1)}
 .dfoot .lk.ok{color:var(--ok)}.dfoot .lk.ko{color:var(--alerte)}
 body[data-v=echanges] main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-body[data-v=echanges][data-pv=ech] main{padding-bottom:calc(134px + env(safe-area-inset-bottom))}
+body[data-v=echanges][data-ech=ech] main{padding-bottom:calc(134px + env(safe-area-inset-bottom))}
 body[data-v=decks] main{padding-bottom:calc(var(--e8) + 110px)}
 .row{display:flex;align-items:center;gap:var(--e3);padding:var(--e1) 0;border-bottom:1px solid var(--trait);min-height:48px}
 .row .c{width:24px;text-align:center;font:700 var(--t-sous-titre) var(--f-titre);color:var(--texte-2);font-variant-numeric:tabular-nums;flex:none}
@@ -285,11 +287,11 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
   <div id="dedit" hidden>
     <div class="dban"><div id="dart"></div>
       <button class="ib dbk" id="dclose" aria-label="Mes decks"><svg class="i"><use href="#i-left"/></svg></button>
-      <details class="dmenu" id="dmenu"><summary class="ib" aria-label="Plus d’actions"><svg class="i"><use href="#i-more"/></svg></summary><div><button id="dexp">Copier la liste du deck</button><button class="dgr" id="ddel">Supprimer le deck</button></div></details>
+      <details class="dmenu" id="dmenu"><summary class="ib" aria-label="Plus d’actions"><svg class="i"><use href="#i-more"/></svg></summary><div><button id="dexp"><svg class="i"><use href="#i-copy"/></svg>Copier la liste du deck</button><button class="dgr" id="ddel"><svg class="i"><use href="#i-del"/></svg>Supprimer le deck</button></div></details>
       <div class="dttl"><input id="dname" maxlength="60" aria-label="Nom du deck"><span id="dsub"></span></div>
     </div>
     <div id="dconf"></div>
-    <div class="seg dtabs" id="dtabs" role="group"><button data-dt="cartes" aria-pressed="true">Cartes</button><button data-dt="analyse" aria-pressed="false">Analyse</button><button data-dt="achats" aria-pressed="false">Achats<span id="dmissc"></span></button></div>
+    <div class="seg dtabs" id="dtabs" role="group"><button data-dt="cartes" aria-pressed="true"><svg class="i"><use href="#i-cards"/></svg>Cartes</button><button data-dt="analyse" aria-pressed="false"><svg class="i"><use href="#i-chart"/></svg>Analyse</button><button data-dt="achats" aria-pressed="false"><svg class="i"><use href="#i-cart"/></svg>Achats<span id="dmissc"></span></button></div>
     <div id="dt-cartes">
       <div class="dsel"><select id="dleg" aria-label="Légende"></select><select id="dchamp" aria-label="Champion choisi"></select></div>
       <div class="chips" id="dsecc"></div>
@@ -390,6 +392,14 @@ dialog::backdrop{background:var(--voile)}
 <symbol id="i-person" viewBox="0 0 24 24"><path d="M17.7542 13.9999C18.9962 13.9999 20.003 15.0068 20.003 16.2488V17.1673C20.003 17.7406 19.8238 18.2997 19.4905 18.7662C17.9446 20.9294 15.4203 22.0011 12.0005 22.0011C8.57997 22.0011 6.05698 20.9289 4.51483 18.7646C4.18295 18.2988 4.00439 17.7409 4.00439 17.1689V16.2488C4.00439 15.0068 5.01123 13.9999 6.25323 13.9999H17.7542ZM17.7542 15.4999H6.25323C5.83966 15.4999 5.50439 15.8352 5.50439 16.2488V17.1689C5.50439 17.4289 5.58556 17.6825 5.73642 17.8942C6.99329 19.6582 9.09766 20.5011 12.0005 20.5011C14.9037 20.5011 17.0099 19.6581 18.2701 17.8947C18.4216 17.6827 18.503 17.4285 18.503 17.1673V16.2488C18.503 15.8352 18.1678 15.4999 17.7542 15.4999ZM12.0005 2.00464C14.7619 2.00464 17.0005 4.24321 17.0005 7.00464C17.0005 9.76606 14.7619 12.0046 12.0005 12.0046C9.23906 12.0046 7.00049 9.76606 7.00049 7.00464C7.00049 4.24321 9.23906 2.00464 12.0005 2.00464ZM12.0005 3.50464C10.0675 3.50464 8.50049 5.07164 8.50049 7.00464C8.50049 8.93764 10.0675 10.5046 12.0005 10.5046C13.9335 10.5046 15.5005 8.93764 15.5005 7.00464C15.5005 5.07164 13.9335 3.50464 12.0005 3.50464Z"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24"><path d="M7.75 12C7.75 12.9665 6.9665 13.75 6 13.75C5.0335 13.75 4.25 12.9665 4.25 12C4.25 11.0335 5.0335 10.25 6 10.25C6.9665 10.25 7.75 11.0335 7.75 12ZM13.75 12C13.75 12.9665 12.9665 13.75 12 13.75C11.0335 13.75 10.25 12.9665 10.25 12C10.25 11.0335 11.0335 10.25 12 10.25C12.9665 10.25 13.75 11.0335 13.75 12ZM18 13.75C18.9665 13.75 19.75 12.9665 19.75 12C19.75 11.0335 18.9665 10.25 18 10.25C17.0335 10.25 16.25 11.0335 16.25 12C16.25 12.9665 17.0335 13.75 18 13.75Z"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a6.25 6.25 0 0 0-6.25 6.25v3.3l-1.66 3.66A.75.75 0 0 0 4.77 16.25h14.46a.75.75 0 0 0 .68-1.04l-1.66-3.66v-3.3A6.25 6.25 0 0 0 12 2Zm0 1.5a4.75 4.75 0 0 1 4.75 4.75v3.46c0 .1.02.21.07.31l1.24 2.73H5.94l1.24-2.73a.75.75 0 0 0 .07-.31V8.25A4.75 4.75 0 0 1 12 3.5ZM9.25 17.5a.75.75 0 0 0-.73.92 3.57 3.57 0 0 0 6.96 0 .75.75 0 0 0-.73-.92H9.25Zm1.37 1.5h2.76a2.07 2.07 0 0 1-2.76 0Z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M18.25 20.5a.75.75 0 1 1 0 1.5h-13a.75.75 0 1 1 0-1.5zm-6.6-18.49h.1c.38 0 .7.28.74.64l.01.1v13.7l3.72-3.73a.75.75 0 0 1 .98-.07l.08.07c.27.27.3.68.07.98l-.07.08-5 5a.75.75 0 0 1-.97.07l-.09-.07-5-5a.75.75 0 0 1 .98-1.13l.08.07L11 16.43V2.76c0-.38.28-.7.65-.75h.1z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M18.25 3.51a.75.75 0 1 0 0-1.5h-13a.75.75 0 1 0 0 1.5zM11.65 22h.1c.38 0 .7-.28.74-.64l.01-.1V7.56l3.72 3.72c.27.27.68.29.98.07l.08-.07a.75.75 0 0 0 .07-.98l-.07-.08-5-5a.75.75 0 0 0-.97-.07l-.09.07-5 5a.75.75 0 0 0 .98 1.13l.08-.07L11 7.58v13.67c0 .38.28.7.65.75"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M5.7 12 2.3 3.27a.75.75 0 0 1 .94-.98l.1.04 18 9c.51.26.54.97.1 1.28l-.1.06-18 9a.75.75 0 0 1-1.07-.85l.03-.1zL2.3 3.27zM4.4 4.54l2.61 6.7 6.63.01c.38 0 .7.28.74.65v.1c0 .38-.27.7-.64.74l-.1.01H7l-2.6 6.7L19.31 12z"/></symbol>
+<symbol id="i-del" viewBox="0 0 24 24"><path d="M10 5h4a2 2 0 1 0-4 0M8.5 5a3.5 3.5 0 1 1 7 0h5.75a.75.75 0 0 1 0 1.5h-1.32l-1.17 12.11A3.75 3.75 0 0 1 15.03 22H8.97a3.75 3.75 0 0 1-3.73-3.39L4.07 6.5H2.75a.75.75 0 0 1 0-1.5zm2 4.75a.75.75 0 0 0-1.5 0v7.5a.75.75 0 0 0 1.5 0zM14.25 9c.41 0 .75.34.75.75v7.5a.75.75 0 0 1-1.5 0v-7.5c0-.41.34-.75.75-.75m-7.52 9.47a2.25 2.25 0 0 0 2.24 2.03h6.06c1.15 0 2.12-.88 2.24-2.03L18.42 6.5H5.58z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M13.25 3c1.24 0 2.25 1 2.25 2.25V7h3.25C19.99 7 21 8 21 9.25v11c0 .41-.34.75-.75.75H3.75a.75.75 0 0 1-.75-.75v-8C3 11.01 4 10 5.25 10H8.5V5.25C8.5 4.01 9.5 3 10.75 3zm-8 8.5a.75.75 0 0 0-.75.75v7.25h4v-8zm5.5-7a.75.75 0 0 0-.75.75V19.5h4V5.25a.75.75 0 0 0-.75-.75zm4.75 15h4V9.25a.75.75 0 0 0-.75-.75H15.5z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 4.25c0-.41.34-.75.75-.75h.56c.95 0 1.52.64 1.84 1.23.22.4.38.86.5 1.27h12.6c.83 0 1.43.8 1.2 1.6L18.12 14a2.75 2.75 0 0 1-2.64 2H9.53a2.75 2.75 0 0 1-2.65-2.02l-.76-2.78-1.26-4.24v-.01c-.16-.57-.3-1.1-.52-1.5C4.13 5.07 3.96 5 3.8 5h-.56a.75.75 0 0 1-.75-.75m5.07 6.59.75 2.74c.15.54.65.92 1.21.92h5.95c.56 0 1.05-.37 1.2-.9l1.74-6.1H6.59l.97 3.29zM11 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0m-1.5 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0m8.5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0m-1.5 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8.5 8.5H5.25c-.97 0-1.75.78-1.75 1.75v8.5c0 .97.78 1.75 1.75 1.75h6c.97 0 1.75-.78 1.75-1.75V18h1.5v.75c0 1.8-1.46 3.25-3.25 3.25h-6A3.25 3.25 0 0 1 2 18.75v-8.5C2 8.45 3.46 7 5.25 7H8.5zM18.75 2C20.55 2 22 3.46 22 5.25v8.5c0 1.8-1.46 3.25-3.25 3.25h-6a3.25 3.25 0 0 1-3.25-3.25v-8.5C9.5 3.45 10.96 2 12.75 2zm-6 1.5c-.97 0-1.75.78-1.75 1.75v8.5c0 .97.78 1.75 1.75 1.75h6c.97 0 1.75-.78 1.75-1.75v-8.5c0-.97-.78-1.75-1.75-1.75z"/></symbol>
+<symbol id="i-okc" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20m0 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17m-1.25 9.94 4.47-4.47a.75.75 0 0 1 1.13.98l-.07.08-5 5a.75.75 0 0 1-.98.07l-.08-.07-2.5-2.5a.75.75 0 0 1 .98-1.13l.08.07zl4.47-4.47z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M3.75391 12.5H20.2458C20.66 12.5 20.9958 12.1642 20.9958 11.75C20.9958 11.3358 20.66 11 20.2458 11H3.75391C3.33969 11 3.00391 11.3358 3.00391 11.75C3.00391 12.1642 3.33969 12.5 3.75391 12.5Z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.39705 4.55379L4.46967 4.46967C4.73594 4.2034 5.1526 4.1792 5.44621 4.39705L5.53033 4.46967L12 10.939L18.4697 4.46967C18.7626 4.17678 19.2374 4.17678 19.5303 4.46967C19.8232 4.76256 19.8232 5.23744 19.5303 5.53033L13.061 12L19.5303 18.4697C19.7966 18.7359 19.8208 19.1526 19.6029 19.4462L19.5303 19.5303C19.2641 19.7966 18.8474 19.8208 18.5538 19.6029L18.4697 19.5303L12 13.061L5.53033 19.5303C5.23744 19.8232 4.76256 19.8232 4.46967 19.5303C4.17678 19.2374 4.17678 18.7626 4.46967 18.4697L10.939 12L4.46967 5.53033C4.2034 5.26406 4.1792 4.8474 4.39705 4.55379L4.46967 4.46967L4.39705 4.55379Z"/></symbol>
@@ -818,11 +828,11 @@ function renderTrades(){const box=$('#trades');if(!box)return;
   const share=me.shared?'':'<div class="conf" style="border-color:var(--trait-fort)"><span style="flex:1">Ta collection n’est pas partagée : tes potes ne peuvent pas te proposer d’échange.</span><button class="btn" id="shareon">Partager</button></div>';
   if(!F_.length){box.innerHTML=share+'<div class="vide">Personne d’autre ne partage sa collection pour l’instant.</div>';return}
   if(!potes||!friends[potes])potes=F_[0][0];
-  const f=friends[potes],d=draft(potes),nG=sumQ(d.get),nD=sumQ(d.give);document.body.dataset.pv=pView;
+  const f=friends[potes],d=draft(potes),nG=sumQ(d.get),nD=sumQ(d.give);document.body.dataset.ech=pView;
   if(!box.querySelector('.pals')||box.dataset.k!==potes+pView+F_.length+!!me.shared){box.dataset.k=potes+pView+F_.length+!!me.shared;
     box.innerHTML=`${share}<div class="pals" role="group" aria-label="Mes potes">${F_.map(([id,x])=>`<button data-pote="${esc(id)}" aria-pressed="${id===potes}"><span class="av">${initial(x.name)}</span>${esc(x.name)}</button>`).join('')}</div>
-    <div class="seg vseg" role="group"><button data-pv="coll" aria-pressed="${pView==='coll'}">Sa collection</button><button data-pv="ech" aria-pressed="${pView==='ech'}">Proposer un échange</button></div>
-    ${pView==='coll'?albMarkup('p'):`<div class="seg vseg" id="xseg" role="group"></div>${albMarkup('x')}<div class="dfoot"><div><span class="lk" id="xsum"></span><button class="btn ter" id="xclear">Vider</button><button class="btn pri" id="xsend">Envoyer</button></div></div>`}`}
+    <div class="seg vseg" role="group"><button data-pv="coll" aria-pressed="${pView==='coll'}">${ic('lib')}Sa collection</button><button data-pv="ech" aria-pressed="${pView==='ech'}">${ic('swap')}Échanger</button></div>
+    ${pView==='coll'?albMarkup('p'):`<div class="seg vseg" id="xseg" role="group"></div>${albMarkup('x')}<div class="dfoot"><div><span class="lk" id="xsum"></span><button class="btn ter" id="xclear">${ic('del')}Vider</button><button class="btn pri" id="xsend">${ic('send')}Envoyer</button></div></div>`}`}
   if(pView==='coll'){const q=id=>f.coll[id]||0,n=Object.values(f.coll).reduce((a,b)=>a+b,0);
     drawAlbum('p',{qty:q,tot:n?`${n} ${n>1?'cartes':'carte'}`:'',
       filters:[['his','Ses cartes',c=>q(c.i)],['all','Toutes',c=>!c.v],['new','Que tu n’as pas',c=>q(c.i)&&!ownName(key(c))]],
@@ -830,7 +840,7 @@ function renderTrades(){const box=$('#trades');if(!box)return;
       card:c=>{const n=q(c.i),nv=n&&!ownName(key(c));return `<article class="k${n?'':' no'}" data-id="${c.i}"><div class="im"><button class="vis" data-open="${c.i}" data-bg="${bg(c)}" aria-label="${esc(disp(c))}${n?', '+n:''}"></button>${n?`<b class="tag">${n}</b>`:''}${nv?'<i class="nv">nouv.</i>':''}</div></article>`}})}
   else{const get=xSide==='get',src=get?(id=>f.coll[id]||0):own,pick=get?d.get:d.give;
     const want=get?missingOf(coll,decks):missingOf(f.coll,f.decks);
-    $('#xseg').innerHTML=`<button data-xs="get" aria-pressed="${get}">Tu reçois${nG?' '+nG:''}</button><button data-xs="give" aria-pressed="${!get}">Tu donnes${nD?' '+nD:''}</button>`;
+    $('#xseg').innerHTML=`<button data-xs="get" aria-pressed="${get}">${ic('down')}Tu reçois${nG?' '+nG:''}</button><button data-xs="give" aria-pressed="${!get}">${ic('up')}Tu donnes${nD?' '+nD:''}</button>`;
     $('#xsum').textContent=nG||nD?`Reçois ${nG} · donnes ${nD}`:'Touche les cartes à échanger';
     $('#xsend').disabled=!(nG||nD);$('#xclear').hidden=!(nG||nD);
     drawAlbum('x',{qty:src,extra:62,no5:true,tot:get?`Chez ${f.name}`:'Chez toi',
@@ -878,9 +888,9 @@ function tSide(title,m){const ids=Object.keys(m||{}).filter(i=>BY[i]),n=sumQ(m),
 function showTrade(t,refresh){const me_=mine(t),other=me_?t.toName:t.fromName,get=me_?t.take:t.give,give=me_?t.give:t.take;
   const st={pending:me_?['','En attente de sa réponse']:['','Il attend ta réponse'],accepted:myDone(t)&&hisDone(t)?['ok','Échange terminé : les deux collections sont à jour']:myDone(t)?['ok',`Tu as validé l’échange, ${esc(other)} doit encore le valider`]:['ok','Échange accepté : faites l’échange en vrai, puis valide-le ici'],declined:['ko','Échange refusé'],cancelled:['ko','Proposition annulée'],draft:['','Vérifie avant d’envoyer']}[t.status];
   const lack=!me_&&t.status==='pending'?Object.entries(give).filter(([i,q])=>own(i)<q).map(([i])=>nm(BY[i])):[];
-  const acts=t.status==='draft'?`<button class="btn pri" id="tsend">Envoyer la proposition</button><button class="btn ter" data-close>Modifier</button>`
-    :t.status==='pending'?(me_?`<button class="btn dgr" id="tcancel">Annuler la proposition</button><button class="btn ter" data-close>Fermer</button>`:`<button class="btn pri" id="taccept"${lack.length?' disabled':''}>Accepter</button><button class="btn" id="tdecline">Refuser</button><button class="btn ter" data-close>Fermer</button>`)
-    :t.status==='accepted'&&!myDone(t)?`<button class="btn pri" id="tdone">Cartes échangées, valider</button><button class="btn ter" data-close>Plus tard</button>`
+  const acts=t.status==='draft'?`<button class="btn pri" id="tsend">${ic('send')}Envoyer la proposition</button><button class="btn ter" data-close>Modifier</button>`
+    :t.status==='pending'?(me_?`<button class="btn dgr" id="tcancel">${ic('x')}Annuler la proposition</button><button class="btn ter" data-close>Fermer</button>`:`<button class="btn pri" id="taccept"${lack.length?' disabled':''}>${ic('check')}Accepter</button><button class="btn" id="tdecline">${ic('x')}Refuser</button><button class="btn ter" data-close>Fermer</button>`)
+    :t.status==='accepted'&&!myDone(t)?`<button class="btn pri" id="tdone">${ic('okc')}Cartes échangées, valider</button><button class="btn ter" data-close>Plus tard</button>`
     :`<button class="btn ter" data-close>Fermer</button>`;
   $('#tdlb').dataset.id=t.id||'';
   $('#tdlb').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between"><h2>Échange avec ${esc(other)}</h2><button class="btn ter" data-close aria-label="Fermer">${ic('x')}</button></div>
