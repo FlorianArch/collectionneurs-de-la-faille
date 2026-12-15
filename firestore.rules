@@ -30,6 +30,37 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Propositions d'échange entre deux membres.
+    // L'auteur (from) crée la proposition ; le destinataire (to) l'accepte ou la refuse ;
+    // l'auteur peut l'annuler tant qu'elle est en attente. Chacun ne marque que ses propres
+    // champs « vu » et « appliqué ». Le contenu (cartes, personnes) ne change jamais.
+    match /trades/{id} {
+      function party() {
+        return signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      }
+      function changes() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      function sameStatus() { return request.resource.data.status == resource.data.status; }
+
+      allow read: if party();
+      allow create: if isMember()
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.to != request.auth.uid
+        && exists(/databases/$(database)/documents/members/$(request.resource.data.to))
+        && request.resource.data.status == 'pending'
+        && request.resource.data.give is map && request.resource.data.take is map
+        && request.resource.data.appliedTo == false && request.resource.data.appliedFrom == false;
+      allow update: if signedIn() && (
+        (resource.data.to == request.auth.uid
+          && changes().hasOnly(['status', 'seenTo', 'seenFrom', 'appliedTo', 'upd'])
+          && (sameStatus() || (resource.data.status == 'pending' && request.resource.data.status in ['accepted', 'declined'])))
+        ||
+        (resource.data.from == request.auth.uid
+          && changes().hasOnly(['status', 'seenFrom', 'seenTo', 'appliedFrom', 'upd'])
+          && (sameStatus() || (resource.data.status == 'pending' && request.resource.data.status == 'cancelled')))
+      );
+      allow delete: if false;
+    }
+
     // Profil (pseudo, partage) et données de chaque joueur.
     match /players/{uid} {
       allow read: if isMe(uid) || (isMember() && resource.data.shared == true);
