@@ -401,12 +401,12 @@ function buildFilters(){const x=lb();
   $('#doms').innerHTML=['fury','calm','mind','body','chaos','order'].map(k=>`<button class="dm" data-dom="${k}" aria-pressed="${F.d.has(k)}" aria-label="${x.D[k]}" title="${x.D[k]}" style="background:${dc(k)}"></button>`).join('');
   if(!$('#setsel'))$('#filtbtn').insertAdjacentHTML('beforebegin','<select id="setsel"></select>');
   $('#setsel').setAttribute('aria-label',t('f.set'));$('#setsel').innerHTML=`<option value="">Toutes</option>${Object.entries(x.S).map(([k,v])=>`<option value="${k}"${F.s.has(k)?' selected':''}>${v}</option>`).join('')}`;
-  $('#fgrid').innerHTML=G.map(([l,opts],g)=>g===0||g===2?'':`<fieldset><legend>${l}</legend>${opts.map(([v,txt,col])=>`<label class="ck"><input type="checkbox" data-g="${g}" value="${v}"${GSETS[g].has(v)?' checked':''}>${col?`<i class="dot" style="background:${col}"></i>`:''}${txt}</label>`).join('')}</fieldset>`).join('')+`<fieldset><legend>${t('f.show')}</legend><label class="ck"><input type="checkbox" id="fown"${F.own?' checked':''}>${t('f.own')}</label><label class="ck"><input type="checkbox" id="fvar"${F.var?' checked':''}>${t('f.var')}</label></fieldset>`}
-$('#fgrid').addEventListener('change',e=>{const i=e.target;if(i.id==='fown')F.own=i.checked;else if(i.id==='fvar')F.var=i.checked;else{const s=GSETS[+i.dataset.g];i.checked?s.add(i.value):s.delete(i.value)}shown=48;renderCards()});
+  $('#fgrid').innerHTML=G.map(([l,opts],g)=>g===0||g===2?'':`<fieldset><legend>${l}</legend>${opts.map(([v,txt,col])=>`<label class="ck"><input type="checkbox" data-g="${g}" value="${v}"${GSETS[g].has(v)?' checked':''}>${col?`<i class="dot" style="background:${col}"></i>`:''}${txt}</label>`).join('')}</fieldset>`).join('')+`<fieldset><legend>${t('f.show')}</legend><label class="ck"><input type="checkbox" id="fown"${F.own?' checked':''}>${t('f.own')}</label>${member&&Object.keys(friends).length?`<label class="ck"><input type="checkbox" id="ffr"${F.fr?' checked':''}>Chez mes potes</label>`:''}<label class="ck"><input type="checkbox" id="fvar"${F.var?' checked':''}>${t('f.var')}</label></fieldset>`}
+$('#fgrid').addEventListener('change',e=>{const i=e.target;if(i.id==='ffr')F.fr=i.checked;else if(i.id==='fown')F.own=i.checked;else if(i.id==='fvar')F.var=i.checked;else{const s=GSETS[+i.dataset.g];i.checked?s.add(i.value):s.delete(i.value)}shown=48;renderCards()});
 $('#doms').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;const k=b.dataset.dom;F.d.has(k)?F.d.delete(k):F.d.add(k);b.setAttribute('aria-pressed',F.d.has(k));shown=48;renderCards()});
 $('#srow').addEventListener('change',e=>{if(e.target.id!=='setsel')return;F.s.clear();if(e.target.value)F.s.add(e.target.value);shown=48;renderCards()});
-$('#clearf').onclick=()=>{GSETS.forEach(s=>s.clear());F.own=F.var=false;buildFilters();shown=48;renderCards()};
-const nActive=()=>F.t.size+F.r.size+F.c.size+(F.own?1:0)+(F.var?1:0);
+$('#clearf').onclick=()=>{GSETS.forEach(s=>s.clear());F.own=F.var=F.fr=false;buildFilters();shown=48;renderCards()};
+const nActive=()=>F.t.size+F.r.size+F.c.size+(F.own?1:0)+(F.var?1:0)+(F.fr?1:0);
 
 function legDomains(d){const l=BY[d.leg];return l?l.d.filter(x=>x!=='colorless'):[]}
 function legTag(d){const l=BY[d.leg];return l&&l.g?l.g[0]:null}
@@ -414,6 +414,7 @@ const srch=c=>c._s+' '+(frName(c)+' '+frSub(c)).toLowerCase();
 function match(c){
   if(c.v&&!F.var)return false;
   if(F.own&&!own(c.i))return false;
+  if(F.fr&&!Object.values(friends).some(f=>f.coll[c.i]))return false;
   if(F.d.size&&!c.d.some(d=>F.d.has(d)))return false;
   if(F.t.size&&!F.t.has(c.t))return false;
   if(F.s.size&&!F.s.has(c.set))return false;
@@ -621,7 +622,7 @@ function watchFriends(){const {S}=fb,db=fb.db;
         friendUnsubs[id]=[S.onSnapshot(base('coll'),s=>{const c={};s.docs.forEach(x=>{const q=x.data().q;if(q>0)c[x.id]=q});friends[id].coll=c;tradeRefresh()},()=>{}),
           S.onSnapshot(base('decks'),s=>{const c={};s.docs.forEach(x=>{c[x.id]=x.data()});friends[id].decks=c;tradeRefresh()},()=>{})]}});
     Object.keys(friends).forEach(id=>{if(!seen.has(id)){(friendUnsubs[id]||[]).forEach(u=>u());delete friendUnsubs[id];delete friends[id]}});
-    tradeRefresh()},e=>console.error(e)))}
+    tradeRefresh();buildFilters()},e=>console.error(e)))}
 function tradeRefresh(){later('tr',()=>{if(location.hash==='#echanges')renderTrades();if($('#dlg').open&&$('#dlb').dataset.id)openCard($('#dlb').dataset.id)},200)}
 
 async function signIn(){const {A}=fb,p=new A.GoogleAuthProvider();
@@ -664,7 +665,18 @@ function missingOf(cl,dks){const {n}=byName(cl),nd=needs(dks),out={};for(const[k
 const anyId=k=>{const L=CARDS.filter(c=>key(c)===k);return (L.find(c=>!c.v)||L[0]||{}).i};
 function trRow(id,left,who){const c=BY[id];if(!c)return'';const p=price(c);
   return `<div class="row"><span class="c">${left}</span><button class="n" data-open="${c.i}">${esc(c.n+(c.s?', '+c.s:''))}<small class="who">${who}</small></button>${p!=null?`<span class="pr">${eur(p)}</span>`:''}</div>`}
+let potes=null,pq='';
+function renderPote(box){const f=friends[potes];if(!f){potes=null;return renderTrades()}
+  const ids=Object.keys(f.coll).filter(i=>BY[i]);const tot=ids.reduce((a,i)=>a+f.coll[i],0);
+  const L=CARDS.filter(c=>f.coll[c.i]&&(!pq||srch(c).includes(pq)));
+  const missing=L.filter(c=>!ownName(key(c))).length;
+  box.innerHTML=`<div class="acts"><button class="btn ter" id="poteback">${ic('left')}Échanges</button></div>
+  <h2 style="font-size:var(--t-titre)">${esc(f.name)}</h2><p class="resume" style="margin-bottom:var(--e3)"><b>${tot}</b> ${tot>1?'cartes':'carte'}, <b>${ids.length}</b> ${ids.length>1?'différentes':'différente'}${missing?`, dont <b>${missing}</b> que tu n’as pas`:''}</p>
+  <input id="pq" type="search" value="${esc(pq)}" placeholder="Rechercher" aria-label="Rechercher dans sa collection" style="width:100%;font-size:16px;padding:var(--e2) var(--e3);border-radius:var(--rayon);border:1px solid var(--trait-fort);background:var(--surface);color:var(--texte);min-height:44px;margin-bottom:var(--e3)">
+  <div class="grid c2">${L.slice(0,300).map(c=>{const mine=ownName(key(c));return `<article class="k" data-id="${c.i}"><div class="im"><button class="vis" data-open="${c.i}" data-bg="${bg(c)}" aria-label="${esc(disp(c))}"></button><b class="tag">${f.coll[c.i]}</b>${mine?'':'<i class="buy">tu ne l’as pas</i>'}</div><span class="nmx"><b>${esc(c.n)}</b>${esc(c.s||lb().T[c.t]||'')}${price(c)!=null?', '+eur(price(c)):''}</span></article>`}).join('')||'<div class="vide">Aucune carte.</div>'}</div>`;
+  lazy()}
 function renderTrades(){const box=$('#trades');if(!box)return;
+  if(potes&&user&&member)return renderPote(box);
   if(!CFG){box.innerHTML='<div class="vide">Indisponible hors connexion.</div>';return}
   if(!user){box.innerHTML='<div class="vide">Connecte-toi pour voir les collections du groupe.<button class="btn pri" id="gsign2">Se connecter avec Google</button></div>';return}
   if(!member){box.innerHTML='<div class="vide">Il te faut le code du groupe.<button class="btn pri" data-acct>Entrer le code</button></div>';return}
@@ -678,6 +690,7 @@ function renderTrades(){const box=$('#trades');if(!box)return;
   const allRows=Object.entries(all).sort((a,b)=>(price(BY[b[1].id])||0)-(price(BY[a[1].id])||0)).slice(0,80).map(([k,v])=>trRow(v.id,v.q,v.w.join(', ')));
   const noDeck=!Object.keys(decks).length;
   box.innerHTML=`${me.shared?'':'<div class="conf" style="border-color:var(--trait-fort)"><span style="flex:1">Ta collection n’est pas partagée.</span><button class="btn" id="shareon">Partager</button></div>'}
+  <div class="tr"><h2>Collections</h2>${F_.map(([id,f])=>{const n=Object.values(f.coll).reduce((a,b)=>a+b,0);return `<div class="row"><button class="n" data-pote="${esc(id)}">${esc(f.name)}<small>${n} ${n>1?'cartes':'carte'}</small></button>${ic('left').replace('class="i"','class="i" style="transform:scaleX(-1);color:var(--texte-2)"')}</div>`}).join('')}</div>
   <div class="tr"><h2>Pour toi</h2>${give.join('')||`<div class="vd">${noDeck?'Rien à chercher sans deck.':'Rien pour tes decks.'}</div>`}</div>
   <div class="tr"><h2>Pour eux</h2>${take.join('')||'<div class="vd">Rien pour leurs decks.</div>'}</div>
   <div class="tr"><h2>Leurs doubles</h2>${allRows.join('')||'<div class="vd">Aucun double.</div>'}</div>`}
@@ -735,6 +748,9 @@ let invHidden=false;try{invHidden=localStorage.getItem('rb-inv')==='1'}catch(e){
 function renderInvite(){$('#invite').hidden=!CFG||!!user||invHidden||!fb}
 $('#invgo').onclick=()=>signIn();$('#invx').onclick=()=>{invHidden=true;try{localStorage.setItem('rb-inv','1')}catch(e){}renderInvite()};
 {let y0=scrollY;addEventListener('scroll',()=>{const y=scrollY,h=$('#hdr');if(y>160&&y>y0+6)h.classList.add('up');else if(y<y0-6||y<60)h.classList.remove('up');y0=y},{passive:true})}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pote]');if(b){potes=b.dataset.pote;pq='';renderTrades();scrollTo(0,0);return}if(e.target.closest('#poteback')){potes=null;renderTrades();scrollTo(0,0)}});
+document.addEventListener('input',e=>{if(e.target.id==='pq'){pq=e.target.value.trim().toLowerCase();later('pq',()=>{const pos=e.target.selectionStart;renderTrades();const i=$('#pq');if(i){i.focus();i.setSelectionRange(pos,pos)}},200)}});
 function route(){const v=(location.hash||'#cartes').slice(1);if($('#dlg').open)$('#dlg').close();const ok=['cartes','collection','decks','echanges','galerie'].includes(v)?v:'cartes';
   if(ok!=='cartes')addMode=false;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
