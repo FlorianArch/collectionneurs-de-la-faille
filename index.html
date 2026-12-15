@@ -135,6 +135,7 @@ legend{font-size:var(--t-legende);color:var(--texte-2);margin-bottom:var(--e1)}
 .k.no .vis{opacity:.45;filter:grayscale(.5)}
 .k .im{position:relative}
 .k .tag{position:absolute;right:4px;bottom:4px;background:var(--accent);color:var(--accent-texte);font:600 var(--t-legende)/1 var(--f-texte);padding:4px 7px;border-radius:var(--rayon-petit);pointer-events:none;font-variant-numeric:tabular-nums}
+.k .ori{position:absolute;left:4px;top:4px;background:var(--fond);color:var(--texte-2);font-size:11px;line-height:1;padding:3px 5px;border:1px solid var(--trait-fort);border-radius:var(--rayon-petit);pointer-events:none}
 .k .buy{position:absolute;left:4px;bottom:4px;background:var(--fond);color:var(--texte-2);font-size:11px;line-height:1;padding:4px 6px;border:1px solid var(--trait-fort);border-radius:var(--rayon-petit);pointer-events:none}
 .k .mn,.k .inf{position:absolute;top:4px;width:36px;height:36px;display:grid;place-items:center;background:var(--fond);color:var(--texte);border:1px solid var(--trait-fort);border-radius:var(--rayon);padding:0;opacity:.92}
 .k .mn{left:4px}.k .inf{right:4px;font:600 var(--t-courant) var(--f-titre)}
@@ -558,19 +559,23 @@ function legDomains(d){const l=BY[d.leg];return l?l.d.filter(x=>x!=='colorless')
 /* tag de champion de la légende (ex. Kennen pour « Yordle, Kennen ») : le champion choisi doit le porter, dans les couleurs de la légende */
 function legTag(d){const l=BY[d.leg];return l&&l.g?(l.g.find(g=>!NOTCH.has(g))||l.g[0]):null}
 const srch=c=>c._s+' '+(frName(c)+' '+frSub(c)).toLowerCase();
+/* Proving Grounds (OGS) : boîte de 4 decks. 24 cartes exclusives OGS + des cartes d'Origins réimprimées dans les decks
+   (listes publiées des decks Annie, Lux, Garen et Master Yi). Le choix « Proving Grounds » montre tout le contenu de la boîte. */
+const PG=new Set(["005", "007", "013", "042", "046", "048", "049", "052", "055", "084", "085", "087", "088", "089", "095", "103", "105", "126", "127", "129", "130", "131", "132", "134", "137", "142", "166", "169", "170", "171", "174", "176", "185", "191", "206", "210", "211", "214", "215", "219", "222", "279", "288", "294", "296"].map(n=>`ogn-${n}-298`));
+const inSet=c=>F.s.has(c.set)||(F.s.has('OGS')&&PG.has(c.i));
 function match(c){
   if(c.v&&!F.var)return false;
   if(F.own&&!own(c.i))return false;
   if(F.fr&&!Object.values(friends).some(f=>f.coll[c.i]))return false;
   if(F.d.size&&!c.d.some(d=>F.d.has(d)))return false;
   if(F.t.size&&!F.t.has(c.t))return false;
-  if(F.s.size&&!F.s.has(c.set))return false;
+  if(F.s.size&&!inSet(c))return false;
   if(F.r.size&&!F.r.has(c.r))return false;
   if(F.c.size){const e=c.e??-1;if(!F.c.has(e>=7?'7+':String(e)))return false}
   if(addMode&&curDeck){if(c.t==='legend'||c.t==='token')return false;const ld=legDomains(curDeck);if(ld.length&&!c.d.every(d=>d==='colorless'||ld.includes(d)))return false}
   if(F.q&&!srch(c).includes(F.q))return false;
   return true}
-function sorted(list){const s=F.sort;if(s==='set')return list;
+function sorted(list){const s=F.sort;if(s==='set')return F.s.has('OGS')?[...list.filter(c=>c.set!=='OGN'),...list.filter(c=>c.set==='OGN')]:list;
   const cmp=(a,b)=>disp(a).localeCompare(disp(b));
   return [...list].sort(s==='name'?cmp:s==='cost'?(a,b)=>(a.e??99)-(b.e??99)||cmp(a,b):s==='price'?(a,b)=>(price(b)??-1)-(price(a)??-1):(a,b)=>(b.m??-1)-(a.m??-1))}
 
@@ -582,7 +587,7 @@ function tile(c){const q=own(c.i),inDeck=addMode&&curDeck,nmd=named();
   const badge=inDeck?(dqty(c.i)?`<b class="tag">${dqty(c.i)}</b>`:''):(q?`<b class="tag">${q}</b>`:'');
   const extra=inDeck?(!q&&c.t!=='rune'?'<i class="buy">à acheter</i>':'')+`<button class="inf" data-open="${c.i}" aria-label="Fiche de ${esc(c.n)}">${ic('info')}</button>`:saisie?(q?`<button class="mn" data-q="-1" aria-label="Retirer un ${esc(c.n)}">${ic('minus')}</button>`:'')+`<button class="inf" data-open="${c.i}" aria-label="Fiche de ${esc(c.n)}">${ic('info')}</button>`:'';
   const p=price(c);
-  return `<article class="k${!inDeck&&!q&&!F.own?' no':''}" data-id="${c.i}"><div class="im"><button class="vis" ${act} data-bg="${bg(c)}" aria-label="${esc(disp(c))}${q?', '+q+' possédée'+(q>1?'s':''):''}"></button>${badge}${extra}</div>${nmd?`<span class="nmx"><b>${esc(nm(c))}</b>${p!=null?eur(p):'Pas de prix'}</span>`:''}</article>`}
+  return `<article class="k${!inDeck&&!q&&!F.own?' no':''}" data-id="${c.i}"><div class="im"><button class="vis" ${act} data-bg="${bg(c)}" aria-label="${esc(disp(c))}${q?', '+q+' possédée'+(q>1?'s':''):''}"></button>${badge}${extra}${F.s.has('OGS')&&PG.has(c.i)?'<i class="ori">Origins</i>':''}</div>${nmd?`<span class="nmx"><b>${esc(nm(c))}</b>${p!=null?eur(p):'Pas de prix'}</span>`:''}</article>`}
 function crow(c){const p=price(c);return `<div class="row" data-id="${c.i}"><span class="set">${esc(c.c.split('/')[0])}</span><button class="n" data-open="${c.i}">${esc(c.n)}${c.s?`<small>${esc(c.s)}</small>`:''}</button>${p!=null?`<span class="pr">${eur(p)}</span>`:''}${qtyCtl(c.i)}</div>`}
 let LIST=[];
 function renderCards(){
