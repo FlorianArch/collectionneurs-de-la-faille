@@ -535,7 +535,8 @@ $('#clearf').onclick=()=>{GSETS.forEach(s=>s.clear());F.own=F.var=F.fr=false;bui
 const nActive=()=>F.t.size+F.r.size+F.c.size+(F.own?1:0)+(F.var?1:0)+(F.fr?1:0);
 
 function legDomains(d){const l=BY[d.leg];return l?l.d.filter(x=>x!=='colorless'):[]}
-function legTag(d){const l=BY[d.leg];return l&&l.g?l.g[0]:null}
+/* tag de champion de la légende (ex. Kennen pour « Yordle, Kennen ») : le champion choisi doit le porter, dans les couleurs de la légende */
+function legTag(d){const l=BY[d.leg];return l&&l.g?(l.g.find(g=>!NOTCH.has(g))||l.g[0]):null}
 const srch=c=>c._s+' '+(frName(c)+' '+frSub(c)).toLowerCase();
 function match(c){
   if(c.v&&!F.var)return false;
@@ -663,7 +664,7 @@ function needOf(k){const d=curDeck;let n=0;for(const s of ['main','runes','bf','
 function renderDeck(){const d=curDeck;if(!d)return;
   fillLegends();$('#dleg').value=d.leg||'';
   const tag=legTag(d);
-  const champs=CARDS.filter(c=>c.t==='unit'&&(c.st||[]).includes('champion')&&!c.v&&tag&&(c.g||[]).includes(tag));
+  const ldom=legDomains(d),champs=CARDS.filter(c=>c.t==='unit'&&(c.st||[]).includes('champion')&&!c.v&&tag&&(c.g||[]).includes(tag)&&c.d.every(x=>x==='colorless'||ldom.includes(x)));
   $('#dchamp').innerHTML=`<option value="">${tag?(fr()?'Choisir un champion':'Choose a champion'):(fr()?'Choisis d’abord une légende':'Choose a legend first')}</option>`+champs.map(c=>`<option value="${c.i}">${esc(disp(c))}, ${fr()?'coût':'cost'} ${c.e} (${esc(c.c)})</option>`).join('');
   $('#dchamp').value=d.champ||'';$('#dchamp').disabled=!tag;
   const l=BY[d.leg];if($('#dart').dataset.leg!==(d.leg||'')){$('#dart').dataset.leg=d.leg||'';$('#dart').innerHTML=art(l)}$('#dsub').textContent=l?disp(l):(fr()?'Choisis une légende':'Choose a legend');
@@ -873,7 +874,7 @@ function renderTrades(){const box=$('#trades');if(!box)return;
     ${pView==='coll'?albMarkup('p'):`<div class="seg vseg" id="xseg" role="group"></div>${albMarkup('x')}<div class="dfoot"><div><span class="lk" id="xsum"></span><button class="btn ter" id="xclear">${ic('del')}Vider</button><button class="btn pri" id="xsend">${ic('send')}Envoyer</button></div></div>`}`}
   if(pView==='coll'){const q=id=>f.coll[id]||0,n=Object.values(f.coll).reduce((a,b)=>a+b,0);
     drawAlbum('p',{qty:q,tot:n?`${n} ${n>1?'cartes':'carte'}`:'',
-      filters:[['his','Ses cartes',c=>q(c.i)],['all','Toutes',c=>!c.v],['new','Nouvelles',c=>q(c.i)&&!ownName(key(c))]],
+      filters:[['his','Ses cartes',c=>q(c.i)],['new','Nouvelles',c=>q(c.i)&&!ownName(key(c))]],
       empty:{his:'Aucune carte de cette extension.',new:'Rien de nouveau pour toi ici.'},
       card:c=>{const n=q(c.i),nv=n&&!ownName(key(c));return `<article class="k${n?'':' no'}" data-id="${c.i}"><div class="im"><button class="vis" data-open="${c.i}" data-bg="${bg(c)}" aria-label="${esc(disp(c))}${n?', '+n:''}"></button>${n?`<b class="tag">${n}</b>`:''}${nv?'<i class="nv">nouv.</i>':''}</div></article>`}})}
   else{const get=xSide==='get',src=get?(id=>f.coll[id]||0):own,pick=get?d.get:d.give;
@@ -882,7 +883,7 @@ function renderTrades(){const box=$('#trades');if(!box)return;
     $('#xsum').textContent=(COUNTER&&COUNTER.to===potes?'Contre-proposition · ':'')+(nG||nD?`Reçois ${nG} · donnes ${nD}`:'Touche les cartes à échanger');
     $('#xsend').disabled=!(nG||nD);$('#xclear').hidden=!(nG||nD);
     drawAlbum('x',{qty:src,extra:62,no5:true,tot:get?`Chez ${f.name}`:'Chez toi',
-      filters:[['all','Toutes',c=>src(c.i)],['deck',get?'Tes decks':'Ses decks',c=>src(c.i)&&want[key(c)]],['sel','Choisies',c=>pick[c.i]]],
+      filters:[['all','Toutes',c=>src(c.i)],...(get?[['deck','Tes decks',c=>src(c.i)&&want[key(c)]]]:[]),['sel','Choisies',c=>pick[c.i]]],
       empty:{all:get?`${esc(f.name)} n’a aucune carte de cette extension.`:'Tu n’as aucune carte de cette extension.',deck:'Aucune carte utile aux decks ici.',sel:'Aucune carte choisie dans cette extension.'},
       card:c=>{const n=src(c.i),k=pick[c.i]||0;return `<article class="k${k?' pick':''}" data-id="${c.i}"><div class="im"><button class="vis" data-xp="1" data-bg="${bg(c)}" aria-label="${esc(disp(c))} : en choisir un (${k} sur ${n})"></button><b class="tag">${k?k+'/'+n:n}</b>${k?`<button class="mn" data-xp="-1" aria-label="En retirer un">${ic('minus')}</button>`:''}<button class="inf" data-open="${c.i}" aria-label="Fiche de ${esc(c.n)}">${ic('info')}</button></div></article>`}})}}
 document.addEventListener('click',e=>{
