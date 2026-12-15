@@ -271,9 +271,9 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
 <footer style="max-width:1240px;margin:auto;padding:0 var(--e4) var(--e6);font-size:var(--t-legende);color:var(--texte-3)">Cartes et visuels : Riot Games. Prix : Cardmarket.</footer>
 
 <style>
-dialog{border:1px solid var(--trait-fort);padding:0;border-radius:var(--rayon);background:var(--surface);color:var(--texte);width:min(880px,96vw);max-height:92vh}
+dialog{border:1px solid var(--trait-fort);padding:0;overflow:hidden;border-radius:var(--rayon);background:var(--surface);color:var(--texte);width:min(880px,96vw);max-height:92vh}
 dialog::backdrop{background:var(--voile)}
-.dl{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--e5);padding:var(--e5);overflow:auto;max-height:92vh}
+.dl{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--e5);padding:var(--e5);overflow:auto;max-height:calc(92vh - 2px);overscroll-behavior:contain}
 @media(max-width:640px){.dl{grid-template-columns:minmax(0,1fr);padding:var(--e4)}.dl .vis{max-width:280px;margin:auto}}
 .dl h2{font-size:var(--t-page)}
 .dl .sub{color:var(--texte-2);font-size:var(--t-sous-titre)}
