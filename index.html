@@ -54,11 +54,12 @@ header.up{transform:translateY(-100%)}
 #saisie{border-color:transparent;color:var(--texte)}
 #saisie[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-texte)}
 .cbar{max-width:1240px;margin:auto;padding:0 var(--e3) var(--e2);display:grid;gap:var(--e2)}
-.cbar .r{display:grid;grid-template-columns:minmax(0,1fr) 144px 44px;gap:var(--e2);align-items:stretch}
+.cbar .r{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:var(--e2);align-items:stretch}
 .cbar input,.cbar select{-webkit-appearance:none;appearance:none;margin:0;height:44px;font-size:16px;line-height:1.2;padding:0 var(--e3);border-radius:var(--rayon);border:1px solid var(--trait-fort);background:var(--surface);color:var(--texte);width:100%}
 .cbar input::-webkit-search-decoration{-webkit-appearance:none}
 .cbar .sel{position:relative;display:block}
 .cbar .sel select{padding-right:32px;text-overflow:ellipsis}
+.cbar .sel select.on{border-color:var(--accent);color:var(--accent)}
 .cbar .sel svg{position:absolute;right:10px;top:50%;width:16px;height:16px;margin-top:-8px;transform:rotate(-90deg);fill:var(--texte-2);pointer-events:none}
 .cbar .ib{background:var(--surface);color:var(--texte)}
 .ib{width:44px;height:44px;flex:none;display:grid;place-items:center;background:none;border:1px solid var(--trait-fort);border-radius:var(--rayon);color:var(--texte-2);padding:0;position:relative}
@@ -167,7 +168,7 @@ legend{font-size:var(--t-legende);color:var(--texte-2);margin-bottom:var(--e1)}
     <div class="fgrid" id="fgrid"></div>
     <div class="r"><label class="lbl"><span>Trier par</span><select id="sort"></select></label><button class="btn ter" id="clearf">Effacer les filtres</button></div>
   </div>
-  <div class="meta" style="align-items:center"><span id="cnt" class="num"></span><span id="langnote"></span><button class="ib" id="cols" aria-pressed="false" aria-label="Afficher les noms, 2 cartes par ligne" title="2 colonnes avec les noms" style="margin-left:auto"><svg class="i"><use href="#i-cols"/></svg></button></div>
+  <div class="meta" style="align-items:center"><span id="cnt" class="num"></span><label class="setpick sp2"><span id="setl">Toutes les extensions</span><svg class="i" aria-hidden="true"><use href="#i-left"/></svg><select id="setsel" aria-label="Extension"></select></label><span id="langnote"></span><button class="ib" id="cols" aria-pressed="false" aria-label="Afficher les noms, 2 cartes par ligne" title="2 colonnes avec les noms" style="margin-left:auto"><svg class="i"><use href="#i-cols"/></svg></button></div>
   <div class="grid" id="res"></div>
   <div id="sent" style="height:1px"></div>
 </section>
@@ -190,6 +191,9 @@ th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
 .note{font-size:var(--t-legende);color:var(--texte-3);margin-top:var(--e2)}
 .mut{color:var(--texte-2);font-size:var(--t-legende)}
 .alb-h{display:flex;align-items:center;gap:var(--e3);justify-content:space-between}
+.setpick.sp2{font-size:var(--t-sous-titre);min-width:0;flex:0 1 auto;order:-1;margin-right:auto;min-height:44px}
+#v-cartes .meta{flex-wrap:nowrap}
+@media(max-width:374px){.setpick.sp2{font-size:var(--t-courant);gap:var(--e1)}#v-cartes .meta{gap:var(--e2)}}.sp2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sp2 svg{flex:none}.sp2.on{color:var(--accent)}
 .setpick{position:relative;display:inline-flex;align-items:center;gap:var(--e2);min-height:44px;font:600 var(--t-titre)/1.1 var(--f-titre);color:var(--texte);cursor:pointer}
 .setpick svg{transform:rotate(-90deg);color:var(--accent)}
 .setpick select{position:absolute;inset:0;opacity:0;width:100%;font-size:16px;cursor:pointer}
@@ -541,12 +545,12 @@ const GSETS=[F.d,F.t,F.s,F.r,F.c];
 function buildFilters(){const x=lb();
   const G=[[t('f.dom'),Object.entries(x.D).map(([k,v])=>[k,v,dc(k)])],[t('f.type'),Object.entries(x.T).filter(([k])=>k!=='token'&&k!=='other')],[t('f.set'),Object.entries(x.S)],[t('f.rar'),Object.entries(x.R)],[t('f.cost'),COSTS.map(c=>[c,c])]];
   $('#doms').innerHTML=['fury','calm','mind','body','chaos','order'].map(k=>`<button class="dm" data-dom="${k}" aria-pressed="${F.d.has(k)}" aria-label="${x.D[k]}" title="${x.D[k]}" style="background:${dc(k)}"></button>`).join('');
-  if(!$('#setsel'))$('#filtbtn').insertAdjacentHTML('beforebegin','<span class="sel"><select id="setsel"></select><svg aria-hidden="true"><use href="#i-left"/></svg></span>');
-  $('#setsel').setAttribute('aria-label',t('f.set'));$('#setsel').innerHTML=`<option value="">Extensions</option>${Object.entries(x.S).map(([k,v])=>`<option value="${k}"${F.s.has(k)?' selected':''}>${v}</option>`).join('')}`;
+  $('#setsel').setAttribute('aria-label',t('f.set'));$('#setsel').innerHTML=`<option value="">Toutes les extensions</option>${Object.entries(x.S).map(([k,v])=>`<option value="${k}"${F.s.has(k)?' selected':''}>${v}</option>`).join('')}`;
+  $('#setsel').closest('.sp2').classList.toggle('on',F.s.size>0);$('#setl').textContent=F.s.size===1?x.S[[...F.s][0]]:'Toutes les extensions';
   $('#fgrid').innerHTML=G.map(([l,opts],g)=>g===0||g===2?'':`<fieldset><legend>${l}</legend>${opts.map(([v,txt,col])=>`<label class="ck"><input type="checkbox" data-g="${g}" value="${v}"${GSETS[g].has(v)?' checked':''}>${col?`<i class="dot" style="background:${col}"></i>`:''}${txt}</label>`).join('')}</fieldset>`).join('')+`<fieldset><legend>${t('f.show')}</legend>${member&&Object.keys(friends).length?`<label class="ck"><input type="checkbox" id="ffr"${F.fr?' checked':''}>Chez mes potes</label>`:''}<label class="ck"><input type="checkbox" id="fvar"${F.var?' checked':''}>${t('f.var')}</label></fieldset>`}
 $('#fgrid').addEventListener('change',e=>{const i=e.target;if(i.id==='ffr')F.fr=i.checked;else if(i.id==='fown')F.own=i.checked;else if(i.id==='fvar')F.var=i.checked;else{const s=GSETS[+i.dataset.g];i.checked?s.add(i.value):s.delete(i.value)}shown=48;renderCards()});
 $('#doms').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;const k=b.dataset.dom;F.d.has(k)?F.d.delete(k):F.d.add(k);b.setAttribute('aria-pressed',F.d.has(k));shown=48;renderCards()});
-$('#srow').addEventListener('change',e=>{if(e.target.id!=='setsel')return;F.s.clear();if(e.target.value)F.s.add(e.target.value);shown=48;renderCards()});
+$('#setsel').addEventListener('change',e=>{F.s.clear();if(e.target.value)F.s.add(e.target.value);buildFilters();shown=48;renderCards()});
 $('#clearf').onclick=()=>{GSETS.forEach(s=>s.clear());F.own=F.fr=false;F.var=true;buildFilters();shown=48;renderCards()};
 const nActive=()=>F.t.size+F.r.size+F.c.size+(F.own?1:0)+(F.var?0:1)+(F.fr?1:0);
 
