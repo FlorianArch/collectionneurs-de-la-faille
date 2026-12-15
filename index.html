@@ -878,13 +878,12 @@ function renderTrades(){const box=$('#trades');if(!box)return;
       empty:{his:'Aucune carte de cette extension.',new:'Rien de nouveau pour toi ici.'},
       card:c=>{const n=q(c.i),nv=n&&!ownName(key(c));return `<article class="k${n?'':' no'}" data-id="${c.i}"><div class="im"><button class="vis" data-open="${c.i}" data-bg="${bg(c)}" aria-label="${esc(disp(c))}${n?', '+n:''}"></button>${n?`<b class="tag">${n}</b>`:''}${nv?'<i class="nv">nouv.</i>':''}</div></article>`}})}
   else{const get=xSide==='get',src=get?(id=>f.coll[id]||0):own,pick=get?d.get:d.give;
-    const want=get?missingOf(coll,decks):missingOf(f.coll,f.decks);
     $('#xseg').innerHTML=`<button data-xs="get" aria-pressed="${get}">${ic('down')}Tu reçois${nG?' '+nG:''}</button><button data-xs="give" aria-pressed="${!get}">${ic('up')}Tu donnes${nD?' '+nD:''}</button>`;
     $('#xsum').textContent=(COUNTER&&COUNTER.to===potes?'Contre-proposition · ':'')+(nG||nD?`Reçois ${nG} · donnes ${nD}`:'Touche les cartes à échanger');
     $('#xsend').disabled=!(nG||nD);$('#xclear').hidden=!(nG||nD);
     drawAlbum('x',{qty:src,extra:62,no5:true,tot:get?`Chez ${f.name}`:'Chez toi',
-      filters:[['all','Toutes',c=>src(c.i)],...(get?[['deck','Tes decks',c=>src(c.i)&&want[key(c)]]]:[]),['sel','Choisies',c=>pick[c.i]]],
-      empty:{all:get?`${esc(f.name)} n’a aucune carte de cette extension.`:'Tu n’as aucune carte de cette extension.',deck:'Aucune carte utile aux decks ici.',sel:'Aucune carte choisie dans cette extension.'},
+      filters:[['all','Toutes',c=>src(c.i)],['sel','Choisies',c=>pick[c.i]]],
+      empty:{all:get?`${esc(f.name)} n’a aucune carte de cette extension.`:'Tu n’as aucune carte de cette extension.',sel:'Aucune carte choisie dans cette extension.'},
       card:c=>{const n=src(c.i),k=pick[c.i]||0;return `<article class="k${k?' pick':''}" data-id="${c.i}"><div class="im"><button class="vis" data-xp="1" data-bg="${bg(c)}" aria-label="${esc(disp(c))} : en choisir un (${k} sur ${n})"></button><b class="tag">${k?k+'/'+n:n}</b>${k?`<button class="mn" data-xp="-1" aria-label="En retirer un">${ic('minus')}</button>`:''}<button class="inf" data-open="${c.i}" aria-label="Fiche de ${esc(c.n)}">${ic('info')}</button></div></article>`}})}}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-pote]');if(b){potes=b.dataset.pote;renderTrades();return}
