@@ -326,6 +326,10 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
 .av{position:relative;overflow:hidden}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
 .pals .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fond);color:var(--accent);border:1px solid var(--accent);font:600 var(--t-titre)/1 var(--f-titre)}
 .pals button[aria-pressed=true]{color:var(--texte)}
+.pals button{position:relative}.pals .pb{position:absolute;top:-4px;right:0;background:var(--accent);color:var(--accent-texte);font:600 11px/1 var(--f-texte);padding:3px 5px;border-radius:var(--rayon-petit)}
+.pals .av svg{width:22px;height:22px}
+.tsec{margin-bottom:var(--e5)}.tsec h3{font-size:var(--t-sous-titre);padding-bottom:var(--e1);border-bottom:1px solid var(--trait-fort)}
+.tsec h3 small{font:500 var(--t-legende) var(--f-texte);color:var(--texte-2)}
 .pals button[aria-pressed=true] .av{background:var(--accent);color:var(--accent-texte)}
 .vseg,.dtabs{max-width:560px}
 .vseg{margin-bottom:var(--e3)}.vseg button{flex:1;min-height:40px;font-size:var(--t-courant)}
@@ -865,11 +869,21 @@ function renderTrades(){const box=$('#trades');if(!box)return;
   if(!member){box.innerHTML='<div class="vide">Il te faut le code du groupe.<button class="btn pri" data-acct>Entrer le code</button></div>';return}
   const F_=Object.entries(friends).sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||''));
   const share=me.shared?'':'<div class="conf" style="border-color:var(--trait-fort)"><span style="flex:1">Ta collection n’est pas partagée : tes potes ne peuvent pas te proposer d’échange.</span><button class="btn" id="shareon">Partager</button></div>';
-  if(!F_.length){box.innerHTML=share+'<div class="vide">Personne d’autre ne partage sa collection pour l’instant.</div>';return}
+  const T=Object.values(TRADES),act=T.filter(t=>todo(t)||(t.status==='pending'&&!mine(t))).length;
+  const pals=`<div class="pals" role="group" aria-label="Mes échanges et mes potes"><button data-pote="__cours" aria-pressed="${potes==='__cours'}"><span class="av">${ic('swap')}</span>En cours${act?`<b class="pb">${act}</b>`:''}</button>${F_.map(([id,x])=>`<button data-pote="${esc(id)}" aria-pressed="${id===potes}">${avatar(x.name,x.icon)}${esc(x.name)}</button>`).join('')}</div>`;
+  if(!potes)potes=act||!F_.length?'__cours':F_[0][0];
+  if(potes==='__cours'){document.body.dataset.ech='cours';box.dataset.k='';
+    const by=t=>(b,a)=>(a.upd||a.at)-(b.upd||b.at),sec=(h,L,e)=>`<div class="tsec"><h3>${h}${L.length?` <small>${L.length}</small>`:''}</h3>${L.length?`<div class="tlist">${L.map(tLine).join('')}</div>`:`<div class="vd">${e}</div>`}</div>`;
+    const done=t=>t.status==='accepted'&&t.appliedTo&&t.appliedFrom,old=T.filter(t=>done(t)||['declined','cancelled','countered'].includes(t.status)).sort(by()).slice(0,15);
+    box.innerHTML=share+pals+sec('À valider',T.filter(todo).sort(by()),'Rien à valider : les échanges acceptés apparaîtront ici.')
+      +sec('Propositions reçues',T.filter(t=>t.status==='pending'&&!mine(t)).sort(by()),'Aucune proposition reçue.')
+      +sec('En attente',T.filter(t=>(t.status==='pending'&&mine(t))||(t.status==='accepted'&&myDone(t)&&!hisDone(t))).sort(by()),'Rien en attente.')
+      +(old.length?sec('Historique',old,''):'');return}
+  if(!F_.length){box.innerHTML=share+pals+'<div class="vide">Personne d’autre ne partage sa collection pour l’instant.</div>';return}
   if(!potes||!friends[potes])potes=F_[0][0];
   const f=friends[potes],d=draft(potes),nG=sumQ(d.get),nD=sumQ(d.give);document.body.dataset.ech=pView;
-  if(!box.querySelector('.pals')||box.dataset.k!==potes+pView+F_.length+!!me.shared){box.dataset.k=potes+pView+F_.length+!!me.shared;
-    box.innerHTML=`${share}<div class="pals" role="group" aria-label="Mes potes">${F_.map(([id,x])=>`<button data-pote="${esc(id)}" aria-pressed="${id===potes}">${avatar(x.name,x.icon)}${esc(x.name)}</button>`).join('')}</div>
+  const bk=potes+pView+F_.length+!!me.shared+act;if(!box.querySelector('.pals')||box.dataset.k!==bk){box.dataset.k=bk;
+    box.innerHTML=`${share}${pals}
     <div class="seg vseg" role="group"><button data-pv="coll" aria-pressed="${pView==='coll'}">${ic('lib')}Sa collection</button><button data-pv="ech" aria-pressed="${pView==='ech'}">${ic('swap')}Échanger</button></div>
     ${pView==='coll'?albMarkup('p'):`<div class="seg vseg" id="xseg" role="group"></div>${albMarkup('x')}<div class="dfoot"><div><span class="lk" id="xsum"></span><button class="btn ter" id="xclear">${ic('del')}Vider</button><button class="btn pri" id="xsend">${ic('send')}Envoyer</button></div></div>`}`}
   if(pView==='coll'){const q=id=>f.coll[id]||0,n=Object.values(f.coll).reduce((a,b)=>a+b,0);
@@ -887,6 +901,7 @@ function renderTrades(){const box=$('#trades');if(!box)return;
       card:c=>{const n=src(c.i),k=pick[c.i]||0;return `<article class="k${k?' pick':''}" data-id="${c.i}"><div class="im"><button class="vis" data-xp="1" data-bg="${bg(c)}" aria-label="${esc(disp(c))} : en choisir un (${k} sur ${n})"></button><b class="tag">${k?k+'/'+n:n}</b>${k?`<button class="mn" data-xp="-1" aria-label="En retirer un">${ic('minus')}</button>`:''}<button class="inf" data-open="${c.i}" aria-label="Fiche de ${esc(c.n)}">${ic('info')}</button></div></article>`}})}}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-pote]');if(b){potes=b.dataset.pote;renderTrades();return}
+  const tr=e.target.closest('#trades [data-trade]');if(tr){openTrade(tr.dataset.trade);return}
   const v=e.target.closest('[data-pv]');if(v){pView=v.dataset.pv;renderTrades();return}
   const x=e.target.closest('[data-xs]');if(x){xSide=x.dataset.xs;renderTrades();return}
   const xp=e.target.closest('[data-xp]');if(xp&&potes){const id=xp.closest('[data-id]').dataset.id,d=draft(potes),pick=xSide==='get'?d.get:d.give,max=xSide==='get'?(friends[potes].coll[id]||0):own(id);
@@ -900,7 +915,7 @@ document.addEventListener('click',e=>{
    l'échange se fait en vrai, puis chacun le valide de son côté (appliedFrom / appliedTo), ce qui met à jour sa propre collection. */
 let TRADES={},applying=new Set();
 function watchTrades(){const {S}=fb,db=fb.db,uid=user.uid,col=S.collection(db,'trades');
-  const on=snap=>{snap.docChanges().forEach(ch=>{if(ch.type==='removed')delete TRADES[ch.doc.id];else TRADES[ch.doc.id]={...ch.doc.data(),id:ch.doc.id}});renderBell();if($('#ndlg').open&&$('#ndlg').dataset.m!=='notes')renderNotifs();const t=$('#tdlb').dataset.id;if($('#tdlg').open&&t&&TRADES[t])showTrade(TRADES[t],true)};
+  const on=snap=>{snap.docChanges().forEach(ch=>{if(ch.type==='removed')delete TRADES[ch.doc.id];else TRADES[ch.doc.id]={...ch.doc.data(),id:ch.doc.id}});renderBell();if(location.hash==='#echanges')later('trr',renderTrades,100);if($('#ndlg').open&&$('#ndlg').dataset.m!=='notes')renderNotifs();const t=$('#tdlb').dataset.id;if($('#tdlg').open&&t&&TRADES[t])showTrade(TRADES[t],true)};
   unsubs.push(S.onSnapshot(S.query(col,S.where('to','==',uid)),on,e=>console.error(e)));
   unsubs.push(S.onSnapshot(S.query(col,S.where('from','==',uid)),on,e=>console.error(e)))}
 const mine=t=>t.from===user.uid;
