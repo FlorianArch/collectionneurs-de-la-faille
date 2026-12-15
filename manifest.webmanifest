@@ -1,0 +1,23 @@
+{
+ "name": "Les collectionneurs de la faille",
+ "short_name": "La Faille",
+ "lang": "fr",
+ "start_url": "/",
+ "scope": "/",
+ "display": "browser",
+ "background_color": "#131315",
+ "theme_color": "#131315",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
