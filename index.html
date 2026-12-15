@@ -690,7 +690,7 @@ function renderTrades(){const box=$('#trades');if(!box)return;
   const allRows=Object.entries(all).sort((a,b)=>(price(BY[b[1].id])||0)-(price(BY[a[1].id])||0)).slice(0,80).map(([k,v])=>trRow(v.id,v.q,v.w.join(', ')));
   const noDeck=!Object.keys(decks).length;
   box.innerHTML=`${me.shared?'':'<div class="conf" style="border-color:var(--trait-fort)"><span style="flex:1">Ta collection n’est pas partagée.</span><button class="btn" id="shareon">Partager</button></div>'}
-  <div class="tr"><h2>Collections</h2>${F_.map(([id,f])=>{const n=Object.values(f.coll).reduce((a,b)=>a+b,0);return `<div class="row"><button class="n" data-pote="${esc(id)}">${esc(f.name)}<small>${n} ${n>1?'cartes':'carte'}</small></button>${ic('left').replace('class="i"','class="i" style="transform:scaleX(-1);color:var(--texte-2)"')}</div>`}).join('')}</div>
+  <div class="tr"><h2>Collections</h2>${F_.map(([id,f])=>{const n=Object.values(f.coll).reduce((a,b)=>a+b,0);return `<div class="row"><button class="n" data-pote="${esc(id)}">${esc(f.name)}<small>${n?n+' '+(n>1?'cartes':'carte'):'Aucune carte'}</small></button>${ic('left').replace('class="i"','class="i" style="transform:scaleX(-1);color:var(--texte-2)"')}</div>`}).join('')}</div>
   <div class="tr"><h2>Pour toi</h2>${give.join('')||`<div class="vd">${noDeck?'Rien à chercher sans deck.':'Rien pour tes decks.'}</div>`}</div>
   <div class="tr"><h2>Pour eux</h2>${take.join('')||'<div class="vd">Rien pour leurs decks.</div>'}</div>
   <div class="tr"><h2>Leurs doubles</h2>${allRows.join('')||'<div class="vd">Aucun double.</div>'}</div>`}
