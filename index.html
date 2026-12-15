@@ -739,7 +739,7 @@ async function attach(u){const {S}=fb,db=fb.db,uid=u.uid;ready=false;status('con
     if(!p.exists())await S.setDoc(pdoc,{name:(u.displayName||'').split(' ')[0]||'Joueur',shared:false,since:Date.now()});
     const m=await S.getDoc(S.doc(db,'members',uid));member=m.exists();
   }catch(e){console.error(e)}
-  let got=0;const f={};const first=k=>{if(f[k])return;f[k]=1;if(++got===4){ready=true;status('sync');refreshAll();offerImport();applyMine()}};
+  let got=0;const f={};const first=k=>{if(f[k])return;f[k]=1;if(++got===4){ready=true;status('sync');refreshAll();offerImport()}};
   const err=e=>{console.error(e);status('cut')};
   unsubs.push(S.onSnapshot(pdoc,snap=>{me=snap.data()||{};first('p');renderAcct();if(location.hash==='#echanges')renderTrades()},err));
   unsubs.push(S.onSnapshot(sub('coll'),snap=>{const old=coll;coll={};snap.docs.forEach(x=>{const q=x.data().q;if(q>0)coll[x.id]=q});pend.forEach(id=>{if(old[id])coll[id]=old[id];else delete coll[id]});first('c');if(ready){const ch=[...new Set([...Object.keys(old),...Object.keys(coll)])].filter(k=>old[k]!==coll[k]);if(ch.length)refreshSoft(ch)}},err));
@@ -845,22 +845,26 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- propositions d'échange (Firestore : trades) ----------
-   give = cartes que l'auteur donne, take = cartes qu'il reçoit. Quand le destinataire accepte, chacun applique sa part à sa propre collection. */
+   give = cartes que l'auteur donne, take = cartes qu'il reçoit. Accepter ne touche pas aux collections :
+   l'échange se fait en vrai, puis chacun le valide de son côté (appliedFrom / appliedTo), ce qui met à jour sa propre collection. */
 let TRADES={},applying=new Set();
 function watchTrades(){const {S}=fb,db=fb.db,uid=user.uid,col=S.collection(db,'trades');
-  const on=snap=>{snap.docChanges().forEach(ch=>{if(ch.type==='removed')delete TRADES[ch.doc.id];else TRADES[ch.doc.id]={...ch.doc.data(),id:ch.doc.id}});renderBell();applyMine();if($('#ndlg').open)renderNotifs();const t=$('#tdlb').dataset.id;if($('#tdlg').open&&t&&TRADES[t])showTrade(TRADES[t],true)};
+  const on=snap=>{snap.docChanges().forEach(ch=>{if(ch.type==='removed')delete TRADES[ch.doc.id];else TRADES[ch.doc.id]={...ch.doc.data(),id:ch.doc.id}});renderBell();if($('#ndlg').open)renderNotifs();const t=$('#tdlb').dataset.id;if($('#tdlg').open&&t&&TRADES[t])showTrade(TRADES[t],true)};
   unsubs.push(S.onSnapshot(S.query(col,S.where('to','==',uid)),on,e=>console.error(e)));
   unsubs.push(S.onSnapshot(S.query(col,S.where('from','==',uid)),on,e=>console.error(e)))}
 const mine=t=>t.from===user.uid;
-const unread=t=>mine(t)?(!t.seenFrom&&(t.status==='accepted'||t.status==='declined')):(!t.seenTo&&t.status==='pending');
+const unread=t=>t.status!=='cancelled'&&!(mine(t)?t.seenFrom:t.seenTo);
+const myDone=t=>mine(t)?t.appliedFrom:t.appliedTo,hisDone=t=>mine(t)?t.appliedTo:t.appliedFrom;
+const todo=t=>t.status==='accepted'&&!myDone(t);
 function hdrN(){$('.hd').style.setProperty('--nb',['#saisie','#bell','#acctbtn'].filter(x=>!$(x).hidden).length)}
-function renderBell(){const on=!!(user&&member&&CFG);$('#bell').hidden=!on;hdrN();if(!on)return;const n=Object.values(TRADES).filter(unread).length;$('#nbell').textContent=n;$('#nbell').hidden=!n;$('#bell').setAttribute('aria-label',n?`Notifications, ${n} non lue${n>1?'s':''}`:'Notifications')}
+function renderBell(){const on=!!(user&&member&&CFG);$('#bell').hidden=!on;hdrN();if(!on)return;const n=Object.values(TRADES).filter(t=>unread(t)||todo(t)).length;$('#nbell').textContent=n;$('#nbell').hidden=!n;$('#bell').setAttribute('aria-label',n?`Notifications, ${n} non lue${n>1?'s':''}`:'Notifications')}
 function ago(ms){const m=Math.round((Date.now()-ms)/60000);return m<1?'à l’instant':m<60?`il y a ${m}${NB}min`:m<1440?`il y a ${Math.round(m/60)}${NB}h`:new Date(ms).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
 function tLine(t){const other=mine(t)?t.toName:t.fromName,nG=sumQ(mine(t)?t.take:t.give),nD=sumQ(mine(t)?t.give:t.take);
-  const txt=mine(t)?{pending:`Tu as proposé un échange à ${esc(other)}`,accepted:`${esc(other)} a accepté ton échange`,declined:`${esc(other)} a refusé ton échange`,cancelled:'Proposition annulée'}[t.status]
-    :{pending:`${esc(other)} te propose un échange`,accepted:`Tu as accepté l’échange de ${esc(other)}`,declined:`Tu as refusé l’échange de ${esc(other)}`,cancelled:`${esc(other)} a annulé sa proposition`}[t.status];
-  return `<button class="tl${unread(t)?'':' lu'}" data-trade="${esc(t.id)}"><span class="av">${initial(other)}</span><span>${txt}<small>Tu reçois ${nG} · tu donnes ${nD} · ${ago(t.upd||t.at)}</small></span>${unread(t)?'<i aria-label="non lue"></i>':''}</button>`}
-function renderNotifs(){const L=Object.values(TRADES).sort((a,b)=>(unread(b)-unread(a))||((b.upd||b.at)-(a.upd||a.at))).slice(0,40);
+  const acc=myDone(t)&&hisDone(t)?`Échange terminé avec ${esc(other)}`:myDone(t)?`Échange validé, en attente de ${esc(other)}`:`Échange accepté avec ${esc(other)} : à valider une fois les cartes échangées`;
+  const txt=t.status==='accepted'?acc:mine(t)?{pending:`Tu as proposé un échange à ${esc(other)}`,declined:`${esc(other)} a refusé ton échange`,cancelled:'Proposition annulée'}[t.status]
+    :{pending:`${esc(other)} te propose un échange`,declined:`Tu as refusé l’échange de ${esc(other)}`,cancelled:`${esc(other)} a annulé sa proposition`}[t.status];
+  return `<button class="tl${unread(t)||todo(t)?'':' lu'}" data-trade="${esc(t.id)}"><span class="av">${initial(other)}</span><span>${txt}<small>Tu reçois ${nG} · tu donnes ${nD} · ${ago(t.upd||t.at)}</small></span>${unread(t)||todo(t)?'<i aria-label="à voir"></i>':''}</button>`}
+function renderNotifs(){const L=Object.values(TRADES).sort((a,b)=>((unread(b)||todo(b))-(unread(a)||todo(a)))||((b.upd||b.at)-(a.upd||a.at))).slice(0,40);
   $('#ndlb').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between"><h2>Notifications</h2><button class="btn ter" data-close aria-label="Fermer">${ic('x')}</button></div><div class="tlist">${L.map(tLine).join('')||'<div class="vd">Aucune proposition d’échange pour l’instant.</div>'}</div>`}
 $('#bell').onclick=()=>{renderNotifs();$('#ndlg').showModal()};
 $('#ndlg').addEventListener('click',e=>{if(e.target.id==='ndlg'||e.target.closest('[data-close]'))return $('#ndlg').close();const l=e.target.closest('[data-trade]');if(l){$('#ndlg').close();openTrade(l.dataset.trade)}});
@@ -869,30 +873,31 @@ function openTrade(id){const t=TRADES[id];if(!t)return;showTrade(t);
 function tSide(title,m){const ids=Object.keys(m||{}).filter(i=>BY[i]),n=sumQ(m),v=ids.reduce((a,i)=>a+(price(BY[i])||0)*m[i],0);
   return `<div class="tside"><h3>${title}<small>${n?cnt(n,'carte','cartes')+(v?' · '+eur(Math.round(v*100)/100):''):''}</small></h3>${ids.length?`<div class="tgrid">${ids.map(i=>`<button class="vis" data-open="${i}" style="background:${bg(BY[i])};background-size:1000% 1000%" aria-label="${esc(disp(BY[i]))} × ${m[i]}"><b class="tag">${m[i]}</b></button>`).join('')}</div>`:'<div class="vd">Rien.</div>'}</div>`}
 function showTrade(t,refresh){const me_=mine(t),other=me_?t.toName:t.fromName,get=me_?t.take:t.give,give=me_?t.give:t.take;
-  const st={pending:me_?['','En attente de sa réponse']:['','Il attend ta réponse'],accepted:['ok','Échange accepté : les collections sont à jour'],declined:['ko','Échange refusé'],cancelled:['ko','Proposition annulée'],draft:['','Vérifie avant d’envoyer']}[t.status];
+  const st={pending:me_?['','En attente de sa réponse']:['','Il attend ta réponse'],accepted:myDone(t)&&hisDone(t)?['ok','Échange terminé : les deux collections sont à jour']:myDone(t)?['ok',`Tu as validé l’échange, ${esc(other)} doit encore le valider`]:['ok','Échange accepté : faites l’échange en vrai, puis valide-le ici'],declined:['ko','Échange refusé'],cancelled:['ko','Proposition annulée'],draft:['','Vérifie avant d’envoyer']}[t.status];
   const lack=!me_&&t.status==='pending'?Object.entries(give).filter(([i,q])=>own(i)<q).map(([i])=>nm(BY[i])):[];
   const acts=t.status==='draft'?`<button class="btn pri" id="tsend">Envoyer la proposition</button><button class="btn ter" data-close>Modifier</button>`
     :t.status==='pending'?(me_?`<button class="btn dgr" id="tcancel">Annuler la proposition</button><button class="btn ter" data-close>Fermer</button>`:`<button class="btn pri" id="taccept"${lack.length?' disabled':''}>Accepter</button><button class="btn" id="tdecline">Refuser</button><button class="btn ter" data-close>Fermer</button>`)
+    :t.status==='accepted'&&!myDone(t)?`<button class="btn pri" id="tdone">Cartes échangées, valider</button><button class="btn ter" data-close>Plus tard</button>`
     :`<button class="btn ter" data-close>Fermer</button>`;
   $('#tdlb').dataset.id=t.id||'';
   $('#tdlb').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between"><h2>Échange avec ${esc(other)}</h2><button class="btn ter" data-close aria-label="Fermer">${ic('x')}</button></div>
   <div class="tstat ${st[0]}">${st[1]}${t.at&&t.status!=='draft'?' · proposé '+ago(t.at):''}</div>
   ${tSide('Tu reçois',get)}${tSide('Tu donnes',give)}
   ${lack.length?`<div class="tstat ko">Tu n’as plus assez d’exemplaires de : ${lack.map(esc).join(', ')}</div>`:''}
-  ${t.status==='pending'&&!me_?'<div class="note">En acceptant, les cartes passent automatiquement d’une collection à l’autre.</div>':''}
+  ${t.status==='pending'&&!me_?'<div class="note">Accepter ne change pas les collections. Une fois les cartes échangées en vrai, chacun valide l’échange et sa collection se met à jour.</div>':''}
+  ${todo(t)?'<div class="note">Valider retire de ta collection les cartes données et y ajoute les cartes reçues.</div>':''}
   <div style="display:flex;gap:var(--e2);flex-wrap:wrap">${acts}</div>`;
   $('#tdlb')._t=t;if(!$('#tdlg').open)$('#tdlg').showModal();lazy()}
 async function tUpdate(id,v){try{await fb.S.updateDoc(fb.S.doc(fb.db,'trades',id),{...v,upd:Date.now()});return true}catch(e){console.error(e);toast('Action impossible, réessaie');return false}}
 function applySide(add,rem){Object.entries(add||{}).forEach(([i,q])=>{if(BY[i])setQty(i,own(i)+q)});Object.entries(rem||{}).forEach(([i,q])=>{if(BY[i])setQty(i,own(i)-q)})}
-/* l'auteur applique sa part quand il voit l'acceptation (au plus une fois) */
-async function applyMine(){if(!ready||!user)return;for(const t of Object.values(TRADES)){if(!mine(t)||t.status!=='accepted'||t.appliedFrom||applying.has(t.id))continue;
-  applying.add(t.id);if(await tUpdate(t.id,{appliedFrom:true}))applySide(t.take,t.give)}}
 $('#tdlg').addEventListener('click',async e=>{const t=$('#tdlb')._t;
   if(e.target.id==='tdlg'||e.target.closest('[data-close]'))return $('#tdlg').close();
   if(e.target.closest('[data-open]'))return;
   if(e.target.id==='tsend'){e.target.disabled=true;try{const now=Date.now();await fb.S.addDoc(fb.S.collection(fb.db,'trades'),{from:user.uid,to:t.to,fromName:me.name||'?',toName:t.toName||'?',give:t.give,take:t.take,status:'pending',at:now,upd:now,seenTo:false,seenFrom:true,appliedTo:false,appliedFrom:false});
       DRAFT[t.to]={get:{},give:{}};$('#tdlg').close();toast('Proposition envoyée à '+t.toName);renderTrades()}catch(x){console.error(x);e.target.disabled=false;toast('Envoi impossible, réessaie')}return}
-  if(e.target.id==='taccept'){e.target.disabled=true;if(await tUpdate(t.id,{status:'accepted',appliedTo:true,seenTo:true,seenFrom:false})){applySide(t.give,t.take);toast('Échange accepté, ta collection est à jour')}return}
+  if(e.target.id==='taccept'){e.target.disabled=true;if(await tUpdate(t.id,{status:'accepted',seenTo:true,seenFrom:false}))toast('Échange accepté. Valide-le une fois les cartes échangées');return}
+  if(e.target.id==='tdone'){if(applying.has(t.id))return;applying.add(t.id);e.target.disabled=true;const me_=mine(t);
+    if(await tUpdate(t.id,me_?{appliedFrom:true,seenFrom:true,seenTo:false}:{appliedTo:true,seenTo:true,seenFrom:false})){if(me_)applySide(t.take,t.give);else applySide(t.give,t.take);toast('Échange validé, ta collection est à jour')}else{applying.delete(t.id);e.target.disabled=false}return}
   if(e.target.id==='tdecline'){if(await tUpdate(t.id,{status:'declined',seenTo:true,seenFrom:false}))toast('Échange refusé');return}
   if(e.target.id==='tcancel'){if(await tUpdate(t.id,{status:'cancelled',seenTo:true,seenFrom:true}))toast('Proposition annulée')}});
 function friendsLine(c){const L=Object.values(friends).map(f=>{const q=Object.entries(f.coll).reduce((a,[i,n])=>a+(BY[i]&&key(BY[i])===key(c)?n:0),0);return q?`${esc(f.name)} ×${q}`:''}).filter(Boolean);return L.length?`<div class="note">Chez tes potes${NB}: ${L.join(', ')}</div>`:''}

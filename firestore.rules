@@ -32,7 +32,8 @@ service cloud.firestore {
 
     // Propositions d'échange entre deux membres.
     // L'auteur (from) crée la proposition ; le destinataire (to) l'accepte ou la refuse ;
-    // l'auteur peut l'annuler tant qu'elle est en attente. Chacun ne marque que ses propres
+    // l'auteur peut l'annuler tant qu'elle est en attente. Une fois acceptée, chacun valide
+    // (appliedFrom / appliedTo) quand les cartes ont été échangées en vrai. Chacun ne marque que ses propres
     // champs « vu » et « appliqué ». Le contenu (cartes, personnes) ne change jamais.
     match /trades/{id} {
       function party() {
@@ -52,10 +53,12 @@ service cloud.firestore {
       allow update: if signedIn() && (
         (resource.data.to == request.auth.uid
           && changes().hasOnly(['status', 'seenTo', 'seenFrom', 'appliedTo', 'upd'])
+          && (request.resource.data.appliedTo == resource.data.appliedTo || (resource.data.status == 'accepted' && request.resource.data.appliedTo == true))
           && (sameStatus() || (resource.data.status == 'pending' && request.resource.data.status in ['accepted', 'declined'])))
         ||
         (resource.data.from == request.auth.uid
           && changes().hasOnly(['status', 'seenFrom', 'seenTo', 'appliedFrom', 'upd'])
+          && (request.resource.data.appliedFrom == resource.data.appliedFrom || (resource.data.status == 'accepted' && request.resource.data.appliedFrom == true))
           && (sameStatus() || (resource.data.status == 'pending' && request.resource.data.status == 'cancelled')))
       );
       allow delete: if false;
