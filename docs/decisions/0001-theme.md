@@ -9,7 +9,7 @@ Appli web de collection et de decks Riftbound, utilisée par un petit groupe d'a
 - Accent : laiton terne `#b49a63`. Clin d'œil à l'or des cadres Riftbound sans reprendre le doré brillant, devenu le réflexe des interfaces « fantasy » générées. Réservé à ce qui est actionnable ou actif.
 - Fonds et gris : anthracite légèrement chaud (`#131315`, `#1a1a1d`, `#222226`), gris de texte teintés chaud. On évite le bleu nuit, trop associé aux thèmes générés.
 - États : vert, orange, rouge et bleu désaturés, limités à des voyants et icônes.
-- Police et échelle de texte : Saira Semi Condensed (600) pour les titres, police système pour le reste. 5 tailles : 12, 15, 17, 22, 28 px.
+- Police et échelle de texte : Saira Semi Condensed (600) pour les titres, Cinzel (600) pour le seul nom de l'appli dans l'en-tête, police système pour le reste. 5 tailles : 12, 15, 17, 22, 28 px.
 - Rayon et formes : 2 px partout, comme les cadres des cartes.
 - Densité et espacement : moyenne. Grille de cartes serrée ; listes en lignes pour la collection, les decks et les échanges. Échelle 4 à 64 px.
 - Clair / sombre : sombre seulement.

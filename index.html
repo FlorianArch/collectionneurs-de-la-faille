@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les collectionneurs de la faille</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Saira+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -27,9 +27,10 @@ svg.i{width:20px;height:20px;flex:none;fill:currentColor;vertical-align:-4px}
 header{background:var(--fond);border-bottom:1px solid var(--trait);position:sticky;top:0;z-index:5;transition:transform .18s ease}
 header.up{transform:translateY(-100%)}
 .hd{max-width:1240px;margin:auto;padding:var(--e2) var(--e3);display:flex;align-items:center;gap:var(--e2);min-height:56px}
-.hd h1{font-size:var(--t-titre);color:var(--texte);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hd h1 .app{display:none}
-@media(min-width:700px){.hd h1 .app{display:inline}.hd h1 .scr{display:none}}
+/* taille calée sur la place restante : deux lignes, jamais coupé */
+.hd h1{flex:1;font:600 clamp(15px,calc((100vw - 132px) * .082),22px)/1.15 var(--f-marque);letter-spacing:.02em;color:var(--texte)}
+.hd h1 span{display:block;white-space:nowrap}
+@media(min-width:700px){.hd h1{font-size:var(--t-titre)}.hd h1 span{display:inline}}
 #st{font-size:var(--t-legende);color:var(--texte-2)}#st:empty{display:none}
 .langs{display:flex;gap:var(--e1);flex:none}
 .langs button{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid transparent;border-radius:var(--rayon);padding:0}
@@ -41,15 +42,19 @@ header.up{transform:translateY(-100%)}
 #saisie{border-color:transparent;color:var(--texte)}
 #saisie[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-texte)}
 .cbar{max-width:1240px;margin:auto;padding:0 var(--e3) var(--e2);display:grid;gap:var(--e2)}
-.cbar .r{display:flex;gap:var(--e2);align-items:center}
-.cbar input{flex:1;font-size:16px;padding:var(--e2) var(--e3);border-radius:var(--rayon);border:1px solid var(--trait-fort);background:var(--surface);color:var(--texte);min-height:44px}
+.cbar .r{display:grid;grid-template-columns:minmax(0,1fr) 144px 44px;gap:var(--e2);align-items:stretch}
+.cbar input,.cbar select{-webkit-appearance:none;appearance:none;margin:0;height:44px;font-size:16px;line-height:1.2;padding:0 var(--e3);border-radius:var(--rayon);border:1px solid var(--trait-fort);background:var(--surface);color:var(--texte);width:100%}
+.cbar input::-webkit-search-decoration{-webkit-appearance:none}
+.cbar .sel{position:relative;display:block}
+.cbar .sel select{padding-right:32px;text-overflow:ellipsis}
+.cbar .sel svg{position:absolute;right:10px;top:50%;width:16px;height:16px;margin-top:-8px;transform:rotate(-90deg);fill:var(--texte-2);pointer-events:none}
+.cbar .ib{background:var(--surface);color:var(--texte)}
 .ib{width:44px;height:44px;flex:none;display:grid;place-items:center;background:none;border:1px solid var(--trait-fort);border-radius:var(--rayon);color:var(--texte-2);padding:0;position:relative}
 .ib[aria-pressed=true],.ib[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
 .ib b{position:absolute;top:-6px;right:-6px;background:var(--accent);color:var(--accent-texte);font-size:11px;line-height:1;padding:3px 5px;border-radius:var(--rayon-petit)}
 .doms{display:flex;justify-content:space-between;gap:var(--e1);align-items:center}
 .doms .dm{width:44px;height:44px;flex:none;border-radius:50%;border:3px solid var(--fond);outline:2px solid transparent;padding:0}
 .doms .dm[aria-pressed=true]{outline-color:var(--texte)}
-.cbar select{flex:none;width:auto;font-size:16px;padding:0 var(--e3);border-radius:var(--rayon);border:1px solid var(--trait-fort);background:var(--surface);color:var(--texte);min-height:44px;max-width:34vw}
 #deckbar{display:none;background:var(--accent-fond);border-top:1px solid var(--trait)}
 #deckbar div{max-width:1240px;margin:auto;padding:var(--e1) var(--e3);display:flex;gap:var(--e3);align-items:center}
 #deckbar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -64,7 +69,7 @@ header.up{transform:translateY(-100%)}
 .tabbar small{font-size:var(--t-legende)}
 </style>
 <header id="hdr">
-  <div class="hd"><h1><span class="app">Les collectionneurs de la faille</span><span class="scr" id="scr">Cartes</span></h1><span id="st" role="status"></span>
+  <div class="hd"><h1><span>Les collectionneurs </span><span>de la faille</span></h1><span id="st" role="status"></span>
     <button class="ib" id="saisie" aria-pressed="false" aria-label="Ajout rapide" title="Ajout rapide"><svg class="i"><use href="#i-plus"/></svg></button>
     <button id="acctbtn" hidden></button>
     <div class="langs" role="group" aria-label="Langue / Language">
@@ -404,8 +409,8 @@ const GSETS=[F.d,F.t,F.s,F.r,F.c];
 function buildFilters(){const x=lb();
   const G=[[t('f.dom'),Object.entries(x.D).map(([k,v])=>[k,v,dc(k)])],[t('f.type'),Object.entries(x.T).filter(([k])=>k!=='token'&&k!=='other')],[t('f.set'),Object.entries(x.S)],[t('f.rar'),Object.entries(x.R)],[t('f.cost'),COSTS.map(c=>[c,c])]];
   $('#doms').innerHTML=['fury','calm','mind','body','chaos','order'].map(k=>`<button class="dm" data-dom="${k}" aria-pressed="${F.d.has(k)}" aria-label="${x.D[k]}" title="${x.D[k]}" style="background:${dc(k)}"></button>`).join('');
-  if(!$('#setsel'))$('#filtbtn').insertAdjacentHTML('beforebegin','<select id="setsel"></select>');
-  $('#setsel').setAttribute('aria-label',t('f.set'));$('#setsel').innerHTML=`<option value="">Toutes</option>${Object.entries(x.S).map(([k,v])=>`<option value="${k}"${F.s.has(k)?' selected':''}>${v}</option>`).join('')}`;
+  if(!$('#setsel'))$('#filtbtn').insertAdjacentHTML('beforebegin','<span class="sel"><select id="setsel"></select><svg aria-hidden="true"><use href="#i-left"/></svg></span>');
+  $('#setsel').setAttribute('aria-label',t('f.set'));$('#setsel').innerHTML=`<option value="">Extensions</option>${Object.entries(x.S).map(([k,v])=>`<option value="${k}"${F.s.has(k)?' selected':''}>${v}</option>`).join('')}`;
   $('#fgrid').innerHTML=G.map(([l,opts],g)=>g===0||g===2?'':`<fieldset><legend>${l}</legend>${opts.map(([v,txt,col])=>`<label class="ck"><input type="checkbox" data-g="${g}" value="${v}"${GSETS[g].has(v)?' checked':''}>${col?`<i class="dot" style="background:${col}"></i>`:''}${txt}</label>`).join('')}</fieldset>`).join('')+`<fieldset><legend>${t('f.show')}</legend><label class="ck"><input type="checkbox" id="fown"${F.own?' checked':''}>${t('f.own')}</label>${member&&Object.keys(friends).length?`<label class="ck"><input type="checkbox" id="ffr"${F.fr?' checked':''}>Chez mes potes</label>`:''}<label class="ck"><input type="checkbox" id="fvar"${F.var?' checked':''}>${t('f.var')}</label></fieldset>`}
 $('#fgrid').addEventListener('change',e=>{const i=e.target;if(i.id==='ffr')F.fr=i.checked;else if(i.id==='fown')F.own=i.checked;else if(i.id==='fvar')F.var=i.checked;else{const s=GSETS[+i.dataset.g];i.checked?s.add(i.value):s.delete(i.value)}shown=48;renderCards()});
 $('#doms').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;const k=b.dataset.dom;F.d.has(k)?F.d.delete(k):F.d.add(k);b.setAttribute('aria-pressed',F.d.has(k));shown=48;renderCards()});
@@ -763,7 +768,6 @@ document.addEventListener('input',e=>{if(e.target.id==='pq'){pq=e.target.value.t
 function route(){const v=(location.hash||'#cartes').slice(1);if($('#dlg').open)$('#dlg').close();const ok=['cartes','collection','decks','echanges','galerie'].includes(v)?v:'cartes';
   if(ok!=='cartes')addMode=false;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
-  $('#scr').textContent={cartes:'Cartes',collection:'Collection',decks:'Decks',echanges:'Échanges',galerie:'Galerie'}[ok];
   document.querySelectorAll('.tabbar a').forEach(a=>{const on=a.dataset.v===ok;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   $('#cbar').hidden=ok!=='cartes';$('#saisie').hidden=ok!=='cartes'||(addMode&&!!curDeck);if(ok!=='cartes'&&saisie){saisie=false;$('#saisie').setAttribute('aria-pressed','false')}$('#hdr').classList.remove('up');renderInvite();
   updBar();renderCards();if(ok==='collection')renderColl();if(ok==='decks'&&curDeck)renderDeck();if(ok==='echanges')renderTrades()}
