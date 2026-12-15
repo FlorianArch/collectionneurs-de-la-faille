@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// Règles de la base Firestore des « Collectionneurs de la faille ».
+// - Chacun ne peut modifier que ses propres données (players/<son uid>/...).
+// - Les collections ne sont visibles que par les membres du groupe, et seulement
+//   pour les joueurs qui ont activé le partage.
+// - On devient membre en donnant le bon code, stocké dans secret/group (illisible par l'appli).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function isMember() {
+      return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid));
+    }
+    function shares(uid) {
+      return get(/databases/$(database)/documents/players/$(uid)).data.shared == true;
+    }
+
+    // Le code du groupe : personne ne peut le lire ni le changer depuis l'appli.
+    match /secret/{doc} {
+      allow read, write: if false;
+    }
+
+    // Membres du groupe : on s'inscrit soi-même, avec le bon code.
+    match /members/{uid} {
+      allow read: if isMe(uid);
+      allow create: if isMe(uid)
+        && request.resource.data.code == get(/databases/$(database)/documents/secret/group).data.code;
+      allow update, delete: if false;
+    }
+
+    // Profil (pseudo, partage) et données de chaque joueur.
+    match /players/{uid} {
+      allow read: if isMe(uid) || (isMember() && resource.data.shared == true);
+      allow write: if isMe(uid);
+
+      match /{sub}/{docId} {
+        allow read: if isMe(uid) || (isMember() && shares(uid));
+        allow write: if isMe(uid);
+      }
+    }
+  }
+}

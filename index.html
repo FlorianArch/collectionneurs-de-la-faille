@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les collectionneurs de la faille</title>
-<meta name="claude:search" content="Les collectionneurs de la faille : base de toutes les cartes Riftbound avec leurs visuels, en français ou en anglais, avec recherche et filtres par domaine, type, coût et extension. On y note les cartes possédées, on voit leur cote Cardmarket et on construit des decks maison avec vérification des règles, courbe de coût et liste d'achat. Interface sombre bleu nuit et or, façon deckbuilder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +46,8 @@ header{background:var(--surface);border-bottom:1px solid var(--trait);position:s
 .langs svg{width:26px;height:18px;border-radius:2px;outline:1px solid var(--trait)}
 .sub2{max-width:1240px;margin:auto;padding:0 var(--e4);display:flex;justify-content:flex-end}
 #st{font-size:var(--t-legende);color:var(--texte-2)}
-nav{max-width:1240px;margin:auto;display:flex;gap:var(--e5);padding:0 var(--e4)}
+nav{max-width:1240px;margin:auto;display:flex;gap:var(--e5);padding:0 var(--e4);overflow-x:auto;scrollbar-width:none}nav a{flex:none}
+#acctbtn{flex:none;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}#acctbtn[hidden]{display:none}
 nav a{color:var(--texte-2);text-decoration:none;font:600 var(--t-sous-titre) var(--f-texte);min-height:44px;display:flex;align-items:center;gap:var(--e2);border-bottom:2px solid transparent}
 nav a.on{color:var(--texte);border-bottom-color:var(--accent)}
 nav small{font-size:var(--t-legende);color:var(--texte-3);font-weight:500}
@@ -59,13 +59,14 @@ nav small{font-size:var(--t-legende);color:var(--texte-3);font-weight:500}
 </style>
 <header>
   <div class="hd"><h1>Les collectionneurs de la faille</h1>
+    <button class="btn" id="acctbtn" hidden></button>
     <div class="langs" role="group" aria-label="Langue / Language">
       <button data-lang="fr" aria-pressed="true" title="Français" aria-label="Français"><svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg></button>
       <button data-lang="en" aria-pressed="false" title="English" aria-label="English"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg></button>
     </div>
   </div>
   <div class="sub2"><span id="st" role="status"></span></div>
-  <nav><a href="#cartes" data-v="cartes" data-t="nav.cards"></a><a href="#collection" data-v="collection"><span data-t="nav.coll"></span> <small id="ncol" class="num"></small></a><a href="#decks" data-v="decks"><span data-t="nav.decks"></span> <small id="ndk" class="num"></small></a></nav>
+  <nav><a href="#cartes" data-v="cartes" data-t="nav.cards"></a><a href="#collection" data-v="collection"><span data-t="nav.coll"></span> <small id="ncol" class="num"></small></a><a href="#decks" data-v="decks"><span data-t="nav.decks"></span> <small id="ndk" class="num"></small></a><a href="#echanges" data-v="echanges">Échanges</a></nav>
 </header>
 <div id="deckbar"><div><span><span data-t="bar.adding"></span> <b id="dbn"></b></span><span id="dbc" class="num"></span><button class="btn" id="dbback" data-t="bar.back"></button></div></div>
 
@@ -223,6 +224,15 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
 .err .dot{background:var(--erreur)}
 .badge{font-size:var(--t-legende);border:1px solid var(--trait-fort);border-radius:var(--rayon-petit);padding:0 var(--e2);display:inline-flex;align-items:center;gap:var(--e1)}
 </style>
+<style>
+.tr{margin-bottom:var(--e7)}
+.tr h2{font-size:var(--t-titre);margin-bottom:var(--e1)}
+.tr>p{color:var(--texte-2);font-size:var(--t-legende);margin:0 0 var(--e3)}
+.who{font-size:var(--t-legende);color:var(--texte-2)}
+#acct .ab{display:grid;gap:var(--e4);padding:var(--e5)}
+#acct .ab p{margin:0}
+</style>
+<section class="view" id="v-echanges"><div id="trades"></div></section>
 <section class="view" id="v-galerie">
   <h2 style="font-size:var(--t-page);margin-bottom:var(--e5)">Galerie des composants</h2>
   <div class="gal">
@@ -256,6 +266,7 @@ dialog::backdrop{background:rgb(0 0 0 / .6)}
 .toast{position:fixed;left:50%;bottom:var(--e5);transform:translateX(-50%);background:var(--texte);color:var(--fond);padding:var(--e2) var(--e4);border-radius:var(--rayon);font-size:var(--t-legende);opacity:0;transition:opacity .15s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
 </style>
+<dialog id="acct" aria-label="Mon compte" style="width:min(520px,96vw)"><div class="ab" id="acctb"></div></dialog>
 <dialog id="dlg"><div class="dl" id="dlb"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -269,6 +280,7 @@ dialog::backdrop{background:rgb(0 0 0 / .6)}
 <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 </svg>
 
+<script src="firebase-config.js"></script>
 <script>
 {
 /* ---------- textes de l'interface ---------- */
@@ -315,7 +327,7 @@ const F={q:'',d:new Set(),t:new Set(),s:new Set(),r:new Set(),c:new Set(),var:fa
 let shown=48,cshown=48;
 
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
-let stKey='load';const ST={fr:{load:'Chargement des cartes',conn:'Connexion à ta sauvegarde',sync:'Synchronisé',local:'Sauvegarde sur cet appareil uniquement',cut:'Synchronisation interrompue, recharge la page',fail:'Échec de la sauvegarde, réessaie',full:'Espace de sauvegarde plein',nocards:'Cartes non chargées'},en:{load:'Loading cards',conn:'Connecting to your save',sync:'Synced',local:'Saved on this device only',cut:'Sync interrupted, reload the page',fail:'Save failed, try again',full:'Save space is full',nocards:'Cards not loaded'}};
+let stKey='load';const ST={fr:{load:'Chargement des cartes',conn:'Connexion à ta sauvegarde',sync:'Synchronisé',local:'Sauvegarde sur cet appareil uniquement',cut:'Synchronisation interrompue, recharge la page',fail:'Échec de la sauvegarde, réessaie',full:'Espace de sauvegarde plein',nocards:'Cartes non chargées',out:'Non connecté : sauvegarde sur cet appareil'},en:{load:'Loading cards',conn:'Connecting to your save',sync:'Synced',local:'Saved on this device only',cut:'Sync interrupted, reload the page',fail:'Save failed, try again',full:'Save space is full',nocards:'Cards not loaded',out:'Signed out: saved on this device'}};
 function status(k){stKey=k;$('#st').textContent=ST[lang][k]||k}
 
 /* noms : officiels FR connus, puis ceux saisis par l'utilisateur, sinon anglais */
@@ -484,6 +496,7 @@ function openCard(id){const c=BY[id];if(!c)return;const x=lb(),F_=fr();
     <div><h3>${F_?'Prix Cardmarket':'Cardmarket price'}</h3>${pr.length?`<dl class="kv">${pr.map(([k,v])=>`<dt>${k}</dt><dd>${eur(v)}</dd>`).join('')}</dl><div class="note">${F_?'Relevé du '+PRICE_DATE+', toutes langues confondues.':'As of '+PRICE_DATE+', all languages.'}</div>`:`<div class="note">${F_?'Pas de cote disponible.':'No price available.'}</div>`}
       <div class="dlf" style="margin-top:var(--e3)"><a class="btn" href="${esc(cmUrl(c,false))}" target="_blank" rel="noopener">${ic('ext')}${F_?'Voir sur Cardmarket':'View on Cardmarket'}</a>${F_?`<a class="btn ter" href="${esc(cmUrl(c,true))}" target="_blank" rel="noopener">Offres en français</a>`:''}</div></div>
     <dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${member?friendsLine(c):''}
     ${vars.length?`<div class="note">${F_?'Autres versions':'Other versions'}${F_?NB:''}: ${vars.map(v=>`<a href="#" data-open="${v.i}">${esc(v.c)}</a>`).join(', ')}</div>`:''}
     ${FR_NAMES&&F_?`<details><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent)">Saisir le nom français</summary><div style="display:grid;gap:var(--e3);padding-top:var(--e2)"><label class="lbl">Nom imprimé sur ta carte<input id="frn" value="${esc(n.n||'')}" placeholder="${esc(c.fn||c.n)}" maxlength="80"></label><label class="lbl">Sous-titre${c.s?'':' (aucun en anglais)'}<input id="frs" value="${esc(n.s||'')}" placeholder="${esc(c.fs||c.s||'')}" maxlength="80"></label><div><button class="btn" id="frsave">Enregistrer le nom</button></div></div></details>`:''}
   </div>`;
@@ -491,43 +504,131 @@ function openCard(id){const c=BY[id];if(!c)return;const x=lb(),F_=fr();
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('[data-close]'))$('#dlg').close();
   if(e.target.id==='frsave'){const id=$('#dlb').dataset.id;const v={n:$('#frn').value.trim(),s:$('#frs').value.trim()};saveName(id,v);toast('Nom enregistré');openCard(id)}});
 
-/* ---------- stockage ---------- */
+/* ---------- stockage : Firebase si configuré, sinon navigateur ---------- */
 const LS='rbdb-v1';
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify({coll,decks,names}))}catch(e){}}
-function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');coll=o.coll||{};decks=o.decks||{};names=o.names||{}}catch(e){}}
+function lsRead(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');return {coll:o.coll||{},decks:o.decks||{},names:o.names||{}}}catch(e){return {coll:{},decks:{},names:{}}}}
+function lsLoad(){const o=lsRead();coll=o.coll;decks=o.decks;names=o.names}
 const timers={},busy={},pend=new Set();
 function later(k,fn,ms){clearTimeout(timers[k]);timers[k]=setTimeout(()=>{delete timers[k];fn()},ms)}
-async function write(k,fn){if(busy[k]){busy[k].again=fn;return}busy[k]={};try{await fn()}catch(e){status(e&&e.code==='quota_exceeded'?'full':'fail')}const a=busy[k].again;delete busy[k];if(a)write(k,a)}
+async function write(k,fn){if(busy[k]){busy[k].again=fn;return}busy[k]={};try{await fn()}catch(e){console.error(e);status('fail')}const a=busy[k].again;delete busy[k];if(a)write(k,a)}
 function setQty(id,q){q=Math.max(0,Math.min(99,q));if(q)coll[id]=q;else delete coll[id];
-  if(store){pend.add(id);later('c'+id,()=>write('c'+id,async()=>{const v=coll[id]||0;await (v?store.coll.doc(id).set({q:v}):store.coll.doc(id).delete());pend.delete(id)}),500)}else lsSave();
+  if(store){pend.add(id);later('c'+id,()=>write('c'+id,async()=>{const v=coll[id]||0;await (v?store.set('coll',id,{q:v}):store.del('coll',id));pend.delete(id)}),500)}else lsSave();
   refreshAll()}
 function saveName(id,v){if(v.n||v.s)names[id]=v;else delete names[id];
-  if(store)write('n'+id,()=>v.n||v.s?store.names.doc(id).set(v):store.names.doc(id).delete());else lsSave();refreshAll()}
+  if(store)write('n'+id,()=>v.n||v.s?store.set('names',id,v):store.del('names',id));else lsSave();refreshAll()}
 function saveDeck(){const d=curDeck;if(!d)return;d.at=Date.now();const id=d._id;
-  if(store){later('d'+id,()=>{const o={...decks[id]};delete o._id;write('d'+id,()=>store.decks.doc(id).set(o))},700)}else lsSave()}
-function delDeck(id){delete decks[id];if(store)write('d'+id,()=>store.decks.doc(id).delete());else lsSave()}
+  if(store){later('d'+id,()=>{const o={...decks[id]};delete o._id;write('d'+id,()=>store.set('decks',id,o))},700)}else lsSave()}
+function delDeck(id){delete decks[id];if(store)write('d'+id,()=>store.del('decks',id));else lsSave()}
 
-function refreshAll(){renderCards();renderColl();if(curDeck&&!$('#dedit').hidden)renderDeck();renderDeckList();updBar()}
+function refreshAll(){renderCards();renderColl();if(curDeck&&!$('#dedit').hidden)renderDeck();renderDeckList();updBar();renderAcct();if(location.hash==='#echanges')renderTrades()}
 function updBar(){const on=addMode&&curDeck&&location.hash==='#cartes';$('#deckbar').style.display=on?'block':'none';if(on){$('#dbn').textContent=curDeck.name||'';$('#dbc').textContent=sizes(curDeck)}}
 
+/* compte et groupe */
+const CFG=window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&!/^REMPLACER/.test(window.FIREBASE_CONFIG.apiKey)?window.FIREBASE_CONFIG:null;
+const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+let fb=null,user=null,me={},member=false,friends={},unsubs=[],friendUnsubs={};
+function stopAll(){unsubs.forEach(u=>u());unsubs=[];Object.values(friendUnsubs).forEach(a=>a.forEach(u=>u()));friendUnsubs={};friends={}}
 async function connect(){
-  let done=false;const fallback=()=>{if(done)return;done=true;lsLoad();ready=true;status('local');refreshAll()};
-  const to=setTimeout(fallback,12000);
+  if(!CFG){lsLoad();ready=true;status('local');refreshAll();return}
   try{
-    const db=await window.claude?.use?.('db');const user=db&&await window.claude.use('user');const uid=user&&await user.id();
-    if(!db||!uid){clearTimeout(to);return fallback()}
-    const base=db.doc('data/users/'+uid+'/profile');
-    const s={coll:base.collection('coll'),decks:base.collection('decks'),names:base.collection('names')};let got=0;const f={};
-    const first=k=>{if(f[k])return;f[k]=1;if(++got===3&&!done){done=true;clearTimeout(to);store=s;ready=true;status('sync');refreshAll()}};
-    const err=()=>status('cut');
-    s.coll.onSnapshot(snap=>{const old=coll;coll={};snap.docs.forEach(x=>{const q=x.data().q;if(q>0)coll[x.id]=q});pend.forEach(id=>{if(old[id])coll[id]=old[id];else delete coll[id]});if(!snap.metadata.fromCache)first('c');if(store)refreshAll()},err);
-    s.names.onSnapshot(snap=>{names={};snap.docs.forEach(x=>{names[x.id]={...x.data()}});if(!snap.metadata.fromCache)first('n');if(store)refreshAll()},err);
-    s.decks.onSnapshot(snap=>{const keep=curDeck&&curDeck._id;const nd={};snap.docs.forEach(x=>{nd[x.id]={...x.data()}});
-      if(keep&&decks[keep]&&(timers['d'+keep]||busy['d'+keep]))nd[keep]=decks[keep];
-      decks=nd;if(keep&&decks[keep]){curDeck=decks[keep];curDeck._id=keep}
-      if(!snap.metadata.fromCache)first('d');if(store)refreshAll()},err);
-  }catch(e){clearTimeout(to);fallback()}}
+    const [app,auth,fs]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(f=>import(SDK+f)));
+    const a=app.initializeApp(CFG);
+    fb={auth:auth.getAuth(a),db:fs.getFirestore(a),A:auth,S:fs};
+    auth.getRedirectResult(fb.auth).catch(()=>{});
+    auth.onAuthStateChanged(fb.auth,u=>{stopAll();store=null;user=u;member=false;me={};
+      if(!u){lsLoad();ready=true;status('out');refreshAll();return}
+      attach(u)});
+  }catch(e){console.error(e);lsLoad();ready=true;status('local');refreshAll()}}
 
+async function attach(u){const {S}=fb,db=fb.db,uid=u.uid;ready=false;status('conn');
+  const sub=n=>S.collection(db,'players',uid,n);
+  store={set:(n,id,v)=>S.setDoc(S.doc(sub(n),id),v),del:(n,id)=>S.deleteDoc(S.doc(sub(n),id))};
+  const pdoc=S.doc(db,'players',uid);
+  try{const p=await S.getDoc(pdoc);
+    if(!p.exists())await S.setDoc(pdoc,{name:(u.displayName||'').split(' ')[0]||'Joueur',shared:false,since:Date.now()});
+    const m=await S.getDoc(S.doc(db,'members',uid));member=m.exists();
+  }catch(e){console.error(e)}
+  let got=0;const f={};const first=k=>{if(f[k])return;f[k]=1;if(++got===4){ready=true;status('sync');refreshAll();offerImport()}};
+  const err=e=>{console.error(e);status('cut')};
+  unsubs.push(S.onSnapshot(pdoc,snap=>{me=snap.data()||{};first('p');renderAcct();if(location.hash==='#echanges')renderTrades()},err));
+  unsubs.push(S.onSnapshot(sub('coll'),snap=>{const old=coll;coll={};snap.docs.forEach(x=>{const q=x.data().q;if(q>0)coll[x.id]=q});pend.forEach(id=>{if(old[id])coll[id]=old[id];else delete coll[id]});first('c');if(ready)refreshAll()},err));
+  unsubs.push(S.onSnapshot(sub('names'),snap=>{names={};snap.docs.forEach(x=>{names[x.id]={...x.data()}});first('n');if(ready)refreshAll()},err));
+  unsubs.push(S.onSnapshot(sub('decks'),snap=>{const keep=curDeck&&curDeck._id;const nd={};snap.docs.forEach(x=>{nd[x.id]={...x.data()}});
+    if(keep&&decks[keep]&&(timers['d'+keep]||busy['d'+keep]))nd[keep]=decks[keep];
+    decks=nd;if(keep&&decks[keep]){curDeck=decks[keep];curDeck._id=keep}first('d');if(ready)refreshAll()},err));
+  if(member)watchFriends()}
+
+function watchFriends(){const {S}=fb,db=fb.db;
+  unsubs.push(S.onSnapshot(S.query(S.collection(db,'players'),S.where('shared','==',true)),snap=>{
+    const seen=new Set();
+    snap.docs.forEach(d=>{const id=d.id;if(id===user.uid)return;seen.add(id);
+      friends[id]=Object.assign(friends[id]||{coll:{},decks:{}},{name:d.data().name||'?'});
+      if(!friendUnsubs[id]){const base=n=>S.collection(db,'players',id,n);
+        friendUnsubs[id]=[S.onSnapshot(base('coll'),s=>{const c={};s.docs.forEach(x=>{const q=x.data().q;if(q>0)c[x.id]=q});friends[id].coll=c;tradeRefresh()},()=>{}),
+          S.onSnapshot(base('decks'),s=>{const c={};s.docs.forEach(x=>{c[x.id]=x.data()});friends[id].decks=c;tradeRefresh()},()=>{})]}});
+    Object.keys(friends).forEach(id=>{if(!seen.has(id)){(friendUnsubs[id]||[]).forEach(u=>u());delete friendUnsubs[id];delete friends[id]}});
+    tradeRefresh()},e=>console.error(e)))}
+function tradeRefresh(){later('tr',()=>{if(location.hash==='#echanges')renderTrades();if($('#dlg').open&&$('#dlb').dataset.id)openCard($('#dlb').dataset.id)},200)}
+
+async function signIn(){const {A}=fb,p=new A.GoogleAuthProvider();
+  try{await A.signInWithPopup(fb.auth,p)}catch(e){if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))A.signInWithRedirect(fb.auth,p);else if(e&&e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')toast('Connexion impossible : '+(e.code||'erreur'))}}
+async function joinGroup(code){const {S}=fb;
+  try{await S.setDoc(S.doc(fb.db,'members',user.uid),{code:code.trim(),at:Date.now()});member=true;watchFriends();toast('Tu as rejoint le groupe');renderAcct()}
+  catch(e){toast('Code refusé, vérifie-le auprès du groupe')}}
+function setMe(v){if(!user)return;me={...me,...v};write('me',()=>fb.S.setDoc(fb.S.doc(fb.db,'players',user.uid),v,{merge:true}));renderAcct()}
+function offerImport(){const l=lsRead();const n=Object.keys(l.coll).length+Object.keys(l.decks).length;
+  importN=(Object.keys(coll).length||Object.keys(decks).length)?0:n;renderAcct();if(importN)toast('Des données de cet appareil peuvent être importées, voir Mon compte')}
+let importN=0;
+async function doImport(){const l=lsRead(),{S}=fb;const uid=user.uid;const ops=[];
+  Object.entries(l.coll).forEach(([id,q])=>BY[id]&&q>0&&ops.push(['coll',id,{q}]));
+  Object.entries(l.decks).forEach(([id,d])=>{const o={...d};delete o._id;ops.push(['decks',id,o])});
+  Object.entries(l.names).forEach(([id,v])=>ops.push(['names',id,v]));
+  for(let i=0;i<ops.length;i+=400){const b=S.writeBatch(fb.db);ops.slice(i,i+400).forEach(([n,id,v])=>b.set(S.doc(fb.db,'players',uid,n,id),v));await b.commit()}
+  importN=0;toast(ops.length+' éléments importés');renderAcct()}
+
+function renderAcct(){const b=$('#acctbtn');if(!b)return;
+  b.hidden=!CFG;if(!CFG)return;
+  b.textContent=user?(me.name||'Mon compte'):'Se connecter';
+  const box=$('#acctb');if(!$('#acct').open)return;
+  if(!user){box.innerHTML=`<h2>Mon compte</h2><p>Connecte-toi pour retrouver ta collection et tes decks sur tous tes appareils, et voir les collections de tes potes.</p><div><button class="btn pri" id="gsign">Se connecter avec Google</button></div><button class="btn ter" data-close>Fermer</button>`;return}
+  box.innerHTML=`<h2>Mon compte</h2>
+  <label class="lbl">Pseudo affiché pour le groupe<input id="mename" maxlength="30" value="${esc(me.name||'')}"></label>
+  <label class="ck"><input type="checkbox" id="meshare"${me.shared?' checked':''}>Partager ma collection et mes decks avec le groupe</label>
+  ${member?`<p class="note">Tu fais partie du groupe. ${Object.keys(friends).length?'Collections partagées par'+NB+': '+Object.values(friends).map(f=>esc(f.name)).join(', ')+'.':'Personne d’autre ne partage encore sa collection.'}</p>`:`<div class="lbl"><label for="gcode">Code du groupe</label><div style="display:flex;gap:var(--e2)"><input id="gcode" autocomplete="off" style="flex:1"><button class="btn" id="gjoin">Rejoindre</button></div><span>Demande le code à la personne qui gère l’appli.</span></div>`}
+  ${importN?`<div><button class="btn pri" id="gimport">Importer les données de cet appareil</button></div>`:''}
+  <div style="display:flex;gap:var(--e2);flex-wrap:wrap"><button class="btn" id="gout">Se déconnecter</button><button class="btn ter" data-close>Fermer</button></div>
+  <p class="note">Connecté avec ${esc(user.email||'')}</p>`}
+
+/* ---------- échanges ---------- */
+/* besoin d'une carte (par nom) = le plus grand nombre d'exemplaires demandé par un seul deck */
+function needs(dks){const n={};for(const d of Object.values(dks||{})){const m={};const add=(i,q)=>{const c=BY[i];if(!c||c.t==='rune')return;const k=key(c);m[k]=(m[k]||0)+q};
+  for(const s of ['main','bf','side'])for(const[i,q]of Object.entries(d[s]||{}))add(i,q);if(d.champ)add(d.champ,1);
+  for(const[k,q]of Object.entries(m))n[k]=Math.max(n[k]||0,q)}return n}
+function byName(cl){const n={},ex={};for(const[i,q]of Object.entries(cl||{})){const c=BY[i];if(!c)continue;const k=key(c);n[k]=(n[k]||0)+q;if(!ex[k]||!c.v)ex[k]=i}return {n,ex}}
+function spare(cl,dks){const {n,ex}=byName(cl),nd=needs(dks),out={};for(const[k,q]of Object.entries(n)){const s=q-Math.max(1,nd[k]||0);if(s>0)out[k]={q:s,id:ex[k]}}return out}
+function missingOf(cl,dks){const {n}=byName(cl),nd=needs(dks),out={};for(const[k,q]of Object.entries(nd)){const m=q-(n[k]||0);if(m>0)out[k]=m}return out}
+const anyId=k=>{const L=CARDS.filter(c=>key(c)===k);return (L.find(c=>!c.v)||L[0]||{}).i};
+function trRow(id,left,who){const c=BY[id];if(!c)return'';const p=price(c);
+  return `<div class="row"><span class="c">${left}</span><button class="n" data-open="${c.i}">${esc(c.n+(c.s?', '+c.s:''))}<small class="who">${who}</small></button>${p!=null?`<span class="pr">${eur(p)}</span>`:''}</div>`}
+function renderTrades(){const box=$('#trades');if(!box)return;
+  if(!CFG){box.innerHTML='<div class="vide">Les échanges demandent la version en ligne avec connexion. Configure Firebase (voir SETUP.md).</div>';return}
+  if(!user){box.innerHTML='<div class="vide">Connecte-toi pour voir ce que tes potes peuvent échanger avec toi.<button class="btn pri" id="gsign2">Se connecter avec Google</button></div>';return}
+  if(!member){box.innerHTML='<div class="vide">Rejoins le groupe avec son code pour voir les collections de tes potes.<button class="btn pri" data-acct>Entrer le code du groupe</button></div>';return}
+  const F_=Object.entries(friends);
+  if(!F_.length){box.innerHTML='<div class="vide">Aucun de tes potes ne partage encore sa collection.</div>';return}
+  const myMiss=missingOf(coll,decks),mySpare=spare(coll,decks);
+  const fSpare=F_.map(([id,f])=>[f.name,spare(f.coll,f.decks)]),fMiss=F_.map(([id,f])=>[f.name,missingOf(f.coll,f.decks)]);
+  const give=Object.entries(myMiss).map(([k,m])=>{const w=fSpare.filter(([,s])=>s[k]).map(([n,s])=>`${esc(n)} ×${s[k].q}`);return w.length?trRow(anyId(k),m,'Chez '+w.join(', ')):''}).filter(Boolean);
+  const take=Object.entries(mySpare).map(([k,s])=>{const w=fMiss.filter(([,m])=>m[k]).map(([n,m])=>`${esc(n)} en cherche ${m[k]}`);return w.length?trRow(s.id,s.q,w.join(', ')):''}).filter(Boolean);
+  const all={};fSpare.forEach(([n,s])=>Object.entries(s).forEach(([k,v])=>{(all[k]=all[k]||{id:v.id,w:[],q:0}).w.push(`${esc(n)} ×${v.q}`);all[k].q+=v.q}));
+  const allRows=Object.entries(all).sort((a,b)=>(price(BY[b[1].id])||0)-(price(BY[a[1].id])||0)).slice(0,80).map(([k,v])=>trRow(v.id,v.q,v.w.join(', ')));
+  const noDeck=!Object.keys(decks).length;
+  box.innerHTML=`${me.shared?'':'<p class="note" style="margin-bottom:var(--e5)">Ta collection n’est pas partagée : tes potes ne voient pas tes doubles. Active le partage dans Mon compte.</p>'}
+  <div class="tr"><h2>Ce que tes potes peuvent te donner</h2><p>Cartes qui manquent à tes decks et qu’un pote a en double.</p>${give.join('')||`<div class="vd">${noDeck?'Crée un deck pour voir les cartes qui te manquent.':'Aucune carte manquante de tes decks n’est en double chez tes potes.'}</div>`}</div>
+  <div class="tr"><h2>Ce que tu peux leur donner</h2><p>Tes doubles qui manquent aux decks de tes potes.</p>${take.join('')||'<div class="vd">Aucun de tes doubles ne manque à leurs decks.</div>'}</div>
+  <div class="tr"><h2>Tous les doubles de tes potes</h2><p>Les 80 plus chers. « En double » veut dire au-delà d’un exemplaire et de ce que leurs decks utilisent.</p>${allRows.join('')||'<div class="vd">Pas de doubles pour l’instant.</div>'}</div>`}
+function friendsLine(c){const L=Object.values(friends).map(f=>{const q=Object.entries(f.coll).reduce((a,[i,n])=>a+(BY[i]&&key(BY[i])===key(c)?n:0),0);return q?`${esc(f.name)} ×${q}`:''}).filter(Boolean);return L.length?`<div class="note">Chez tes potes${NB}: ${L.join(', ')}</div>`:''}
 /* ---------- événements ---------- */
 document.addEventListener('click',e=>{
   if(e.target.closest('.langs'))return;
@@ -563,11 +664,21 @@ $('#dcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#dexpt'
 $('#ddel').onclick=()=>{const F_=fr(),nmD=esc(curDeck.name||'');$('#dconf').innerHTML=`<div class="conf"><span>${F_?`Supprimer «${NB}${nmD}${NB}»${NB}?`:`Delete “${nmD}”?`}</span><button class="btn dgr" id="ddel2">${F_?'Supprimer le deck':'Delete the deck'}</button><button class="btn ter" id="ddel0">${F_?'Annuler':'Cancel'}</button></div>`;
   $('#ddel2').onclick=()=>{delDeck(curDeck._id);$('#dclose').click();toast(F_?'Deck supprimé':'Deck deleted')};$('#ddel0').onclick=()=>{$('#dconf').innerHTML=''}};
 
-function route(){const v=(location.hash||'#cartes').slice(1);const ok=['cartes','collection','decks','galerie'].includes(v)?v:'cartes';
+
+$('#acctbtn').onclick=()=>{$('#acct').showModal();renderAcct()};
+$('#acct').addEventListener('click',e=>{const t_=e.target;
+  if(t_.id==='acct'||t_.closest('[data-close]'))return $('#acct').close();
+  if(t_.id==='gsign')return signIn();
+  if(t_.id==='gout'){fb.A.signOut(fb.auth);$('#acct').close();return}
+  if(t_.id==='gjoin'){const v=$('#gcode').value;if(v.trim())joinGroup(v);return}
+  if(t_.id==='gimport'){t_.disabled=true;doImport();return}});
+$('#acct').addEventListener('change',e=>{if(e.target.id==='meshare')setMe({shared:e.target.checked});if(e.target.id==='mename'){const v=e.target.value.trim();if(v)setMe({name:v})}});
+document.addEventListener('click',e=>{if(e.target.id==='gsign2')signIn();if(e.target.closest('[data-acct]')){$('#acct').showModal();renderAcct()}});
+function route(){const v=(location.hash||'#cartes').slice(1);const ok=['cartes','collection','decks','echanges','galerie'].includes(v)?v:'cartes';
   if(ok!=='cartes')addMode=false;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.v===ok;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  updBar();renderCards();if(ok==='collection')renderColl();if(ok==='decks'&&curDeck)renderDeck()}
+  updBar();renderCards();if(ok==='collection')renderColl();if(ok==='decks'&&curDeck)renderDeck();if(ok==='echanges')renderTrades()}
 addEventListener('hashchange',route);
 
 /* ---------- chargement ---------- */
