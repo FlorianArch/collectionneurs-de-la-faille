@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les collectionneurs de la faille</title>
+<meta name="claude:search" content="Les collectionneurs de la faille : base de toutes les cartes Riftbound avec leurs visuels, en français ou en anglais, avec recherche et filtres par domaine, type, coût et extension. On y note les cartes possédées, on voit leur cote Cardmarket et on construit des decks maison avec vérification des règles, courbe de coût et liste d'achat. Interface sombre bleu nuit et or, façon deckbuilder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Jetons du thème : seule source des valeurs visuelles. Accent unique : l'or de Riftbound. Gris teintés bleu nuit. */
+:root{color-scheme:light dark;
+--fond:light-dark(#f4f2ec,#0a1018);--surface:light-dark(#ffffff,#111a26);--surface-2:light-dark(#ebe6db,#18233a);
+--trait:light-dark(#dcd5c6,#223047);--trait-fort:light-dark(#b9ae98,#3a4c68);
+--texte:light-dark(#1a1d24,#ebe6d8);--texte-2:light-dark(#4d5462,#a4adbb);--texte-3:light-dark(#7d8491,#6c7789);
+--accent:light-dark(#86692b,#c8aa6e);--accent-texte:light-dark(#ffffff,#0a1018);--accent-fond:light-dark(#efe5cc,#2a2516);
+--ok:light-dark(#3d7a53,#6fae84);--alerte:light-dark(#a3622a,#d39257);--erreur:light-dark(#ad4840,#d6766d);--info:light-dark(#3d6a9b,#7aa3cf);
+--d-fury:#c9473f;--d-calm:#4a9a62;--d-mind:#4a7fc4;--d-body:#d0873a;--d-chaos:#8a5cc2;--d-order:#c4a032;--d-colorless:#8a8f98;
+--e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--e7:48px;--e8:64px;
+--rayon-petit:4px;--rayon:8px;
+--t-legende:12px;--t-courant:15px;--t-sous-titre:17px;--t-titre:22px;--t-page:30px;
+--f-titre:"Barlow Condensed",system-ui,sans-serif;--f-texte:Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--texte);font:var(--t-courant)/1.5 var(--f-texte);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-titre);font-weight:700;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--surface);border-bottom:1px solid var(--trait);position:sticky;top:0;z-index:5}
+.hd{max-width:1240px;margin:auto;padding:var(--e3) var(--e4) 0;display:flex;align-items:center;gap:var(--e3)}
+.hd h1{font-size:var(--t-titre);color:var(--accent);flex:1}
+@media(min-width:600px){.hd h1{font-size:var(--t-page)}}
+.langs{display:flex;gap:var(--e1);flex:none}.langs[hidden]{display:none}
+.langs button{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid transparent;border-radius:var(--rayon);padding:0}
+.langs button[aria-pressed=true]{border-color:var(--accent)}
+.langs button[aria-pressed=false] svg{opacity:.55}
+.langs svg{width:26px;height:18px;border-radius:2px;outline:1px solid var(--trait)}
+.sub2{max-width:1240px;margin:auto;padding:0 var(--e4);display:flex;justify-content:flex-end}
+#st{font-size:var(--t-legende);color:var(--texte-2)}
+nav{max-width:1240px;margin:auto;display:flex;gap:var(--e5);padding:0 var(--e4)}
+nav a{color:var(--texte-2);text-decoration:none;font:600 var(--t-sous-titre) var(--f-texte);min-height:44px;display:flex;align-items:center;gap:var(--e2);border-bottom:2px solid transparent}
+nav a.on{color:var(--texte);border-bottom-color:var(--accent)}
+nav small{font-size:var(--t-legende);color:var(--texte-3);font-weight:500}
+#deckbar{display:none;background:var(--accent-fond);border-bottom:1px solid var(--trait)}
+#deckbar div{max-width:1240px;margin:auto;padding:var(--e2) var(--e4);display:flex;gap:var(--e3);align-items:center;flex-wrap:wrap}
+#deckbar span{color:var(--texte-2)}
+#deckbar b{color:var(--texte);font-weight:600}
+#deckbar button{margin-left:auto}
+</style>
+<header>
+  <div class="hd"><h1>Les collectionneurs de la faille</h1>
+    <div class="langs" role="group" aria-label="Langue / Language">
+      <button data-lang="fr" aria-pressed="true" title="Français" aria-label="Français"><svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg></button>
+      <button data-lang="en" aria-pressed="false" title="English" aria-label="English"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg></button>
+    </div>
+  </div>
+  <div class="sub2"><span id="st" role="status"></span></div>
+  <nav><a href="#cartes" data-v="cartes" data-t="nav.cards"></a><a href="#collection" data-v="collection"><span data-t="nav.coll"></span> <small id="ncol" class="num"></small></a><a href="#decks" data-v="decks"><span data-t="nav.decks"></span> <small id="ndk" class="num"></small></a></nav>
+</header>
+<div id="deckbar"><div><span><span data-t="bar.adding"></span> <b id="dbn"></b></span><span id="dbc" class="num"></span><button class="btn" id="dbback" data-t="bar.back"></button></div></div>
+
+<style>
+main{max-width:1240px;margin:auto;padding:var(--e5) var(--e4) var(--e8)}
+.view{display:none}.view.on{display:block}
+.btn{background:none;border:1px solid var(--trait-fort);border-radius:var(--rayon);padding:var(--e2) var(--e4);min-height:44px;display:inline-flex;align-items:center;gap:var(--e2);text-decoration:none;color:var(--texte)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-texte);font-weight:600}
+.btn.ter{border-color:transparent;color:var(--accent);padding-inline:var(--e2)}
+.btn.dgr{border-color:var(--erreur);color:var(--erreur)}
+.lbl{display:grid;gap:var(--e1);font-size:var(--t-legende);color:var(--texte-2)}
+.lbl input,.lbl select{font-size:16px;padding:var(--e2) var(--e3);border-radius:var(--rayon);border:1px solid var(--trait-fort);background:var(--surface);color:var(--texte);min-height:44px}
+.bar1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e3);align-items:end}
+details.filt{margin:var(--e3) 0 var(--e5);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+details.filt summary{min-height:44px;display:flex;align-items:center;gap:var(--e2);cursor:pointer;font-weight:600}
+details.filt summary span{color:var(--texte-2);font-weight:400}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--e4) var(--e5);padding:var(--e2) 0 var(--e4)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:var(--t-legende);color:var(--texte-2);margin-bottom:var(--e1)}
+.ck{display:flex;align-items:center;gap:var(--e2);min-height:36px;cursor:pointer}
+.ck input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.meta{display:flex;justify-content:space-between;gap:var(--e2) var(--e4);flex-wrap:wrap;font-size:var(--t-legende);color:var(--texte-2);margin-bottom:var(--e3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--e5) var(--e3)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.carte{display:grid;gap:var(--e2);align-content:start}
+.vis{display:block;padding:0;border:0;background:var(--surface-2);border-radius:var(--rayon);aspect-ratio:744/1039;overflow:hidden;width:100%;background-size:1000% 1000%;background-repeat:no-repeat}
+.pied{display:flex;align-items:center;gap:var(--e2)}
+.pied .nom{flex:1;font-size:var(--t-legende);line-height:1.3;color:var(--texte-2)}
+.pied .nom b{display:block;color:var(--texte);font-size:var(--t-courant);font-weight:500;line-height:1.25}
+.pied{flex-wrap:wrap;justify-content:space-between}.pied .nom{flex:1 1 100%}.pied .px{font-size:var(--t-legende);color:var(--texte-2);font-variant-numeric:tabular-nums}
+.pied .nom i{font-style:normal;font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;border:1px solid var(--trait-fort);border-radius:var(--rayon);flex:none}
+.qty button{border:0;background:none;width:40px;height:40px;display:grid;place-items:center;color:var(--texte-2)}
+.qty output{min-width:20px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.qty.has{border-color:var(--accent)}
+.qty.has output{color:var(--accent)}
+.add{flex:none;border:1px solid var(--accent);background:none;color:var(--accent);border-radius:var(--rayon);height:40px;padding:0 var(--e3);display:inline-flex;align-items:center;gap:var(--e1);font-weight:600}
+.more{display:flex;justify-content:center;margin-top:var(--e6)}
+.vide{padding:var(--e7) var(--e4);text-align:center;color:var(--texte-2);display:grid;gap:var(--e3);justify-items:center;grid-column:1/-1}
+.sq{background:var(--surface-2);border-radius:var(--rayon);aspect-ratio:744/1039}
+</style>
+<main>
+<section class="view" id="v-cartes">
+  <div class="bar1">
+    <label class="lbl"><span data-t="c.search"></span><input id="q" type="search" autocomplete="off"></label>
+    <label class="lbl"><span data-t="c.sort"></span><select id="sort"></select></label>
+  </div>
+  <details class="filt"><summary><span data-t="c.filters" style="color:inherit;font-weight:600"></span> <span id="nfilt"></span></summary>
+    <div class="fgrid" id="fgrid"></div>
+    <button class="btn ter" id="clearf" data-t="c.clear"></button>
+  </details>
+  <div class="meta"><span id="cnt" class="num"></span><span id="langnote"></span></div>
+  <div class="grid" id="res"></div>
+  <div class="more"><button class="btn" id="morebtn" data-t="c.more"></button></div>
+</section>
+
+<style>
+.sec{margin-bottom:var(--e7)}
+.sec>h2{font-size:var(--t-titre);margin-bottom:var(--e3)}
+.resume{display:flex;gap:var(--e2) var(--e6);flex-wrap:wrap;margin-bottom:var(--e5)}
+.resume div{display:grid}
+.resume b{font:700 var(--t-page)/1 var(--f-titre);font-variant-numeric:tabular-nums}
+.resume span{font-size:var(--t-legende);color:var(--texte-2)}
+table{border-collapse:collapse;width:100%}
+th{font-size:var(--t-legende);color:var(--texte-2);font-weight:500;text-align:left;padding:var(--e2) var(--e3) var(--e2) 0;border-bottom:1px solid var(--trait-fort)}
+td{padding:var(--e2) var(--e3) var(--e2) 0;border-bottom:1px solid var(--trait)}
+th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
+.jauge{display:flex;align-items:center;gap:var(--e2)}
+.jauge i{flex:1;height:6px;background:var(--surface-2);border-radius:var(--rayon-petit);overflow:hidden;min-width:60px}
+.jauge u{display:block;height:100%;background:var(--accent)}
+.jauge em{font-style:normal;font-variant-numeric:tabular-nums;width:3.2em;text-align:right;color:var(--texte-2);font-size:var(--t-legende)}
+.note{font-size:var(--t-legende);color:var(--texte-3);margin-top:var(--e2)}
+</style>
+<section class="view" id="v-collection">
+  <div class="sec">
+    <div class="resume" id="cres1"></div>
+    <h2 data-t="col.prog"></h2>
+    <table><thead><tr><th data-t="col.set"></th><th class="r" data-t="col.owned"></th><th class="r" data-t="col.total"></th><th style="width:40%" data-t="col.base"></th></tr></thead><tbody id="cbars"></tbody></table>
+  </div>
+  <div class="sec">
+    <h2 data-t="col.mine"></h2>
+    <label class="lbl" style="margin-bottom:var(--e4);max-width:480px"><span data-t="col.search"></span><input id="cq" type="search" autocomplete="off"></label>
+    <div class="grid" id="cres"></div>
+    <div class="more"><button class="btn" id="cmore" data-t="c.more"></button></div>
+  </div>
+</section>
+
+<style>
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--e3)}
+.dk{background:var(--surface);border:1px solid var(--trait);border-left:4px solid var(--dc,var(--trait-fort));border-radius:var(--rayon);padding:var(--e3) var(--e4);cursor:pointer;display:grid;gap:var(--e1);text-align:left}
+.dk b{font:700 var(--t-titre)/1.1 var(--f-titre)}
+.dk span{font-size:var(--t-legende);color:var(--texte-2)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:var(--e6);align-items:start}
+@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}}
+.acts{display:flex;gap:var(--e2);flex-wrap:wrap;margin-bottom:var(--e5);align-items:center}
+.acts .sp{flex:1}
+.form{display:grid;gap:var(--e3);margin-bottom:var(--e6)}
+.dsec{margin-bottom:var(--e6)}
+.dsec h3,.side h3{font-size:var(--t-titre);display:flex;justify-content:space-between;align-items:baseline;gap:var(--e2);padding-bottom:var(--e2);border-bottom:1px solid var(--trait-fort)}
+.dsec h3 small,.side h3 small{font:500 var(--t-courant) var(--f-texte);color:var(--texte-2);font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:var(--e3);padding:var(--e1) 0;border-bottom:1px solid var(--trait);min-height:48px}
+.row .c{width:24px;text-align:center;font:700 var(--t-sous-titre) var(--f-titre);color:var(--texte-2);font-variant-numeric:tabular-nums;flex:none}
+.row .n{flex:1;cursor:pointer;background:none;border:0;padding:var(--e1) 0;text-align:left;display:grid}
+.row .n small{color:var(--texte-2);font-size:var(--t-legende)}
+.row .miss{font-size:var(--t-legende);color:var(--texte-2);display:flex;align-items:center;gap:var(--e1);white-space:nowrap}
+.row .miss .dot{background:var(--alerte)}
+.row .qty button{width:36px;height:36px}
+.row .tag{color:var(--accent)}
+.row .pr{font-size:var(--t-legende);color:var(--texte-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vd{color:var(--texte-2);font-size:var(--t-legende);padding:var(--e3) 0}
+.side>div{margin-bottom:var(--e6)}
+.chk{display:grid;gap:var(--e2);padding-top:var(--e3)}
+.chk div{display:flex;gap:var(--e2);align-items:flex-start}
+.chk .y{color:var(--ok)}.chk .n{color:var(--erreur)}
+.courbe{display:flex;align-items:flex-end;gap:var(--e2);height:120px;padding-top:var(--e3)}
+.courbe div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:var(--t-legende);color:var(--texte-2);font-variant-numeric:tabular-nums;gap:2px}
+.courbe i{display:block;width:100%;background:var(--accent);border-radius:var(--rayon-petit) var(--rayon-petit) 0 0;min-height:1px}
+.courbe b{color:var(--texte);font-weight:500}
+textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,monospace;background:var(--surface);color:var(--texte);border:1px solid var(--trait-fort);border-radius:var(--rayon);padding:var(--e3)}
+.conf{display:flex;gap:var(--e2);align-items:center;flex-wrap:wrap;padding:var(--e3);border:1px solid var(--erreur);border-radius:var(--rayon);margin-bottom:var(--e5)}
+</style>
+<section class="view" id="v-decks">
+  <div id="dhome">
+    <div class="acts"><h2 style="font-size:var(--t-titre)" class="sp" data-t="d.mine"></h2><button class="btn pri" id="newdeck"><svg class="i"><use href="#i-plus"/></svg><span data-t="d.new"></span></button></div>
+    <div class="dlist" id="dlist"></div>
+  </div>
+  <div id="dedit" hidden>
+    <div class="acts"><button class="btn ter" id="dclose"><svg class="i"><use href="#i-left"/></svg><span data-t="d.mine"></span></button><span class="sp"></span><button class="btn pri" id="daddc"><svg class="i"><use href="#i-plus"/></svg><span data-t="d.add"></span></button><button class="btn" id="dexp" data-t="d.export"></button><button class="btn dgr" id="ddel" data-t="d.del"></button></div>
+    <div id="dconf"></div>
+    <div class="ed">
+      <div>
+        <div class="form">
+          <label class="lbl"><span data-t="d.name"></span><input id="dname" maxlength="60"></label>
+          <label class="lbl"><span data-t="d.legend"></span><select id="dleg"></select></label>
+          <label class="lbl"><span data-t="d.champ"></span><select id="dchamp"></select></label>
+        </div>
+        <div id="dsecs"></div>
+      </div>
+      <div class="side">
+        <div><h3 data-t="d.valid"></h3><div class="chk" id="dchk"></div></div>
+        <div><h3><span data-t="d.curve"></span> <small id="davg"></small></h3><div class="courbe" id="dcurve"></div></div>
+        <div><h3><span data-t="d.buy"></span> <small id="dmissn"></small></h3><div id="dmiss"></div></div>
+        <div id="dexpbox" hidden><h3 data-t="d.list"></h3><textarea id="dexpt" readonly style="margin-top:var(--e3)"></textarea><button class="btn" id="dcopy" style="margin-top:var(--e2)" data-t="d.copy"></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{display:grid;gap:var(--e6)}
+.gal h3{font-size:var(--t-sous-titre);margin-bottom:var(--e2)}
+.gal .rowb{display:flex;gap:var(--e2);flex-wrap:wrap;align-items:center}
+.err{font-size:var(--t-legende);color:var(--texte-2);display:flex;gap:var(--e1);align-items:center;margin-top:var(--e1)}
+.err .dot{background:var(--erreur)}
+.badge{font-size:var(--t-legende);border:1px solid var(--trait-fort);border-radius:var(--rayon-petit);padding:0 var(--e2);display:inline-flex;align-items:center;gap:var(--e1)}
+</style>
+<section class="view" id="v-galerie">
+  <h2 style="font-size:var(--t-page);margin-bottom:var(--e5)">Galerie des composants</h2>
+  <div class="gal">
+    <div><h3>Textes</h3><div style="font:700 var(--t-page) var(--f-titre)">Titre de page</div><div style="font:700 var(--t-titre) var(--f-titre)">Titre</div><div style="font-size:var(--t-sous-titre)">Sous-titre</div><div>Texte courant</div><div style="font-size:var(--t-legende);color:var(--texte-2)">Légende</div></div>
+    <div><h3>Boutons</h3><div class="rowb"><button class="btn pri">Principal</button><button class="btn">Secondaire</button><button class="btn ter">Tertiaire</button><button class="btn dgr">Supprimer</button><button class="btn" disabled style="opacity:.5">Désactivé</button></div></div>
+    <div style="max-width:360px"><h3>Champ avec erreur</h3><label class="lbl">Nom du deck<input value="" style="border-color:var(--erreur)"></label><div class="err"><i class="dot"></i>Donne un nom au deck.</div></div>
+    <div><h3>Tableau et jauge</h3><table><thead><tr><th>Extension</th><th class="r">Possédées</th><th>Progression</th></tr></thead><tbody><tr><td>Origins</td><td class="r">42</td><td><div class="jauge"><i><u style="width:14%"></u></i><em>14 %</em></div></td></tr></tbody></table></div>
+    <div><h3>Statuts et quantités</h3><div class="rowb"><span class="badge"><i class="dot" style="background:var(--ok)"></i>Valide</span><span class="badge"><i class="dot" style="background:var(--erreur)"></i>Incomplet</span><div class="qty has"><button><svg class="i"><use href="#i-minus"/></svg></button><output>2</output><button><svg class="i"><use href="#i-plus"/></svg></button></div></div></div>
+    <div><h3>États</h3><div class="grid" style="max-width:520px"><div class="sq"></div><div class="vide" style="grid-column:auto">Aucune carte ne correspond.<button class="btn ter">Effacer les filtres</button></div></div></div>
+  </div>
+</section>
+</main>
+<footer style="max-width:1240px;margin:auto;padding:0 var(--e4) var(--e6);font-size:var(--t-legende);color:var(--texte-3);display:grid;gap:var(--e1)"><span id="foot"></span><a href="#galerie" style="color:var(--texte-2)" data-t="foot.gal"></a></footer>
+
+<style>
+dialog{border:1px solid var(--trait-fort);padding:0;border-radius:var(--rayon);background:var(--surface);color:var(--texte);width:min(880px,96vw);max-height:92vh}
+dialog::backdrop{background:rgb(0 0 0 / .6)}
+.dl{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--e5);padding:var(--e5);overflow:auto;max-height:92vh}
+@media(max-width:640px){.dl{grid-template-columns:minmax(0,1fr);padding:var(--e4)}.dl .vis{max-width:280px;margin:auto}}
+.dl h2{font-size:var(--t-page)}
+.dl .sub{color:var(--texte-2);font-size:var(--t-sous-titre)}
+.dl .en{color:var(--texte-3);font-size:var(--t-legende)}
+.dl .tx{white-space:pre-line;line-height:1.6;padding:var(--e3) 0;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.dl h3{font-size:var(--t-sous-titre);margin-bottom:var(--e2)}
+.kw{background:var(--surface-2);border-radius:var(--rayon-petit);padding:0 var(--e1);font-weight:500;white-space:nowrap}
+.rd{width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:-1px;border:1px solid var(--trait-fort)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--e1) var(--e4);font-size:var(--t-legende);margin:0}
+.kv dt{color:var(--texte-2)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.dlf{display:flex;gap:var(--e3);align-items:center;flex-wrap:wrap}
+.dlx{position:sticky;top:0;justify-self:end;grid-column:1/-1;margin:calc(-1*var(--e3)) calc(-1*var(--e3)) calc(-1*var(--e4)) 0}
+.toast{position:fixed;left:50%;bottom:var(--e5);transform:translateX(-50%);background:var(--texte);color:var(--fond);padding:var(--e2) var(--e4);border-radius:var(--rayon);font-size:var(--t-legende);opacity:0;transition:opacity .15s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+</style>
+<dialog id="dlg"><div class="dl" id="dlb"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-might" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+</svg>
+
+<script>
+{
+/* ---------- textes de l'interface ---------- */
+const L={
+fr:{'nav.cards':'Cartes','nav.coll':'Collection','nav.decks':'Decks','bar.adding':'Ajout au deck','bar.back':'Revenir au deck',
+'c.search':'Rechercher une carte','c.ph':'Nom, texte ou mot-clé','c.sort':'Trier par','c.filters':'Filtres','c.clear':'Effacer les filtres','c.more':'Afficher 48 cartes de plus',
+'s.set':'Extension','s.cost':'Coût','s.name':'Nom','s.might':'Puissance','s.price':'Prix',
+'f.dom':'Domaine','f.type':'Type','f.set':'Extension','f.rar':'Rareté','f.cost':'Coût','f.show':'Affichage','f.own':'Possédées uniquement','f.var':'Variantes (alt-art, signées, overnumbered)',
+'langnote':'Noms et textes des cartes en anglais, seule version publiée par Riot',
+'col.prog':'Progression par extension','col.set':'Extension','col.owned':'Possédées','col.total':'Total','col.base':'Cartes de base','col.mine':'Mes cartes','col.search':'Rechercher dans ma collection',
+'d.mine':'Mes decks','d.new':'Créer un deck','d.add':'Ajouter des cartes','d.export':'Exporter la liste','d.del':'Supprimer','d.name':'Nom du deck','d.legend':'Légende','d.champ':'Champion choisi',
+'d.valid':'Validité','d.curve':'Courbe de coût','d.buy':'Cartes à acheter','d.list':'Liste à copier','d.copy':'Copier la liste',
+'foot.gal':'Galerie des composants'},
+en:{'nav.cards':'Cards','nav.coll':'Collection','nav.decks':'Decks','bar.adding':'Adding to deck','bar.back':'Back to the deck',
+'c.search':'Search a card','c.ph':'English or French name, text, keyword','c.sort':'Sort by','c.filters':'Filters','c.clear':'Clear filters','c.more':'Show 48 more cards',
+'s.set':'Set','s.cost':'Cost','s.name':'Name','s.might':'Might','s.price':'Price',
+'f.dom':'Domain','f.type':'Type','f.set':'Set','f.rar':'Rarity','f.cost':'Cost','f.show':'Display','f.own':'Owned only','f.var':'Variants (alt art, signed, overnumbered)',
+'langnote':'Official card names and texts from Riot.',
+'col.prog':'Progress by set','col.set':'Set','col.owned':'Owned','col.total':'Total','col.base':'Base cards','col.mine':'My cards','col.search':'Search my collection',
+'d.mine':'My decks','d.new':'New deck','d.add':'Add cards','d.export':'Export list','d.del':'Delete','d.name':'Deck name','d.legend':'Legend','d.champ':'Chosen champion',
+'d.valid':'Legality','d.curve':'Cost curve','d.buy':'Cards to buy','d.list':'List to copy','d.copy':'Copy list',
+'foot.gal':'Component gallery'}};
+const LBL={
+fr:{D:{fury:'Fureur',calm:'Calme',mind:'Esprit',body:'Corps',chaos:'Chaos',order:'Ordre',colorless:'Sans couleur'},T:{unit:'Unité',spell:'Sort',gear:'Équipement',legend:'Légende',battlefield:'Champ de bataille',rune:'Rune',token:'Jeton',other:'Autre'},S:{OGN:'Origins',OGS:'Proving Grounds',SFD:'Armes spirituelles',UNL:'Déchaînement',VEN:'Vendetta',RAD:'Radiance'},R:{common:'Commune',uncommon:'Peu commune',rare:'Rare',epic:'Épique',showcase:'Showcase'},sup:{champion:'Champion',signature:'Signature',token:'Jeton'}},
+en:{D:{fury:'Fury',calm:'Calm',mind:'Mind',body:'Body',chaos:'Chaos',order:'Order',colorless:'Colorless'},T:{unit:'Unit',spell:'Spell',gear:'Gear',legend:'Legend',battlefield:'Battlefield',rune:'Rune',token:'Token',other:'Other'},S:{OGN:'Origins',OGS:'Proving Grounds',SFD:'Spiritforged',UNL:'Unleashed',VEN:'Vendetta',RAD:'Radiance'},R:{common:'Common',uncommon:'Uncommon',rare:'Rare',epic:'Epic',showcase:'Showcase'},sup:{champion:'Champion',signature:'Signature',token:'Token'}}};
+/* Bascule de langue et noms français : en place mais désactivés (Riot ne publie pas les cartes en français). Passer à true pour les réactiver. */
+const SHOW_LANGS=false,FR_NAMES=false;
+let lang='fr';if(SHOW_LANGS)try{const s=localStorage.getItem('rb-lang');if(s==='en'||s==='fr')lang=s}catch(e){}
+if(!SHOW_LANGS)document.querySelector('.langs').hidden=true;
+const t=k=>L[lang][k]??k;
+const fr=()=>lang==='fr';
+const lb=()=>LBL[lang];
+const NB=' ';
+const COSTS=['0','1','2','3','4','5','6','7+'];
+const PRICE_DATE='12/12/2026';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const dc=d=>`var(--d-${lb().D[d]?d:'colorless'})`;
+const eur=v=>v==null?'':(fr()?v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+NB+'€':'€'+v.toFixed(2));
+const cnt=(n,fs,fp,es,ep)=>fr()?(n===0?'aucune '+fs:n+' '+(n>1?fp:fs)):(n+' '+(n===1?es:ep));
+let CARDS=[],BY={},coll={},decks={},names={},ready=false,store=null,curDeck=null,addMode=false;
+const F={q:'',d:new Set(),t:new Set(),s:new Set(),r:new Set(),c:new Set(),var:false,own:false,sort:'set'};
+let shown=48,cshown=48;
+
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+let stKey='load';const ST={fr:{load:'Chargement des cartes',conn:'Connexion à ta sauvegarde',sync:'Synchronisé',local:'Sauvegarde sur cet appareil uniquement',cut:'Synchronisation interrompue, recharge la page',fail:'Échec de la sauvegarde, réessaie',full:'Espace de sauvegarde plein',nocards:'Cartes non chargées'},en:{load:'Loading cards',conn:'Connecting to your save',sync:'Synced',local:'Saved on this device only',cut:'Sync interrupted, reload the page',fail:'Save failed, try again',full:'Save space is full',nocards:'Cards not loaded'}};
+function status(k){stKey=k;$('#st').textContent=ST[lang][k]||k}
+
+/* noms : officiels FR connus, puis ceux saisis par l'utilisateur, sinon anglais */
+const frName=c=>(names[c.i]&&names[c.i].n)||c.fn||'';
+const frSub=c=>(names[c.i]&&names[c.i].s)||c.fs||'';
+const nm=c=>FR_NAMES&&fr()?(frName(c)||c.n):c.n;
+const sb=c=>FR_NAMES&&fr()?(frSub(c)||c.s||''):(c.s||'');
+const key=c=>c.n+(c.s?' – '+c.s:'');
+const disp=c=>nm(c)+(sb(c)?', '+sb(c):'');
+const price=c=>c.px?(c.px.trend??c.px.avg30??c.px.trendFoil??null):null;
+const cmUrl=(c,frOnly)=>{const base=`https://www.cardmarket.com/${lang}/Riftbound/`;const u=c.cp?base+c.cp.split('/').map(encodeURIComponent).join('/'):c.cm?base+'Products?idProduct='+c.cm:base+'Products/Search?searchString='+encodeURIComponent(c.n);return frOnly?u+(u.includes('?')?'&':'?')+'language=2':u};
+const bg=c=>`url(s/${c.sp[0]}.webp) ${(c.sp[1]%10)*100/9}% ${Math.floor(c.sp[1]/10)*100/9}%`;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const x=e.target;x.style.background=x.dataset.bg;x.style.backgroundSize='1000% 1000%';io.unobserve(x)}}),{rootMargin:'400px'});
+const lazy=()=>document.querySelectorAll('.vis[data-bg]:not([style])').forEach(el=>io.observe(el));
+function rich(x){return esc(x).replace(/\[([^\]]+)\]/g,'<span class="kw">$1</span>').replace(/:rb_might:/g,`<svg class="i" aria-label="${lb().T.unit&&t('s.might')}"><use href="#i-might"/></svg>`).replace(/:rb_exhaust:/g,`<span class="kw">${fr()?'Épuiser':'Exhaust'}</span>`).replace(/:rb_rune_rainbow:/g,`<span class="kw">${fr()?'rune au choix':'any rune'}</span>`).replace(/:rb_rune_(\w+):/g,(m,d)=>`<i class="rd" style="background:${dc(d)}" title="Rune ${lb().D[d]||d}"></i>`)}
+const own=id=>coll[id]||0;
+const ownName=k=>CARDS.reduce((a,c)=>a+(key(c)===k?own(c.i):0),0);
+const count=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+
+/* ---------- langue ---------- */
+function applyLang(){document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  $('#q').placeholder=t('c.ph');$('#langnote').textContent=t('langnote');
+  const sv=$('#sort').value||F.sort;$('#sort').innerHTML=['set','cost','name','might','price'].map(v=>`<option value="${v}">${t('s.'+v)}</option>`).join('');$('#sort').value=sv;
+  $('#foot').textContent=fr()?`Données et visuels : galerie officielle Riftbound de Riot Games. Prix : cote Cardmarket relevée le ${PRICE_DATE}.`:`Data and art: Riot Games' official Riftbound gallery. Prices: Cardmarket trend as of ${PRICE_DATE}.`;
+  buildFilters();status(stKey);refreshAll();if($('#dlg').open&&$('#dlb').dataset.id)openCard($('#dlb').dataset.id)}
+$('.langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem('rb-lang',lang)}catch(x){}applyLang()});
+
+/* ---------- filtres ---------- */
+const GSETS=[F.d,F.t,F.s,F.r,F.c];
+function buildFilters(){const x=lb();
+  const G=[[t('f.dom'),Object.entries(x.D).map(([k,v])=>[k,v,dc(k)])],[t('f.type'),Object.entries(x.T).filter(([k])=>k!=='token'&&k!=='other')],[t('f.set'),Object.entries(x.S)],[t('f.rar'),Object.entries(x.R)],[t('f.cost'),COSTS.map(c=>[c,c])]];
+  $('#fgrid').innerHTML=G.map(([l,opts],g)=>`<fieldset><legend>${l}</legend>${opts.map(([v,txt,col])=>`<label class="ck"><input type="checkbox" data-g="${g}" value="${v}"${GSETS[g].has(v)?' checked':''}>${col?`<i class="dot" style="background:${col}"></i>`:''}${txt}</label>`).join('')}</fieldset>`).join('')+`<fieldset><legend>${t('f.show')}</legend><label class="ck"><input type="checkbox" id="fown"${F.own?' checked':''}>${t('f.own')}</label><label class="ck"><input type="checkbox" id="fvar"${F.var?' checked':''}>${t('f.var')}</label></fieldset>`}
+$('#fgrid').addEventListener('change',e=>{const i=e.target;if(i.id==='fown')F.own=i.checked;else if(i.id==='fvar')F.var=i.checked;else{const s=GSETS[+i.dataset.g];i.checked?s.add(i.value):s.delete(i.value)}shown=48;renderCards()});
+$('#clearf').onclick=()=>{GSETS.forEach(s=>s.clear());F.own=F.var=false;buildFilters();shown=48;renderCards()};
+const nActive=()=>GSETS.reduce((a,s)=>a+s.size,0)+(F.own?1:0)+(F.var?1:0);
+
+function legDomains(d){const l=BY[d.leg];return l?l.d.filter(x=>x!=='colorless'):[]}
+function legTag(d){const l=BY[d.leg];return l&&l.g?l.g[0]:null}
+const srch=c=>c._s+' '+(frName(c)+' '+frSub(c)).toLowerCase();
+function match(c){
+  if(c.v&&!F.var)return false;
+  if(F.own&&!own(c.i))return false;
+  if(F.d.size&&!c.d.some(d=>F.d.has(d)))return false;
+  if(F.t.size&&!F.t.has(c.t))return false;
+  if(F.s.size&&!F.s.has(c.set))return false;
+  if(F.r.size&&!F.r.has(c.r))return false;
+  if(F.c.size){const e=c.e??-1;if(!F.c.has(e>=7?'7+':String(e)))return false}
+  if(addMode&&curDeck){if(c.t==='legend'||c.t==='token')return false;const ld=legDomains(curDeck);if(ld.length&&!c.d.every(d=>d==='colorless'||ld.includes(d)))return false}
+  if(F.q&&!srch(c).includes(F.q))return false;
+  return true}
+function sorted(list){const s=F.sort;if(s==='set')return list;
+  const cmp=(a,b)=>disp(a).localeCompare(disp(b));
+  return [...list].sort(s==='name'?cmp:s==='cost'?(a,b)=>(a.e??99)-(b.e??99)||cmp(a,b):s==='price'?(a,b)=>(price(b)??-1)-(price(a)??-1):(a,b)=>(b.m??-1)-(a.m??-1))}
+
+function qtyCtl(id){const q=own(id);return `<div class="qty${q?' has':''}"><button data-q="-1" aria-label="${fr()?'Retirer un exemplaire':'Remove one'}"${q?'':' disabled'}>${ic('minus')}</button><output aria-label="${t('col.owned')}">${q}</output><button data-q="1" aria-label="${fr()?'Ajouter un exemplaire':'Add one'}">${ic('plus')}</button></div>`}
+function tile(c){
+  const right=addMode&&curDeck?`<button class="add" data-add="${c.i}" aria-label="${t('d.add')}">${ic('plus')}<span class="num">${dqty(c.i)||''}</span></button>`:qtyCtl(c.i);
+  const p=price(c);
+  return `<article class="carte" data-id="${c.i}"><button class="vis" data-open="${c.i}" data-bg="${bg(c)}" aria-label="${esc(disp(c))}"></button><div class="pied"><span class="nom"><b>${esc(nm(c))}</b>${esc(sb(c)||lb().T[c.t]||'')}</span><span class="px">${p!=null?eur(p):''}</span>${right}</div></article>`}
+
+function renderCards(){
+  const n=nActive();$('#nfilt').textContent=n?(fr()?n+' actif'+(n>1?'s':''):n+' active'):'';
+  if(!CARDS.length){$('#res').innerHTML=Array(12).fill('<div class="sq"></div>').join('');$('#morebtn').hidden=true;return}
+  const list=sorted(CARDS.filter(match));
+  $('#cnt').textContent=cnt(list.length,'carte','cartes','card','cards');
+  $('#res').innerHTML=list.length?list.slice(0,shown).map(tile).join(''):`<div class="vide">${fr()?'Aucune carte ne correspond à ta recherche.':'No card matches your search.'}<button class="btn ter" data-act="reset">${fr()?'Effacer la recherche et les filtres':'Clear search and filters'}</button></div>`;
+  $('#morebtn').hidden=list.length<=shown;lazy()}
+
+/* ---------- collection ---------- */
+function renderColl(){if(!CARDS.length)return;
+  const ids=Object.keys(coll).filter(id=>BY[id]&&coll[id]>0);
+  const tot=ids.reduce((a,i)=>a+coll[i],0);
+  const val=ids.reduce((a,i)=>a+(price(BY[i])||0)*coll[i],0);
+  $('#ncol').textContent=tot||'';
+  $('#cres1').innerHTML=[[tot,cnt(tot,'carte','cartes','card','cards').replace(/^\S+ /,'')],[ids.length,fr()?(ids.length>1?'cartes différentes':'carte différente'):(ids.length===1?'unique card':'unique cards')],[eur(Math.round(val*100)/100),fr()?'valeur estimée':'estimated value']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#cbars').innerHTML=Object.entries(lb().S).map(([k,v])=>{const all=CARDS.filter(c=>c.set===k&&!c.v);const h=all.filter(c=>own(c.i)).length;const p=all.length?Math.round(h/all.length*100):0;return `<tr><td>${v}</td><td class="r">${h}</td><td class="r">${all.length}</td><td><div class="jauge"><i><u style="width:${p}%"></u></i><em>${p}${NB}%</em></div></td></tr>`}).join('');
+  const q=$('#cq').value.trim().toLowerCase();
+  const list=CARDS.filter(c=>own(c.i)&&(!q||srch(c).includes(q)));
+  $('#cres').innerHTML=list.length?list.slice(0,cshown).map(tile).join(''):(ids.length?`<div class="vide">${fr()?'Aucune carte de ta collection ne correspond.':'No card in your collection matches.'}</div>`:`<div class="vide">${fr()?'Ta collection est vide. Ajoute les cartes que tu possèdes avec le bouton + sous chaque carte.':'Your collection is empty. Add the cards you own with the + button under each card.'}<a class="btn pri" href="#cartes">${fr()?'Parcourir les cartes':'Browse cards'}</a></div>`);
+  $('#cmore').hidden=list.length<=cshown;lazy()}
+
+/* ---------- decks ---------- */
+function dqty(id){if(!curDeck)return 0;const c=BY[id];return ((curDeck[sec(c)]||{})[id]||0)+(id===curDeck.champ?1:0)}
+const sec=c=>c.t==='rune'?'runes':c.t==='battlefield'?'bf':'main';
+const newId=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const blank=()=>({name:fr()?'Nouveau deck':'New deck',leg:'',champ:'',main:{},runes:{},bf:{},side:{},at:Date.now()});
+const mainN=d=>count(d.main)+(d.champ?1:0);
+const sizes=d=>fr()?`${mainN(d)}${NB}/${NB}40 cartes, ${count(d.runes)}${NB}/${NB}12 runes, ${count(d.bf)}${NB}/${NB}3 champs`:`${mainN(d)}/40 cards, ${count(d.runes)}/12 runes, ${count(d.bf)}/3 battlefields`;
+
+function renderDeckList(){
+  const list=Object.entries(decks).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+  $('#ndk').textContent=list.length||'';
+  $('#dlist').innerHTML=list.length?list.map(([id,d])=>{const l=BY[d.leg];const ld=l?l.d.filter(x=>x!=='colorless'):[];return `<button class="dk" data-deck="${esc(id)}" style="--dc:${ld.length?dc(ld[0]):'var(--trait-fort)'}"><b>${esc(d.name||'')}</b><span>${l?esc((l.g||[''])[0]+', '+nm(l)):(fr()?'Légende à choisir':'No legend yet')}</span><span class="num">${sizes(d)}</span></button>`}).join(''):`<div class="vide">${fr()?'Tu n’as pas encore de deck.':'You have no deck yet.'}</div>`}
+
+function fillLegends(){const legs=CARDS.filter(c=>c.t==='legend'&&!c.v).sort((a,b)=>((a.g||[''])[0]).localeCompare((b.g||[''])[0]));
+  $('#dleg').innerHTML=`<option value="">${fr()?'Choisir une légende':'Choose a legend'}</option>`+legs.map(c=>`<option value="${c.i}">${esc((c.g||['?'])[0]+', '+nm(c))} (${c.d.map(d=>lb().D[d]||d).join(fr()?' et ':' and ')})</option>`).join('')}
+function openDeck(id){curDeck=decks[id];curDeck._id=id;$('#dhome').hidden=true;$('#dedit').hidden=false;$('#dexpbox').hidden=true;$('#dconf').innerHTML='';
+  $('#dname').value=curDeck.name||'';renderDeck()}
+
+function needOf(k){const d=curDeck;let n=0;for(const s of ['main','runes','bf','side'])for(const[i,q]of Object.entries(d[s]||{}))if(BY[i]&&key(BY[i])===k)n+=q;if(d.champ&&BY[d.champ]&&key(BY[d.champ])===k)n++;return n}
+
+function renderDeck(){const d=curDeck;if(!d)return;
+  fillLegends();$('#dleg').value=d.leg||'';
+  const tag=legTag(d);
+  const champs=CARDS.filter(c=>c.t==='unit'&&(c.st||[]).includes('champion')&&!c.v&&tag&&(c.g||[]).includes(tag));
+  $('#dchamp').innerHTML=`<option value="">${tag?(fr()?'Choisir un champion':'Choose a champion'):(fr()?'Choisis d’abord une légende':'Choose a legend first')}</option>`+champs.map(c=>`<option value="${c.i}">${esc(disp(c))}, ${fr()?'coût':'cost'} ${c.e} (${esc(c.c)})</option>`).join('');
+  $('#dchamp').value=d.champ||'';$('#dchamp').disabled=!tag;
+  const S=fr()?[['main','Deck principal',40],['runes','Runes',12],['bf','Champs de bataille',3],['side','Réserve',null]]:[['main','Main deck',40],['runes','Runes',12],['bf','Battlefields',3],['side','Sideboard',null]];
+  $('#dsecs').innerHTML=S.map(([s,l,n])=>{let ids=Object.keys(d[s]||{}).filter(i=>BY[i]);
+    if(s==='main'&&d.champ&&BY[d.champ]&&!ids.includes(d.champ))ids.push(d.champ);
+    ids.sort((a,b)=>(a===d.champ?-1:b===d.champ?1:0)||(BY[a].e??99)-(BY[b].e??99)||disp(BY[a]).localeCompare(disp(BY[b])));
+    const tot=s==='main'?mainN(d):count(d[s]);
+    return `<div class="dsec"><h3>${l}<small>${tot}${n?NB+'/'+NB+n:''}</small></h3>${ids.length?ids.map(i=>{const c=BY[i];const isCh=s==='main'&&i===d.champ;const qq=((d[s]||{})[i]||0)+(isCh?1:0);const miss=Math.max(0,needOf(key(c))-ownName(key(c)));
+      return `<div class="row" data-id="${i}"><span class="c">${c.e??''}</span><button class="n" data-open="${i}">${esc(nm(c))}<small>${esc(sb(c)||lb().T[c.t])}${isCh?`<span class="tag">, ${fr()?'champion choisi':'chosen champion'}</span>`:''}</small></button>${miss&&c.t!=='rune'?`<span class="miss"><i class="dot"></i>${fr()?miss+' à avoir':miss+' missing'}</span>`:''}<div class="qty"><button data-dq="-1" data-s="${s}" aria-label="-">${ic('minus')}</button><output>${qq}</output><button data-dq="1" data-s="${s}" aria-label="+">${ic('plus')}</button></div></div>`}).join(''):`<div class="vd">${s==='side'?(fr()?'Aucune carte en réserve.':'No sideboard card.'):(fr()?'Vide. Ajoute des cartes avec le bouton du haut.':'Empty. Add cards with the button above.')}</div>`}</div>`}).join('');
+  checks();curve();missing()}
+
+function checks(){const d=curDeck,ld=legDomains(d),tag=legTag(d),out=[],F_=fr();
+  const main=Object.entries(d.main||{}).filter(([i])=>BY[i]);const mn=mainN(d);const c_=F_?NB+':':':';
+  out.push([!!d.leg,d.leg?(F_?'Légende choisie':'Legend chosen'):(F_?'Légende à choisir':'Choose a legend')]);
+  out.push([!!d.champ,d.champ?(F_?'Champion choisi':'Champion chosen'):(F_?'Champion à choisir, lié à la légende':'Choose a champion matching the legend')]);
+  out.push([mn>=40,F_?`Deck principal${c_} ${mn} cartes sur 40 minimum`:`Main deck${c_} ${mn} cards, 40 minimum`]);
+  const nmz={};for(const[i,q]of main)nmz[key(BY[i])]=(nmz[key(BY[i])]||0)+q;if(d.champ&&BY[d.champ])nmz[key(BY[d.champ])]=(nmz[key(BY[d.champ])]||0)+1;
+  const over=Object.keys(nmz).filter(k=>nmz[k]>3);out.push([!over.length,over.length?(F_?'Plus de 3 exemplaires':'More than 3 copies')+c_+' '+over.join(', '):(F_?'3 exemplaires maximum par carte':'3 copies maximum per card')]);
+  const off=[...main.map(x=>x[0]),...Object.keys(d.runes||{}),d.champ].filter(i=>i&&BY[i]&&ld.length&&!BY[i].d.every(x=>x==='colorless'||ld.includes(x)));
+  out.push([!off.length,off.length?(F_?'Hors des couleurs de la légende':'Outside the legend’s domains')+c_+' '+[...new Set(off.map(i=>nm(BY[i])))].join(', '):(F_?'Cartes dans les couleurs de la légende':'Cards within the legend’s domains')]);
+  const sig=main.filter(([i])=>(BY[i].st||[]).includes('signature'));const sigN=sig.reduce((a,x)=>a+x[1],0);const sigBad=sig.filter(([i])=>!(BY[i].g||[]).includes(tag));
+  out.push([sigN<=3&&!sigBad.length,(F_?`Cartes Signature${c_} ${sigN} sur 3 maximum`:`Signature cards${c_} ${sigN} of 3 maximum`)+(sigBad.length?(F_?', mauvais champion':', wrong champion')+c_+' '+sigBad.map(x=>nm(BY[x[0]])).join(', '):'')]);
+  const rN=count(d.runes);out.push([rN===12,F_?`Runes${c_} ${rN} sur 12`:`Runes${c_} ${rN} of 12`]);
+  const bf=Object.keys(d.bf||{}).filter(i=>BY[i]);const bfN=count(d.bf);const bfOk=bfN===3&&new Set(bf.map(i=>BY[i].n)).size===3;
+  out.push([bfOk,F_?`Champs de bataille${c_} ${bfN} sur 3, tous différents`:`Battlefields${c_} ${bfN} of 3, all different`]);
+  $('#dchk').innerHTML=out.map(([ok,x])=>`<div><span class="${ok?'y':'n'}" aria-label="${ok?'OK':'!'}">${ic(ok?'check':'x')}</span><span>${esc(x)}</span></div>`).join('')}
+
+function curve(){const d=curDeck,b=Array(8).fill(0);let s=0,n=0;
+  const add=(i,q)=>{const c=BY[i];if(!c||c.e==null)return;b[Math.min(7,c.e)]+=q;s+=c.e*q;n+=q};
+  for(const[i,q]of Object.entries(d.main||{}))add(i,q);if(d.champ)add(d.champ,1);
+  const mx=Math.max(1,...b);$('#dcurve').innerHTML=b.map((v,i)=>`<div><b>${v||''}</b><i style="height:${v/mx*80}%"></i>${COSTS[i]}</div>`).join('');
+  $('#davg').textContent=n?(fr()?'moyenne '+(s/n).toFixed(1).replace('.',','):'average '+(s/n).toFixed(1)):''}
+
+function missing(){const d=curDeck,seen=new Set(),rows=[];let tot=0,cost=0;
+  const ids=[...(d.champ?[d.champ]:[]),...Object.keys(d.main||{}),...Object.keys(d.bf||{})];
+  for(const i of ids){const c=BY[i];if(!c)continue;const k=key(c);if(seen.has(k))continue;seen.add(k);const m=Math.max(0,needOf(k)-ownName(k));
+    if(m){tot+=m;const p=price(c);if(p)cost+=p*m;rows.push(`<div class="row"><span class="c">${m}</span><button class="n" data-open="${i}">${esc(nm(c))}<small>${esc(c.c)}</small></button>${p!=null?`<span class="pr">${eur(p)}</span>`:''}<a class="btn ter" href="${esc(cmUrl(c,fr()))}" target="_blank" rel="noopener" aria-label="Cardmarket">${ic('ext')}</a></div>`)}}
+  $('#dmissn').textContent=tot?cnt(tot,'carte','cartes','card','cards')+(cost?(fr()?', env. ':', about ')+eur(Math.round(cost*100)/100):''):'';
+  $('#dmiss').innerHTML=rows.join('')||`<div class="vd">${fr()?'Tu possèdes toutes les cartes de ce deck, runes non comprises.':'You own every card of this deck, runes excluded.'}</div>`}
+
+function exportText(){const d=curDeck,Lz=[];const ln=(q,i)=>{const c=BY[i];return `${q} ${key(c)} (${c.c})`};
+  Lz.push(d.name||'Deck');if(BY[d.leg])Lz.push('Legend: '+ln(1,d.leg));if(BY[d.champ])Lz.push('Champion: '+ln(1,d.champ));
+  for(const[s,l]of[['main','Main deck'],['runes','Runes'],['bf','Battlefields'],['side','Sideboard']]){const e=Object.entries(d[s]||{}).filter(([i])=>BY[i]);if(e.length){Lz.push('',l+':');e.forEach(([i,q])=>Lz.push(ln(q,i)))}}
+  return Lz.join('\n')}
+
+/* ---------- fiche carte ---------- */
+function openCard(id){const c=BY[id];if(!c)return;const x=lb(),F_=fr();
+  const vars=CARDS.filter(v=>v!==c&&key(v)===key(c));
+  const kv=[[t('f.type'),[x.T[c.t]||c.t,...(c.st||[]).filter(s=>s!=='basic').map(s=>x.sup[s]||s)].join(', ')],[t('s.cost'),c.e],[t('s.might'),c.m],[F_?'Bonus de puissance':'Might bonus',c.mb!=null?'+'+c.mb:null],[F_?'Essence runique':'Power',c.p],[t('f.dom'),c.d.map(d=>x.D[d]||d).join(F_?' et ':' and ')],[F_?'Étiquettes':'Tags',(c.g||[]).join(', ')],[t('f.rar'),x.R[c.r]||c.r],[t('f.set'),x.S[c.set]||c.set],[F_?'Numéro':'Number',c.c],[F_?'Artiste':'Artist',c.a]].filter(r=>r[1]!=null&&r[1]!=='');
+  const px=c.px||{};const pr=[[F_?'Tendance':'Trend',px.trend],[F_?'Prix le plus bas':'Lowest',px.low],[F_?'Moyenne 30 jours':'30-day average',px.avg30],[F_?'Tendance foil':'Foil trend',px.trendFoil]].filter(r=>r[1]!=null);
+  const inDeck=curDeck&&(addMode||!$('#dedit').hidden)&&c.t!=='legend'&&c.t!=='token';
+  const n=names[c.i]||{};
+  $('#dlb').dataset.id=c.i;
+  $('#dlb').innerHTML=`<button class="btn ter dlx" data-close aria-label="${F_?'Fermer':'Close'}">${ic('x')}</button><div class="vis" role="img" aria-label="${esc(disp(c))}" style="background:${bg(c)};background-size:1000% 1000%"></div>
+  <div style="display:grid;gap:var(--e5);align-content:start">
+    <div><h2>${esc(nm(c))}</h2>${sb(c)?`<div class="sub">${esc(sb(c))}</div>`:''}${FR_NAMES&&F_&&frName(c)?`<div class="en">${esc(key(c))}</div>`:''}</div>
+    <div class="tx">${rich(c.x)||(F_?'Pas de texte.':'No text.')}</div>
+    <div class="dlf" data-id="${c.i}"><span>${t('col.owned')}</span>${qtyCtl(c.i)}${inDeck?`<button class="btn pri" data-add="${c.i}">${ic('plus')}${F_?'Ajouter au deck':'Add to deck'}</button>`:''}</div>
+    <div><h3>${F_?'Prix Cardmarket':'Cardmarket price'}</h3>${pr.length?`<dl class="kv">${pr.map(([k,v])=>`<dt>${k}</dt><dd>${eur(v)}</dd>`).join('')}</dl><div class="note">${F_?'Relevé du '+PRICE_DATE+', toutes langues confondues.':'As of '+PRICE_DATE+', all languages.'}</div>`:`<div class="note">${F_?'Pas de cote disponible.':'No price available.'}</div>`}
+      <div class="dlf" style="margin-top:var(--e3)"><a class="btn" href="${esc(cmUrl(c,false))}" target="_blank" rel="noopener">${ic('ext')}${F_?'Voir sur Cardmarket':'View on Cardmarket'}</a>${F_?`<a class="btn ter" href="${esc(cmUrl(c,true))}" target="_blank" rel="noopener">Offres en français</a>`:''}</div></div>
+    <dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${vars.length?`<div class="note">${F_?'Autres versions':'Other versions'}${F_?NB:''}: ${vars.map(v=>`<a href="#" data-open="${v.i}">${esc(v.c)}</a>`).join(', ')}</div>`:''}
+    ${FR_NAMES&&F_?`<details><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent)">Saisir le nom français</summary><div style="display:grid;gap:var(--e3);padding-top:var(--e2)"><label class="lbl">Nom imprimé sur ta carte<input id="frn" value="${esc(n.n||'')}" placeholder="${esc(c.fn||c.n)}" maxlength="80"></label><label class="lbl">Sous-titre${c.s?'':' (aucun en anglais)'}<input id="frs" value="${esc(n.s||'')}" placeholder="${esc(c.fs||c.s||'')}" maxlength="80"></label><div><button class="btn" id="frsave">Enregistrer le nom</button></div></div></details>`:''}
+  </div>`;
+  const dl=$('#dlg');if(!dl.open)dl.showModal()}
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('[data-close]'))$('#dlg').close();
+  if(e.target.id==='frsave'){const id=$('#dlb').dataset.id;const v={n:$('#frn').value.trim(),s:$('#frs').value.trim()};saveName(id,v);toast('Nom enregistré');openCard(id)}});
+
+/* ---------- stockage ---------- */
+const LS='rbdb-v1';
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({coll,decks,names}))}catch(e){}}
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');coll=o.coll||{};decks=o.decks||{};names=o.names||{}}catch(e){}}
+const timers={},busy={},pend=new Set();
+function later(k,fn,ms){clearTimeout(timers[k]);timers[k]=setTimeout(()=>{delete timers[k];fn()},ms)}
+async function write(k,fn){if(busy[k]){busy[k].again=fn;return}busy[k]={};try{await fn()}catch(e){status(e&&e.code==='quota_exceeded'?'full':'fail')}const a=busy[k].again;delete busy[k];if(a)write(k,a)}
+function setQty(id,q){q=Math.max(0,Math.min(99,q));if(q)coll[id]=q;else delete coll[id];
+  if(store){pend.add(id);later('c'+id,()=>write('c'+id,async()=>{const v=coll[id]||0;await (v?store.coll.doc(id).set({q:v}):store.coll.doc(id).delete());pend.delete(id)}),500)}else lsSave();
+  refreshAll()}
+function saveName(id,v){if(v.n||v.s)names[id]=v;else delete names[id];
+  if(store)write('n'+id,()=>v.n||v.s?store.names.doc(id).set(v):store.names.doc(id).delete());else lsSave();refreshAll()}
+function saveDeck(){const d=curDeck;if(!d)return;d.at=Date.now();const id=d._id;
+  if(store){later('d'+id,()=>{const o={...decks[id]};delete o._id;write('d'+id,()=>store.decks.doc(id).set(o))},700)}else lsSave()}
+function delDeck(id){delete decks[id];if(store)write('d'+id,()=>store.decks.doc(id).delete());else lsSave()}
+
+function refreshAll(){renderCards();renderColl();if(curDeck&&!$('#dedit').hidden)renderDeck();renderDeckList();updBar()}
+function updBar(){const on=addMode&&curDeck&&location.hash==='#cartes';$('#deckbar').style.display=on?'block':'none';if(on){$('#dbn').textContent=curDeck.name||'';$('#dbc').textContent=sizes(curDeck)}}
+
+async function connect(){
+  let done=false;const fallback=()=>{if(done)return;done=true;lsLoad();ready=true;status('local');refreshAll()};
+  const to=setTimeout(fallback,12000);
+  try{
+    const db=await window.claude?.use?.('db');const user=db&&await window.claude.use('user');const uid=user&&await user.id();
+    if(!db||!uid){clearTimeout(to);return fallback()}
+    const base=db.doc('data/users/'+uid+'/profile');
+    const s={coll:base.collection('coll'),decks:base.collection('decks'),names:base.collection('names')};let got=0;const f={};
+    const first=k=>{if(f[k])return;f[k]=1;if(++got===3&&!done){done=true;clearTimeout(to);store=s;ready=true;status('sync');refreshAll()}};
+    const err=()=>status('cut');
+    s.coll.onSnapshot(snap=>{const old=coll;coll={};snap.docs.forEach(x=>{const q=x.data().q;if(q>0)coll[x.id]=q});pend.forEach(id=>{if(old[id])coll[id]=old[id];else delete coll[id]});if(!snap.metadata.fromCache)first('c');if(store)refreshAll()},err);
+    s.names.onSnapshot(snap=>{names={};snap.docs.forEach(x=>{names[x.id]={...x.data()}});if(!snap.metadata.fromCache)first('n');if(store)refreshAll()},err);
+    s.decks.onSnapshot(snap=>{const keep=curDeck&&curDeck._id;const nd={};snap.docs.forEach(x=>{nd[x.id]={...x.data()}});
+      if(keep&&decks[keep]&&(timers['d'+keep]||busy['d'+keep]))nd[keep]=decks[keep];
+      decks=nd;if(keep&&decks[keep]){curDeck=decks[keep];curDeck._id=keep}
+      if(!snap.metadata.fromCache)first('d');if(store)refreshAll()},err);
+  }catch(e){clearTimeout(to);fallback()}}
+
+/* ---------- événements ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.closest('.langs'))return;
+  const qb=e.target.closest('[data-q]');
+  if(qb){const id=qb.closest('[data-id]').dataset.id;if(!ready)return toast(fr()?'Ta collection se charge encore':'Your collection is still loading');setQty(id,own(id)+(+qb.dataset.q));if($('#dlg').open)openCard(id);return}
+  const ab=e.target.closest('[data-add]');
+  if(ab&&curDeck){const id=ab.dataset.add,c=BY[id],s=sec(c);
+    if(s==='main'&&!curDeck.champ&&(c.st||[]).includes('champion')&&(c.g||[]).includes(legTag(curDeck)))curDeck.champ=id;
+    else{curDeck[s]=curDeck[s]||{};curDeck[s][id]=(curDeck[s][id]||0)+1}
+    saveDeck();toast(fr()?nm(c)+' ajouté au deck':nm(c)+' added to the deck');refreshAll();if($('#dlg').open)openCard(id);return}
+  const dq=e.target.closest('[data-dq]');
+  if(dq){const id=dq.closest('[data-id]').dataset.id,s=dq.dataset.s,d=curDeck;d[s]=d[s]||{};const step=+dq.dataset.dq;
+    if(s==='main'&&id===d.champ&&step<0&&!d.main[id])d.champ='';else{const v=(d[s][id]||0)+step;if(v>0)d[s][id]=v;else delete d[s][id]}
+    saveDeck();renderDeck();return}
+  const op=e.target.closest('[data-open]');if(op){e.preventDefault();openCard(op.dataset.open);return}
+  const dk=e.target.closest('[data-deck]');if(dk){openDeck(dk.dataset.deck);return}
+  if(e.target.closest('[data-act=reset]')){$('#q').value='';F.q='';$('#clearf').click()}
+});
+$('#q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();shown=48;later('q',renderCards,150)});
+$('#sort').onchange=e=>{F.sort=e.target.value;renderCards()};
+$('#morebtn').onclick=()=>{shown+=48;renderCards()};
+$('#cmore').onclick=()=>{cshown+=48;renderColl()};
+$('#cq').addEventListener('input',()=>{cshown=48;later('cq',renderColl,150)});
+$('#newdeck').onclick=()=>{if(!ready)return toast(fr()?'Tes données se chargent encore':'Your data is still loading');const id=newId();decks[id]=blank();openDeck(id);saveDeck();renderDeckList();$('#dname').focus();$('#dname').select()};
+$('#dclose').onclick=()=>{curDeck=null;addMode=false;$('#dedit').hidden=true;$('#dhome').hidden=false;renderDeckList();updBar()};
+$('#daddc').onclick=()=>{addMode=true;location.hash='cartes'};
+$('#dbback').onclick=()=>{addMode=false;location.hash='decks'};
+$('#dname').addEventListener('input',e=>{curDeck.name=e.target.value;saveDeck();renderDeckList()});
+$('#dleg').onchange=e=>{curDeck.leg=e.target.value;if(curDeck.champ&&!(BY[curDeck.champ].g||[]).includes(legTag(curDeck)))curDeck.champ='';saveDeck();renderDeck()};
+$('#dchamp').onchange=e=>{curDeck.champ=e.target.value;saveDeck();renderDeck()};
+$('#dexp').onclick=()=>{$('#dexpt').value=exportText();$('#dexpbox').hidden=false;$('#dexpt').scrollIntoView({block:'nearest'})};
+$('#dcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#dexpt').value);toast(fr()?'Liste copiée':'List copied')}catch(e){$('#dexpt').select();toast(fr()?'Liste sélectionnée, copie-la':'List selected, copy it')}};
+$('#ddel').onclick=()=>{const F_=fr(),nmD=esc(curDeck.name||'');$('#dconf').innerHTML=`<div class="conf"><span>${F_?`Supprimer «${NB}${nmD}${NB}»${NB}?`:`Delete “${nmD}”?`}</span><button class="btn dgr" id="ddel2">${F_?'Supprimer le deck':'Delete the deck'}</button><button class="btn ter" id="ddel0">${F_?'Annuler':'Cancel'}</button></div>`;
+  $('#ddel2').onclick=()=>{delDeck(curDeck._id);$('#dclose').click();toast(F_?'Deck supprimé':'Deck deleted')};$('#ddel0').onclick=()=>{$('#dconf').innerHTML=''}};
+
+function route(){const v=(location.hash||'#cartes').slice(1);const ok=['cartes','collection','decks','galerie'].includes(v)?v:'cartes';
+  if(ok!=='cartes')addMode=false;
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
+  document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.v===ok;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  updBar();renderCards();if(ok==='collection')renderColl();if(ok==='decks'&&curDeck)renderDeck()}
+addEventListener('hashchange',route);
+
+/* ---------- chargement ---------- */
+(async()=>{applyLang();status('load');route();
+  try{const r=await fetch('cards.json');if(!r.ok)throw 0;const rd=r.body.getReader();const parts=[];let n=0;
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('#st').textContent=ST[lang].load+', '+Math.round(n/1024)+NB+(fr()?'Ko':'KB')}
+    CARDS=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+    CARDS.forEach(c=>{if(c.t==='other'&&c.m!=null)c.t='unit';BY[c.i]=c;c._s=(c.n+' '+(c.s||'')+' '+(c.fn||'')+' '+(c.fs||'')+' '+c.x+' '+(c.g||[]).join(' ')+' '+c.c).toLowerCase()});
+    status('conn');route();connect();
+  }catch(e){status('nocards');$('#res').innerHTML=`<div class="vide">${fr()?'Les cartes n’ont pas pu être chargées. Vérifie ta connexion puis recharge la page.':'Cards could not be loaded. Check your connection and reload the page.'}</div>`}
+})();
+}
+</script>
+</body>
+</html>
