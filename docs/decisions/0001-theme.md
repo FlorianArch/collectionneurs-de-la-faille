@@ -1,6 +1,6 @@
 # 0001 : Thème de l'interface
 
-Date : 2026-12-15 · Statut : accepté
+Date : 2026-12-15 · Statut : accepté · Mise à jour 2026-12-15 : jeu d'icônes Fluent
 
 ## Contexte
 Appli web de collection et de decks Riftbound, utilisée par un petit groupe d'amis : consulter sa collection, préparer un deck, trouver des échanges. Usage surtout sur téléphone (soirées de jeu, magasin), PC correct. Page web sans kit de composants. Pas de charte imposée : l'ambiance vient des visuels des cartes, l'interface reste en retrait. Usage souvent le soir.
@@ -13,6 +13,7 @@ Appli web de collection et de decks Riftbound, utilisée par un petit groupe d'a
 - Rayon et formes : 2 px partout, comme les cadres des cartes.
 - Densité et espacement : moyenne. Grille de cartes serrée ; listes en lignes pour la collection, les decks et les échanges. Échelle 4 à 64 px.
 - Clair / sombre : sombre seulement.
+- Icônes : Fluent UI System Icons (Microsoft, licence MIT), en version « regular » ; version « filled » pour l'onglet actif de la barre du bas. Taille 20 px dans l'interface, 24 px dans la barre d'onglets. La puissance des cartes s'écrit en toutes lettres, Fluent n'ayant pas d'épée.
 
 ## Conséquences
 - Les visuels des cartes portent la couleur ; l'interface ne colore que l'action et l'état.
