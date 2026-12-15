@@ -9,7 +9,9 @@
       "SETUP.md",
       ".nojekyll",
       "**/.*",
-      ".github/**"
+      ".github/**",
+      "docs/**",
+      "tools/**"
     ],
     "headers": [
       { "source": "/s/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },

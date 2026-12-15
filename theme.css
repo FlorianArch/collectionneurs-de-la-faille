@@ -1,0 +1,58 @@
+/* Jetons du thème : seule source des valeurs visuelles de l'appli.
+   Choix et raisons : docs/decisions/0001-theme.md. Toute modification passe par ce fichier et l'ADR. */
+:root{
+  color-scheme:dark;
+
+  /* Fonds : anthracite légèrement chaud, trois niveaux proches */
+  --fond:#131315;
+  --surface:#1a1a1d;
+  --surface-2:#222226;
+  --voile:rgb(10 10 11 / .72);
+
+  /* Traits */
+  --trait:#2c2c31;
+  --trait-fort:#65656d;
+
+  /* Texte */
+  --texte:#e7e3da;
+  --texte-2:#a29e95;
+  --texte-3:#6f6b65;
+
+  /* Accent unique : laiton terne. Désigne ce qui est actionnable ou actif. */
+  --accent:#b49a63;
+  --accent-texte:#131315;
+  --accent-fond:#2a251a;
+
+  /* États, désaturés */
+  --ok:#82a57c;
+  --alerte:#c48d55;
+  --erreur:#c96a60;
+  --info:#7f9aba;
+
+  /* Domaines du jeu (donnée métier, pas décoration) */
+  --d-fury:#c24a42;
+  --d-calm:#4f9763;
+  --d-mind:#4f7fc0;
+  --d-body:#c98540;
+  --d-chaos:#8a60bf;
+  --d-order:#bf9d3a;
+  --d-colorless:#8a8f98;
+
+  /* Espacement */
+  --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--e7:48px;--e8:64px;
+
+  /* Rayons : angles presque vifs, comme les cadres des cartes */
+  --rayon-petit:2px;
+  --rayon:2px;
+
+  /* Texte : 5 tailles */
+  --t-legende:12px;
+  --t-courant:15px;
+  --t-sous-titre:17px;
+  --t-titre:22px;
+  --t-page:28px;
+
+  /* Polices : une police de titre, la police système pour le reste */
+  --f-titre:"Saira Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-texte:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
