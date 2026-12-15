@@ -16,6 +16,14 @@ button{cursor:pointer}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
+/* barre de défilement fine, aux couleurs de l'appli (ordinateur et Android ; iOS garde la sienne) */
+*{scrollbar-width:thin;scrollbar-color:var(--trait-fort) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--trait-fort);border-radius:var(--rayon);border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background:var(--accent);background-clip:padding-box}
+::-webkit-scrollbar-button,::-webkit-scrollbar-corner{display:none;background:transparent}
+html.modal,html.modal body{overflow:hidden}
 .num{font-variant-numeric:tabular-nums}
 svg.i{width:20px;height:20px;flex:none;fill:currentColor;vertical-align:-4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -356,7 +364,11 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
 .tr h2{font-size:var(--t-titre);margin-bottom:var(--e1)}
 .tr>p{color:var(--texte-2);font-size:var(--t-legende);margin:0 0 var(--e3)}
 .who{font-size:var(--t-legende);color:var(--texte-2)}
-#acct .ab,#ndlg .ab,#tdlg .ab{display:grid;gap:var(--e4);padding:var(--e5);overflow:auto;max-height:calc(92vh - 2px)}
+dialog .ab{display:flex;flex-direction:column;max-height:calc(92vh - 2px);max-height:calc(92dvh - 2px)}
+.dh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--e3);padding:var(--e3) var(--e3) var(--e3) var(--e5);border-bottom:1px solid var(--trait)}
+.dh h2{min-width:0;overflow-wrap:anywhere;font-size:var(--t-titre)}
+.dh .btn.ter{flex:none;padding-inline:var(--e2)}
+.dsc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:var(--e4) var(--e5) var(--e5);display:grid;gap:var(--e4);align-content:start;grid-auto-rows:max-content;scrollbar-gutter:stable}
 #acct .ab p{margin:0}
 .icme{display:flex;align-items:center;gap:var(--e4)}
 .icme .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fond);color:var(--accent);border:2px solid var(--accent);font:600 var(--t-page)/1 var(--f-titre);flex:none}
@@ -385,8 +397,8 @@ textarea{width:100%;min-height:160px;font:var(--t-legende)/1.5 ui-monospace,mono
 <style>
 dialog{border:1px solid var(--trait-fort);padding:0;overflow:hidden;border-radius:var(--rayon);background:var(--surface);color:var(--texte);width:min(880px,96vw);max-height:92vh}
 dialog::backdrop{background:var(--voile)}
-.dl{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--e5);padding:var(--e5);overflow:auto;max-height:calc(92vh - 2px);overscroll-behavior:contain}
-@media(max-width:640px){.dl{grid-template-columns:minmax(0,1fr);padding:var(--e4)}.dl .vis{max-width:280px;margin:auto}}
+.dsc.dl{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--e5)}
+@media(max-width:640px){.dsc.dl{grid-template-columns:minmax(0,1fr);padding:var(--e4)}.dl .vis{max-width:280px;width:100%;margin:auto}}
 .dl h2{font-size:var(--t-page)}
 .dl .sub{color:var(--texte-2);font-size:var(--t-sous-titre)}
 .dl .en{color:var(--texte-3);font-size:var(--t-legende)}
@@ -406,7 +418,7 @@ dialog::backdrop{background:var(--voile)}
 <dialog id="acct" aria-label="Mon compte" style="width:min(520px,96vw)"><div class="ab" id="acctb"></div></dialog>
 <dialog id="ndlg" aria-label="Notifications" style="width:min(520px,96vw)"><div class="ab" id="ndlb"></div></dialog>
 <dialog id="tdlg" aria-label="Proposition d’échange" style="width:min(620px,96vw)"><div class="ab" id="tdlb"></div></dialog>
-<dialog id="dlg"><div class="dl" id="dlb"></div></dialog>
+<dialog id="dlg"><div class="ab" id="dlb" data-sc="dl"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <!-- Icônes : Fluent UI System Icons (Microsoft, licence MIT) -->
@@ -727,9 +739,9 @@ function openCard(id){const c=BY[id];if(!c)return;const x=lb(),F_=fr();
   const inDeck=curDeck&&(addMode||!$('#dedit').hidden)&&c.t!=='legend'&&c.t!=='token';
   const n=names[c.i]||{};
   $('#dlb').dataset.id=c.i;
-  $('#dlb').innerHTML=`<button class="btn ter dlx" data-close aria-label="${F_?'Fermer':'Close'}">${ic('x')}</button><div class="vis" role="img" aria-label="${esc(disp(c))}" style="background:${bg(c)};background-size:1000% 1000%"></div>
+  $('#dlb').innerHTML=`<div><h2>${esc(nm(c))}</h2><button class="btn ter" data-close aria-label="${F_?'Fermer':'Close'}">${ic('x')}</button></div><div class="vis" role="img" aria-label="${esc(disp(c))}" style="background:${bg(c)};background-size:1000% 1000%"></div>
   <div style="display:grid;gap:var(--e5);align-content:start">
-    <div><h2>${esc(nm(c))}</h2>${sb(c)?`<div class="sub">${esc(sb(c))}</div>`:''}${FR_NAMES&&F_&&frName(c)?`<div class="en">${esc(key(c))}</div>`:''}</div>
+    <div>${sb(c)?`<div class="sub">${esc(sb(c))}</div>`:''}${FR_NAMES&&F_&&frName(c)?`<div class="en">${esc(key(c))}</div>`:''}</div>
     <div class="tx">${rich(c.x)||(F_?'Pas de texte.':'No text.')}</div>
     <div class="dlf" data-id="${c.i}"><span>${t('col.owned')}</span>${qtyCtl(c.i)}${inDeck?`<button class="btn pri" data-add="${c.i}">${ic('plus')}${F_?'Ajouter au deck':'Add to deck'}</button>`:''}</div>
     <div><h3>Cardmarket <small style="font:400 var(--t-legende) var(--f-texte);color:var(--texte-3)">${PRICE_DATE}</small></h3>${pr.length?`<dl class="kv">${pr.map(([k,v])=>`<dt>${k}</dt><dd>${eur(v)}</dd>`).join('')}</dl>`:`<div class="note">${F_?'Pas de cote.':'No price.'}</div>`}
@@ -740,7 +752,7 @@ function openCard(id){const c=BY[id];if(!c)return;const x=lb(),F_=fr();
     ${FR_NAMES&&F_?`<details><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent)">Saisir le nom français</summary><div style="display:grid;gap:var(--e3);padding-top:var(--e2)"><label class="lbl">Nom imprimé sur ta carte<input id="frn" value="${esc(n.n||'')}" placeholder="${esc(c.fn||c.n)}" maxlength="80"></label><label class="lbl">Sous-titre${c.s?'':' (aucun en anglais)'}<input id="frs" value="${esc(n.s||'')}" placeholder="${esc(c.fs||c.s||'')}" maxlength="80"></label><div><button class="btn" id="frsave">Enregistrer le nom</button></div></div></details>`:''}
   </div>`;
   const dl=$('#dlg');if(!dl.open)dl.showModal()}
-$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('[data-close]'))$('#dlg').close();
+$('#dlg').addEventListener('click',e=>{if(e.target.closest('[data-close]'))$('#dlg').close();
   if(e.target.id==='frsave'){const id=$('#dlb').dataset.id;const v={n:$('#frn').value.trim(),s:$('#frs').value.trim()};saveName(id,v);toast('Nom enregistré');openCard(id)}});
 
 /* ---------- stockage : Firebase si configuré, sinon navigateur ---------- */
@@ -956,7 +968,7 @@ function renderNotifs(){const nw=news();const vl=NOTES.length?`<button class="tl
   $('#ndlb').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between"><h2>Notifications</h2><button class="btn ter" data-close aria-label="Fermer">${ic('x')}</button></div><div class="tlist">${newV()?vl:''}${nw.map(n=>`<button class="tl" data-news="${n.k}"${n.id?` data-id="${esc(n.id)}"`:''}${n.set?` data-set="${n.set}"`:''}>${n.html}<i aria-label="non lue"></i></button>`).join('')}${L.map(tLine).join('')}${newV()?'':vl}${L.length||nw.length?'':'<div class="vd">Aucune notification pour l’instant.</div>'}</div>`;
   if(nw.length)seenNews()}
 $('#bell').onclick=()=>{$('#ndlg').dataset.m='list';renderNotifs();$('#ndlg').showModal()};
-$('#ndlg').addEventListener('click',e=>{if(e.target.id==='ndlg'||e.target.closest('[data-close]'))return $('#ndlg').close();const l=e.target.closest('[data-trade]');if(l){$('#ndlg').close();openTrade(l.dataset.trade);return}
+$('#ndlg').addEventListener('click',e=>{if(e.target.closest('[data-close]'))return $('#ndlg').close();const l=e.target.closest('[data-trade]');if(l){$('#ndlg').close();openTrade(l.dataset.trade);return}
   const n=e.target.closest('[data-news]');if(n){$('#ndlg').close();if(n.dataset.news==='pal'){potes=n.dataset.id;pView='coll';location.hash='echanges';renderTrades()}else{if(n.dataset.set){F.s.clear();F.s.add(n.dataset.set);buildFilters()}location.hash='cartes';renderCards()}}});
 function openTrade(id){const t=TRADES[id];if(!t)return;showTrade(t);
   if(unread(t))fb.S.updateDoc(fb.S.doc(fb.db,'trades',id),mine(t)?{seenFrom:true}:{seenTo:true}).catch(e=>console.error(e))}
@@ -981,7 +993,7 @@ function showTrade(t,refresh){const me_=mine(t),other=me_?t.toName:t.fromName,ge
 async function tUpdate(id,v){try{await fb.S.updateDoc(fb.S.doc(fb.db,'trades',id),{...v,upd:Date.now()});return true}catch(e){console.error(e);toast('Action impossible, réessaie');return false}}
 function applySide(add,rem){Object.entries(add||{}).forEach(([i,q])=>{if(BY[i])setQty(i,own(i)+q)});Object.entries(rem||{}).forEach(([i,q])=>{if(BY[i])setQty(i,own(i)-q)})}
 $('#tdlg').addEventListener('click',async e=>{const t=$('#tdlb')._t;
-  if(e.target.id==='tdlg'||e.target.closest('[data-close]'))return $('#tdlg').close();
+  if(e.target.closest('[data-close]'))return $('#tdlg').close();
   if(e.target.closest('[data-open]'))return;
   if(e.target.id==='tsend'){e.target.disabled=true;try{const now=Date.now();await fb.S.addDoc(fb.S.collection(fb.db,'trades'),{from:user.uid,to:t.to,fromName:me.name||'?',toName:t.toName||'?',give:t.give,take:t.take,...(t.counter?{counter:t.counter}:{}),status:'pending',at:now,upd:now,seenTo:false,seenFrom:true,appliedTo:false,appliedFrom:false});
       DRAFT[t.to]={get:{},give:{}};if(t.counter&&TRADES[t.counter])await tUpdate(t.counter,{status:'countered',seenTo:true,seenFrom:false});if(COUNTER&&COUNTER.to===t.to)COUNTER=null;$('#tdlg').close();toast((t.counter?'Contre-proposition envoyée à ':'Proposition envoyée à ')+t.toName);renderTrades()}catch(x){console.error(x);e.target.disabled=false;toast('Envoi impossible, réessaie')}return}
@@ -1034,7 +1046,7 @@ $('#acctbtn').onclick=()=>{pickIcon=false;$('#acct').showModal();renderAcct()};
 $('#acct').addEventListener('click',e=>{if(e.target.closest('#icpick')){pickIcon=true;renderAcct();return}if(e.target.closest('#icback')){pickIcon=false;renderAcct();return}
   const b=e.target.closest('[data-icon]');if(b){setMe({icon:b.dataset.icon});pickIcon=false;renderAcct();toast('Icône enregistrée')}});
 $('#acct').addEventListener('click',e=>{const t_=e.target;
-  if(t_.id==='acct'||t_.closest('[data-close]'))return $('#acct').close();
+  if(t_.closest('[data-close]'))return $('#acct').close();
   if(t_.id==='gsign')return signIn();
   if(t_.id==='gout'){fb.A.signOut(fb.auth);$('#acct').close();return}
   if(t_.id==='gjoin'){const v=$('#gcode').value;if(v.trim())joinGroup(v);return}
@@ -1058,6 +1070,20 @@ function route(){const v=(location.hash||'#cartes').slice(1);if($('#dlg').open)$
   updBar();renderCards();if(ok==='collection')renderColl();if(ok==='decks'&&curDeck)renderDeck();if(ok==='echanges')renderTrades()}
 addEventListener('hashchange',route);
 $('#galsw').innerHTML='<h3>Couleurs</h3><div class="rowb">'+'fond surface surface-2 trait trait-fort texte texte-2 texte-3 accent accent-fond ok alerte erreur info'.split(' ').map(v=>`<span class="badge"><i class="dot" style="background:var(--${v})"></i>${v}</span>`).join('')+'</div>';
+
+/* ---------- fenêtres (popups) modales : en-tête fixe avec la croix, contenu qui défile dessous, fond bloqué ---------- */
+function frame(el){const h=el.firstElementChild;if(!h||h.classList.contains('dh'))return;
+  let head=h;if(h.tagName==='H2'){head=document.createElement('div');el.insertBefore(head,h);head.appendChild(h)}
+  head.classList.add('dh');head.removeAttribute('style');
+  if(!head.querySelector('[data-close]'))head.insertAdjacentHTML('beforeend',`<button class="btn ter" data-close aria-label="Fermer">${ic('x')}</button>`);
+  const sc=document.createElement('div');sc.className='dsc'+(el.dataset.sc?' '+el.dataset.sc:'');
+  [...el.childNodes].forEach(n=>{if(n!==head)sc.appendChild(n)});el.appendChild(sc)}
+document.querySelectorAll('dialog .ab').forEach(el=>new MutationObserver(()=>frame(el)).observe(el,{childList:true}));
+let lockY=0;
+function lockBg(){const any=[...document.querySelectorAll('dialog')].some(d=>d.open),on=document.documentElement.classList.contains('modal');
+  if(any&&!on){lockY=scrollY;document.documentElement.classList.add('modal');document.body.style.cssText=`position:fixed;top:-${lockY}px;left:0;right:0`}
+  else if(!any&&on){document.documentElement.classList.remove('modal');document.body.style.cssText='';scrollTo(0,lockY)}}
+document.querySelectorAll('dialog').forEach(d=>new MutationObserver(lockBg).observe(d,{attributes:true,attributeFilter:['open']}));
 
 /* ---------- chargement ---------- */
 (async()=>{applyLang();status('load');route();
