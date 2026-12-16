@@ -88,6 +88,6 @@ Les règles viennent de [RETOURS.md](RETOURS.md) ; si ce fichier change pendant 
 
 ## 9. Bascule
 
-- [ ] Déploiement de `main` réussi (vérification du thème, construction, mise en ligne).
-- [ ] Contrôle rapide en ligne sur téléphone et ordinateur.
+- [x] Déploiement de `main` réussi (vérification du thème, construction, mise en ligne).
+- [x] Contrôle rapide en ligne sur téléphone et ordinateur.
 - [ ] Version précédente repérée dans Firebase Hosting pour un retour arrière en un clic.
