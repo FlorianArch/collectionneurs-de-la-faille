@@ -26,6 +26,9 @@ Ce fonctionnement a suffi pour la bêta, mais :
 
 Pendant la migration, `main` ne reçoit que des correctifs ; chacun est reporté dans la branche `react`.
 
+## Avancement
+- 16/12/2026 : phase 1 faite. Socle Vite + React, état central, Firebase (chargé à part après les cartes), sauvegarde locale relue avec les mêmes clés, en-tête et barre d'onglets ; écrans provisoires qui montrent seulement les données (`src/ecrans/Provisoires.jsx`). Les styles de l'ancienne page sont repris tels quels dans `src/styles/app.css`, à découper par écran en phase 2. L'appli passe en français seulement : la bascule de langue de l'ancienne page était déjà désactivée. Prévisualisation : workflow `.github/workflows/preview.yml`.
+
 ## Conséquences
 - Une étape de construction (`npm run build`) avant chaque mise en ligne ; Node est nécessaire pour travailler sur l'appli.
 - Refonte invisible pour les utilisateurs : pas de changement de version ni de notification, sauf si elle est livrée avec une nouveauté.

@@ -1,0 +1,118 @@
+// État central de l'appli. Firebase et la sauvegarde locale y écrivent ; les écrans le lisent
+// et se mettent à jour seuls (plus de renderX() à appeler à la main).
+import { create } from 'zustand';
+import { ecrireSauvegarde } from './local.js';
+
+export const useStore = create(() => ({
+  // chargement : load, conn, sync, local, out, cut, fail, nocards (textes dans STATUTS)
+  statut: 'load',
+  progression: 0,
+  cartes: [],
+  parId: {},
+  pret: false,
+
+  // données du joueur
+  coll: {},
+  decks: {},
+  names: {},
+
+  // compte et groupe
+  firebaseDispo: false,
+  user: null,
+  me: {},
+  membre: false,
+  potes: {},
+  potesPrets: false,
+  echanges: {},
+  importN: 0,
+
+  // divers
+  notes: [],
+  versionDD: '',
+}));
+
+export const STATUTS = {
+  load: 'Chargement des cartes',
+  conn: 'Connexion à ta sauvegarde',
+  sync: '',
+  local: 'Enregistré sur cet appareil',
+  cut: 'Synchronisation interrompue, recharge la page',
+  fail: 'Échec de la sauvegarde, réessaie',
+  full: 'Espace de sauvegarde plein',
+  nocards: 'Cartes non chargées',
+  out: 'Non connecté : sauvegarde sur cet appareil',
+};
+
+export const lire = () => useStore.getState();
+export const ecrire = partiel => useStore.setState(partiel);
+
+/* ---------- écritures vers Firebase : regroupées et jamais en parallèle sur la même clé ---------- */
+
+/** Dépôt Firestore du joueur connecté ({ set, del }), ou null hors connexion. Fourni par firebase.js. */
+let depot = null;
+export const brancherDepot = d => { depot = d; };
+
+const minuteurs = {}, enCours = {};
+/** Cartes dont la quantité n'est pas encore enregistrée : la synchro ne doit pas les écraser. */
+export const enAttente = new Set();
+
+export function plusTard(k, fn, ms) {
+  clearTimeout(minuteurs[k]);
+  minuteurs[k] = setTimeout(() => { delete minuteurs[k]; fn(); }, ms);
+}
+export const ecritureEnCours = k => !!(minuteurs[k] || enCours[k]);
+
+export async function ecrireFirebase(k, fn) {
+  if (enCours[k]) { enCours[k].encore = fn; return; }
+  enCours[k] = {};
+  try { await fn(); } catch (e) { console.error(e); ecrire({ statut: 'fail' }); }
+  const encore = enCours[k].encore;
+  delete enCours[k];
+  if (encore) ecrireFirebase(k, encore);
+}
+
+const sauverLocal = () => { const { coll, decks, names } = lire(); ecrireSauvegarde({ coll, decks, names }); };
+
+/* ---------- actions ---------- */
+
+/** Fixe le nombre d'exemplaires possédés d'une carte (0 à 99). */
+export function fixerQuantite(id, q) {
+  q = Math.max(0, Math.min(99, q));
+  const coll = { ...lire().coll };
+  if (q) coll[id] = q; else delete coll[id];
+  ecrire({ coll });
+  if (depot) {
+    enAttente.add(id);
+    plusTard('c' + id, () => ecrireFirebase('c' + id, async () => {
+      const v = lire().coll[id] || 0;
+      await (v ? depot.set('coll', id, { q: v }) : depot.del('coll', id));
+      enAttente.delete(id);
+    }), 500);
+  } else sauverLocal();
+}
+
+/** Enregistre un deck (création ou modification). */
+export function enregistrerDeck(id, deck) {
+  const d = { ...deck, at: Date.now() };
+  delete d._id;
+  ecrire({ decks: { ...lire().decks, [id]: d } });
+  if (depot) plusTard('d' + id, () => ecrireFirebase('d' + id, () => depot.set('decks', id, lire().decks[id])), 700);
+  else sauverLocal();
+}
+
+export function supprimerDeck(id) {
+  const decks = { ...lire().decks };
+  delete decks[id];
+  ecrire({ decks });
+  if (depot) ecrireFirebase('d' + id, () => depot.del('decks', id));
+  else sauverLocal();
+}
+
+/** Nom français saisi pour une carte ({ n, s }) ; vide pour l'effacer. */
+export function enregistrerNom(id, v) {
+  const names = { ...lire().names };
+  if (v.n || v.s) names[id] = v; else delete names[id];
+  ecrire({ names });
+  if (depot) ecrireFirebase('n' + id, () => v.n || v.s ? depot.set('names', id, v) : depot.del('names', id));
+  else sauverLocal();
+}
