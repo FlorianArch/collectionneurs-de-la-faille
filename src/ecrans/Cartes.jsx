@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../donnees/store.js';
 import { useUi, majUi, majFiltres, basculerFiltre, effacerFiltres, basculerColonnes, masquerInvite } from '../donnees/ui.js';
-import { LIBELLES, DOMAINES, COUTS, PROVING_GROUNDS, couleurDomaine, nomAffiche, prix, euros, compte } from '../donnees/cartes.js';
+import { LIBELLES, DOMAINES, COUTS, PROVING_GROUNDS, couleurDomaine, nomAffiche, prix, euros, compte, NBSP } from '../donnees/cartes.js';
 import { filtrer, trier, nbFiltresActifs } from '../donnees/filtres.js';
 import { qteDansDeck, nbPrincipal } from '../donnees/decks.js';
 import { ajouterAuDeck, finAjout } from '../donnees/actionsDecks.js';

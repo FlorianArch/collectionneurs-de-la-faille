@@ -1,5 +1,18 @@
 [
  {
+  "v": "0.3.2",
+  "tag": "bêta",
+  "date": "2026-12-16",
+  "items": [
+   "Petits téléphones : plus aucun texte coupé (total de la collection, onglet Achats, bandeau d’ajout rapide, bouton « Terminé »).",
+   "Decks : les noms longs s’affichent en entier, sur deux lignes si besoin.",
+   "Decks : les rubriques Principal, Runes, Champs et Réserve tiennent toutes à l’écran.",
+   "Decks : boutons − et + plus grands, plus faciles à toucher.",
+   "Filtres : lignes à cocher plus hautes.",
+   "Notifications : le message « Aucune notification » ne s’affiche plus à côté d’une nouvelle version."
+  ]
+ },
+ {
   "v": "0.3.1",
   "tag": "bêta",
   "date": "2026-12-16",

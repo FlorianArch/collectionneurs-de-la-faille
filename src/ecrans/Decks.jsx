@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../donnees/store.js';
 import { useUi, majUi, toast } from '../donnees/ui.js';
 import { NBSP, nomAffiche, euros, lienCardmarket, cle, championDe, cleChampion, illustration } from '../donnees/cartes.js';
@@ -28,6 +28,22 @@ function Illustration({ legende }) {
 }
 
 /* ---------- listes de decks ---------- */
+/** Nom du deck modifiable, sur plusieurs lignes s'il est long (jamais coupé). */
+function NomDeck({ valeur, changer }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const t = ref.current, ajuster = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+    ajuster();
+    document.fonts?.ready.then(ajuster); // la police du titre change la largeur du texte
+    const obs = new ResizeObserver(ajuster);
+    obs.observe(t.parentElement);
+    return () => obs.disconnect();
+  }, [valeur]);
+  return <textarea ref={ref} rows={1} maxLength={60} aria-label="Nom du deck" value={valeur}
+    onChange={e => changer(e.target.value.replace(/\s*\n\s*/g, ' '))}
+    onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }} />;
+}
+
 /** Tuile d'un deck : illustration de la légende, nom, ligne d'info ; rang facultatif (méta). */
 function TuileDeck({ d, sous, rang, onClick }) {
   const parId = useStore(s => s.parId);
@@ -189,7 +205,7 @@ function CartesDuDeck({ d, lecture }) {
       <div className="chips">
         {SECTIONS.map(([s, lib, n]) => (
           <button key={s} aria-pressed={s === dSec} onClick={() => majUi({ dSec: s })}>
-            {lib} {s === 'main' ? nbPrincipal(d) : somme(d[s])}{n ? `${NBSP}/${NBSP}${n}` : ''}
+            {lib}<small>{s === 'main' ? nbPrincipal(d) : somme(d[s])}{n ? `${NBSP}/${NBSP}${n}` : ''}</small>
           </button>
         ))}
       </div>
@@ -326,7 +342,7 @@ function Deck({ id, d, lecture }) {
         </details>
         <div className="dttl">
           {lecture ? <b>{lecture.titre}</b>
-            : <input maxLength={60} aria-label="Nom du deck" value={d.name || ''} onChange={e => modifierDeck(x => { x.name = e.target.value; })} />}
+            : <NomDeck valeur={d.name || ''} changer={v => modifierDeck(x => { x.name = v; })} />}
           <span>{lecture ? lecture.sous : l ? nomAffiche(l) : 'Choisis une légende'}</span>
         </div>
       </div>

@@ -55,7 +55,7 @@ function Liste({ fermer }) {
               <small>{n.sets.length ? compte(n.n, 'nouvelle carte', 'nouvelles cartes') : 'Voir les cartes'}</small></span><i aria-label="non lue" /></button>)}
         {L.map(t => <LigneEchange key={t.id} t={t} />)}
         {!nv && version}
-        {!L.length && !nouv.length && <div className="vd">Aucune notification pour l’instant.</div>}
+        {!L.length && !nouv.length && !version && <div className="vd">Aucune notification pour l’instant.</div>}
       </div>
     </Fenetre>
   );
