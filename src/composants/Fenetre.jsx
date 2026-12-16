@@ -20,18 +20,19 @@ function bloquerFond(n) {
 /**
  * Fenêtre modale : en-tête fixe avec la croix, contenu qui défile dessous, fond bloqué.
  * entete remplace le titre (ex. bouton retour + titre) ; actions : boutons posés avant la croix ;
- * largeur en px ; contenu : classe en plus sur la zone qui défile.
+ * largeur en px ; contenu : classe en plus sur la zone qui défile ; pied : barre fixe sous le contenu.
  */
-export function Fenetre({ titre, entete, actions, onFermer, largeur, contenu, children }) {
+export function Fenetre({ titre, entete, actions, onFermer, largeur, contenu, pied, children }) {
   const ref = useRef(null);
   useEffect(() => {
     const d = ref.current;
     if (!d.open) d.showModal();
+    d.focus(); // focus sur la fenêtre, pas sur son premier bouton (pas de cadre à l'ouverture)
     bloquerFond(1);
     return () => bloquerFond(-1);
   }, []);
   return (
-    <dialog ref={ref} onCancel={e => { e.preventDefault(); onFermer(); }} style={largeur ? { width: `min(${largeur}px,96vw)` } : undefined}>
+    <dialog ref={ref} tabIndex={-1} onCancel={e => { e.preventDefault(); onFermer(); }} style={largeur ? { width: `min(${largeur}px,96vw)` } : undefined}>
       <div className="ab">
         <div className="dh">
           {entete ?? <h2>{titre}</h2>}
@@ -39,6 +40,7 @@ export function Fenetre({ titre, entete, actions, onFermer, largeur, contenu, ch
             : <button className="btn ter" aria-label="Fermer" onClick={onFermer}><Icone n="x" /></button>}
         </div>
         <div className={'dsc' + (contenu ? ' ' + contenu : '')}>{children}</div>
+        {pied && <div className="dpied">{pied}</div>}
       </div>
     </dialog>
   );

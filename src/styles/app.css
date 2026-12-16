@@ -6,6 +6,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+dialog:focus{outline:none}
 [hidden]{display:none!important}
 /* barre de défilement fine, aux couleurs de l'appli (ordinateur et Android ; iOS garde la sienne) */
 *{scrollbar-width:thin;scrollbar-color:var(--trait-fort) transparent}
@@ -304,6 +305,7 @@ dialog .ab{display:flex;flex-direction:column;max-height:calc(92vh - 2px);max-he
 .dh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--e3);padding:var(--e3) var(--e3) var(--e3) var(--e5);border-bottom:1px solid var(--trait)}
 .dh h2{min-width:0;overflow-wrap:anywhere;font-size:var(--t-titre)}
 .dh .btn.ter{flex:none;padding-inline:var(--e2)}
+.dpied{flex:none;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--e3);padding:var(--e3) var(--e4);border-top:1px solid var(--trait)}
 .dsc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:var(--e4) var(--e5) var(--e5);display:grid;gap:var(--e4);align-content:start;grid-auto-rows:max-content;scrollbar-gutter:stable}
 #acct .ab p{margin:0}
 .icme{display:flex;align-items:center;gap:var(--e4)}
@@ -329,7 +331,8 @@ dialog::backdrop{background:var(--voile)}
 .kv dt{color:var(--texte-2)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .dlf{display:flex;gap:var(--e3);align-items:center;flex-wrap:wrap}
 .dh .dha{display:flex;flex:none;gap:var(--e1)}.dh .souhait[aria-pressed=true]{color:var(--accent)}
-.dlf .lib{min-width:6.5em}
+.dlf .lib{min-width:6.5em}.dpied .lib{min-width:0}.dpied .dlf{gap:var(--e2)}
+@media(max-width:400px){.dpied .btn{flex:1 0 auto}}
 .dlf .foil{display:inline-flex;align-items:center;gap:var(--e1)}.dlf .foil .i{color:var(--accent)}
 .k .tag .i{width:11px;height:11px;vertical-align:-1px;margin-left:2px}
 .dlx{position:sticky;top:0;justify-self:end;grid-column:1/-1;margin:calc(-1*var(--e3)) calc(-1*var(--e3)) calc(-1*var(--e4)) 0}

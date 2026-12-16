@@ -1,5 +1,14 @@
 [
  {
+  "v": "0.3.1",
+  "tag": "bêta",
+  "date": "2026-12-16",
+  "items": [
+   "Fiche d’une carte : le nombre possédé et le bouton « Au deck » restent en bas de la fiche, sans avoir à faire défiler.",
+   "Fiche d’une carte : plus de cadre autour du cœur à l’ouverture."
+  ]
+ },
+ {
   "v": "0.3.0",
   "tag": "bêta",
   "date": "2026-12-16",

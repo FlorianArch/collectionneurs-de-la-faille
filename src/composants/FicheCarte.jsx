@@ -60,7 +60,10 @@ export function FicheCarte() {
   const ajoutPossible = deckOuvert && c.t !== 'legend' && c.t !== 'token';
 
   return (
-    <Fenetre titre={c.n} onFermer={fermer} contenu="dl" actions={
+    <Fenetre titre={c.n} onFermer={fermer} contenu="dl" pied={<>
+      <div className="dlf"><span className="lib">Possédées</span><Quantite id={c.i} /></div>
+      {ajoutPossible && <button className="btn pri" onClick={() => ajouterAuDeck(c.i)}><Icone n="plus" />Au deck</button>}
+    </>} actions={
       <button className="btn ter souhait" aria-pressed={souhaitee} aria-label={souhaitee ? 'Retirer de ma liste de souhaits' : 'Ajouter à ma liste de souhaits'}
         onClick={() => basculerSouhait(c.i)}><Icone n={souhaitee ? 'heart-f' : 'heart'} /></button>
     }>
@@ -68,10 +71,6 @@ export function FicheCarte() {
       <div style={{ display: 'grid', gap: 'var(--e5)', alignContent: 'start' }}>
         {c.s && <div><div className="sub">{c.s}</div></div>}
         <div className="tx"><TexteRegles texte={c.x} /></div>
-        <div className="dlf">
-          <span className="lib">Possédées</span><Quantite id={c.i} />
-          {ajoutPossible && <button className="btn pri" onClick={() => ajouterAuDeck(c.i)}><Icone n="plus" />Ajouter au deck</button>}
-        </div>
         {possedees > 0 && <div className="dlf"><span className="lib foil"><Icone n="spark" />Dont foil</span><QuantiteFoil id={c.i} /></div>}
         <div>
           <h3>Cardmarket <small style={{ font: '400 var(--t-legende) var(--f-texte)', color: 'var(--texte-3)' }}>{DATE_PRIX}</small></h3>
