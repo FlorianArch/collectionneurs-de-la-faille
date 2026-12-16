@@ -61,8 +61,10 @@ export function FicheCarte() {
 
   return (
     <Fenetre titre={c.n} onFermer={fermer} contenu="dl" pied={<>
-      <div className="dlf"><span className="lib">Possédées</span><Quantite id={c.i} /></div>
-      {possedees > 0 && <div className="dlf"><span className="lib foil"><Icone n="spark" />Dont foil</span><QuantiteFoil id={c.i} /></div>}
+      <div className="cpt">
+        <span className="lib">Possédées</span><Quantite id={c.i} />
+        {possedees > 0 && <><span className="lib foil"><Icone n="spark" />Dont foil</span><QuantiteFoil id={c.i} /></>}
+      </div>
       {ajoutPossible && <button className="btn pri" onClick={() => ajouterAuDeck(c.i)}><Icone n="plus" />Au deck</button>}
     </>} actions={
       <button className="btn ter souhait" aria-pressed={souhaitee} aria-label={souhaitee ? 'Retirer de ma liste de souhaits' : 'Ajouter à ma liste de souhaits'}
