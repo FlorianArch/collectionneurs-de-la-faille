@@ -1,8 +1,18 @@
 import { useEffect, useState } from 'react';
+import { majUi } from './donnees/ui.js';
 import { PlancheIcones } from './composants/Icone.jsx';
 import { Entete } from './composants/Entete.jsx';
 import { BarreOnglets } from './composants/BarreOnglets.jsx';
-import { Cartes, Collection, Decks, Echanges, Galerie } from './ecrans/Provisoires.jsx';
+import { Toast } from './composants/Toast.jsx';
+import { FicheCarte } from './composants/FicheCarte.jsx';
+import { Compte } from './composants/Compte.jsx';
+import { Notifications } from './composants/Notifications.jsx';
+import { FenetreEchange } from './composants/FenetreEchange.jsx';
+import { Cartes } from './ecrans/Cartes.jsx';
+import { Collection } from './ecrans/Collection.jsx';
+import { Decks } from './ecrans/Decks.jsx';
+import { Echanges } from './ecrans/Echanges.jsx';
+import { Galerie } from './ecrans/Galerie.jsx';
 
 const VUES = { cartes: Cartes, collection: Collection, decks: Decks, echanges: Echanges, galerie: Galerie };
 
@@ -15,27 +25,39 @@ function useVue() {
     addEventListener('hashchange', f);
     return () => removeEventListener('hashchange', f);
   }, []);
-  // les styles dépendent de l'écran affiché (body[data-v=…])
-  useEffect(() => { document.body.dataset.v = vue; }, [vue]);
+  useEffect(() => {
+    // les styles dépendent de l'écran affiché (body[data-v=…])
+    document.body.dataset.v = vue;
+    // changer d'onglet ferme la fiche ; l'ajout au deck et l'ajout rapide ne valent que dans Cartes
+    const p = { fiche: null };
+    if (vue !== 'cartes') { p.saisie = false; p.ajoutDeck = false; }
+    majUi(p);
+  }, [vue]);
   return vue;
 }
 
 export default function App() {
   const vue = useVue();
-  const [saisie, setSaisie] = useState(false);
-  useEffect(() => { if (vue !== 'cartes') setSaisie(false); }, [vue]);
   const Ecran = VUES[vue];
-
   return (
     <>
       <PlancheIcones />
-      <Entete vue={vue} saisie={saisie} basculerSaisie={() => setSaisie(x => !x)} enAjoutDeck={false} />
+      <Entete vue={vue} />
       <main>
-        <section className="view on" id={'v-' + vue}>
-          <Ecran />
-        </section>
+        <section className="view on" id={'v-' + vue}><Ecran /></section>
       </main>
+      {vue !== 'collection' && vue !== 'echanges' && (
+        <footer id="foot" style={{ maxWidth: 1240, margin: 'auto', padding: '0 var(--e4) var(--e6)', fontSize: 'var(--t-legende)', color: 'var(--texte-3)' }}>
+          Cartes et visuels : Riot Games. Prix : Cardmarket.
+        </footer>
+      )}
       <BarreOnglets vue={vue} />
+      <Toast />
+      <FicheCarte />
+      <FenetreEchange />
+      <Compte />
+      <Notifications />
     </>
   );
 }
+
