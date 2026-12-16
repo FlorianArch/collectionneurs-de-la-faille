@@ -26,7 +26,7 @@ Les nouvelles critiques ne s'ajoutent ici qu'après accord de Florian (on lui de
 ## Boutons, onglets, barre du bas
 
 - Les textes des boutons doivent être soignés : police des titres (Saira Semi Condensed 600), pas la police système. *(15/12/2026)*
-- Mettre des icônes dans les boutons quand c'est possible, prises dans le jeu d'icônes Fluent UI (le lien partagé par Florian). *(15/12/2026)*
+- Mettre des icônes dans les boutons quand c'est possible, prises dans le jeu d'icônes Fluent UI, sur https://fluenticons.co uniquement. *(15/12/2026, lien noté le 16/12/2026)*
 - **Pas de nombres dans la barre d'onglets du bas.** *(15/12/2026)*
 
 ## Onglets Cartes et Collection

@@ -73,6 +73,7 @@ docs/                 RETOURS.md (critiques de Florian), decisions/, RECETTE-REA
 - Fonctions courtes, noms explicites, pas de code mort ni de code commenté laissé en place.
 - Ne pas toucher aux fichiers hors du périmètre de la demande.
 - Thème : `theme.css` est la seule source des couleurs, rayons et polices (choix expliqués dans `docs/decisions/0001-theme.md`, résumé dans `STYLE_UI.md`). `npm run check` doit passer.
+- **Icônes : uniquement Fluent UI System Icons, prises sur https://fluenticons.co** (24 px, Regular ; Filled pour l'onglet actif), ajoutées dans `src/composants/icones.svg` selon `STYLE_UI.md`. Aucun autre jeu d'icônes ; si une icône manque, demander à Florian.
 
 ### Après
 - `npm run build` doit passer ; corriger ce qui a été cassé.
@@ -132,4 +133,5 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 - Critiques et règles de Florian : `docs/RETOURS.md`
 - Choix des technos : `STACK_TECH.md`
 - Style UI : `STYLE_UI.md`
+- Icônes : https://fluenticons.co
 - Mise en place Firebase : `SETUP.md`
