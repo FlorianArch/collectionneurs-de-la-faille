@@ -16,7 +16,7 @@ Base de toutes les cartes Riftbound, avec suivi de collection, construction de d
 | `src/donnees/config.js` | Configuration publique du projet Firebase et numéro de version |
 | `index.html` | Point d'entrée de la page |
 | `theme.css` | Couleurs, rayons et polices (seule source du thème) |
-| `public/cards.json` | Les cartes : données de la galerie officielle Riot, liens et prix Cardmarket (relevé du 12/12/2026) |
+| `public/cards.json` | Les cartes : données de la galerie officielle Riot, liens et prix Cardmarket (relevés chaque lundi par `tools/maj-prix.mjs`) |
 | `public/s/*.webp` | Les visuels des cartes, regroupés par planches de 100 |
 | `public/notes.json` | Notes de version |
 | `legacy/index.html` | Ancienne page d'avant React (plus mise en ligne), gardée comme référence |

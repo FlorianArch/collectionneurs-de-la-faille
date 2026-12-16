@@ -34,6 +34,7 @@ npm run check        # vérifier le thème (aucune couleur ni rayon en dur hors 
 npm run build        # construire dans dist/ ; doit passer avant chaque push
 # Pas de tests automatisés : vérifier à la main (section 5) et sur la page #galerie.
 # Déploiement : push sur main -> GitHub Actions -> site en ligne.
+# Prix : relevés chaque lundi par GitHub Actions (ou à la main : npm run prix).
 # Prévisualisation : push sur la branche react -> canal Firebase « react ».
 # Captures d'écran de comparaison : powershell -File tools/capture-reference.ps1 -OutDir <dossier> -Url <adresse>
 ```
@@ -52,7 +53,7 @@ src/styles/app.css    styles de l'appli
 public/               cards.json, visuels s/*.webp, icônes, manifeste, notes.json (notes de version)
 legacy/index.html     ancienne page d'avant React, gardée comme référence (plus en ligne)
 firestore.rules       règles de la base, à coller à la main dans la console Firebase
-tools/                check-tokens.sh (thème), capture-reference.ps1 (captures)
+tools/                check-tokens.sh (thème), capture-reference.ps1 (captures), maj-prix.mjs (prix Cardmarket)
 docs/                 RETOURS.md (critiques de Florian), decisions/, RECETTE-REACT.md, reference/ (captures)
 ```
 
@@ -111,7 +112,7 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 
 - **Machine de travail :** PC Windows de Florian ; Node installé ; les push passent par son terminal (Git Credential Manager).
 - **Cible :** navigateurs de téléphone (320 à 430 px) et d'ordinateur ; ajout possible à l'écran d'accueil (« La Faille »).
-- **Services externes :** Firebase (Auth, Firestore, Hosting), Data Dragon de Riot (portraits et illustrations), Google Fonts, liens Cardmarket. Les prix sont figés dans `public/cards.json` (relevé du 12/12/2026).
+- **Services externes :** Firebase (Auth, Firestore, Hosting), Data Dragon de Riot (portraits et illustrations), Google Fonts, liens Cardmarket. Les prix de `public/cards.json` viennent de la grille de prix publique de Cardmarket, relevée chaque lundi par GitHub Actions (`tools/maj-prix.mjs`, commit du robot « Prix : relevé… », sans changement de version).
 - **Données de test :** sans connexion, l'appli marche entièrement avec la sauvegarde locale du navigateur ; `#galerie` montre tous les composants. Les parcours à plusieurs (potes, échanges) ne se testent qu'avec de vrais comptes Google, donc par Florian.
 
 ## 8. Décisions et pièges connus
@@ -126,6 +127,8 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 - [2026-12-16] Captures en Edge sans fenêtre : la largeur téléphone n'est respectée qu'avec l'émulation CDP (`tools/capture-reference.ps1`).
 - [2026-12-16] Règles de deck : le champion doit porter le tag de champion de la légende (Kennen et Ziggs sont des légendes « Yordle ») ; le menu des légendes affiche ce premier tag, comme l'ancienne page.
 - [2026-12-16] Retour arrière en ligne : Firebase › Hosting › Historique des versions › ⋮ › Rétablir (annulé par le push suivant sur `main`).
+- [2026-12-16] Prix relevés chaque lundi par GitHub Actions (grille publique Cardmarket, jeu n° 22) : pas de nouvelle version ni de notification. Le robot pousse un commit sur `main` → **faire `git pull` avant tout travail**. Sans tendance, la tendance prend le prix le plus bas (règle du relevé d'origine).
+- [2026-12-16] GitHub peut suspendre une tâche planifiée après 60 jours sans activité sur le dépôt : un mail prévient, la réactiver dans Actions.
 
 ## 9. Liens
 

@@ -95,7 +95,7 @@
 | Back-end | Aucun serveur : tout tourne dans le navigateur | Les règles Firestore suffisent à protéger les données ; rien à maintenir ni à payer |
 | Base de données | Firestore (documents) + sauvegarde locale du navigateur sans connexion | Synchronisation en temps réel entre téléphones et potes ; gratuit à cette échelle |
 | Authentification | Connexion Google (Firebase Auth) + code de groupe dans Firestore | Tout le monde a un compte Google ; le code limite l'accès aux potes |
-| Intégrations | Données des cartes et visuels de la galerie Riot (figés dans `public/`), Data Dragon pour les portraits, liens et prix Cardmarket (relevé du 12/12/2026), export texte des decks | Pas d'API publique Riftbound fiable : on fige les données et on les met à jour à la main |
+| Intégrations | Données des cartes et visuels de la galerie Riot (figés dans `public/`), Data Dragon pour les portraits, liens et prix Cardmarket (grille de prix publique, relevée chaque lundi par GitHub Actions), export texte des decks | Pas d'API publique Riftbound fiable : on fige les données des cartes ; seuls les prix sont relevés automatiquement |
 | Hébergement | Firebase Hosting, offre gratuite Spark | Même projet que la base et l'authentification ; gratuit, sans carte bancaire |
 | Déploiement | GitHub Actions : push sur `main` → vérification du thème, construction, mise en ligne ; branche `react` → prévisualisation | Aucune manipulation à la main ; retour arrière en un clic dans Firebase |
 | Gestion de version | Git sur GitHub (`FlorianArch/collectionneurs-de-la-faille`), version X.Y.Z de l'appli avec notes de version | Historique, déploiement automatique, notification des potes à chaque version |
@@ -108,7 +108,7 @@
 - GitHub Pages : remplacé par Firebase Hosting pour tout garder dans un seul projet.
 
 **Points à revoir plus tard :**
-- Prix Cardmarket figés : à rafraîchir à la main, ou automatiser si une source fiable existe.
+- ~~Prix Cardmarket figés~~ : relevés automatiquement chaque lundi depuis le 16/12/2026 (`tools/maj-prix.mjs`).
 - Aucun test automatisé : à ajouter si l'appli grossit encore (règles de deck, échanges).
 - Offre gratuite Spark : à surveiller si le groupe dépasse quelques dizaines de personnes.
 

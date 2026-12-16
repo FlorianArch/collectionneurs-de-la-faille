@@ -1,9 +1,17 @@
 # Met le site en ligne sur https://collectionneurs-de-la-faille.web.app à chaque push sur main.
+# Chaque lundi (et au lancement à la main), relève d'abord les prix Cardmarket et les enregistre dans le dépôt.
 name: Déploiement Firebase Hosting
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 5 * * 1' # lundi 5 h UTC (6 h à Paris en hiver)
   workflow_dispatch:
+concurrency:
+  group: deploiement
+  cancel-in-progress: false
+permissions:
+  contents: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -13,6 +21,19 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Relever les prix Cardmarket
+        if: github.event_name != 'push'
+        run: |
+          npm run prix
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/cards.json src/donnees/cartes.js
+          if git diff --cached --quiet; then
+            echo "Prix inchangés."
+          else
+            git commit -m "Prix : relevé Cardmarket du $(date -u +%d/%m/%Y)"
+            git push
+          fi
       - name: Vérifier le thème (aucune valeur en dur)
         run: bash tools/check-tokens.sh
       - run: npm ci

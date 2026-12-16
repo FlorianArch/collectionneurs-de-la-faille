@@ -10,7 +10,7 @@ export const LIBELLES = {
 };
 export const DOMAINES = ['fury', 'calm', 'mind', 'body', 'chaos', 'order'];
 export const COUTS = ['0', '1', '2', '3', '4', '5', '6', '7+'];
-export const DATE_PRIX = '12/12/2026';
+export const DATE_PRIX = '16/12/2026';
 export const NBSP = ' ';
 
 /** Couleur CSS d'un domaine (jetons de theme.css). */
