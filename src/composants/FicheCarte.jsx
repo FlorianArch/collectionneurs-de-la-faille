@@ -1,11 +1,11 @@
 import { Fragment } from 'react';
-import { useStore } from '../donnees/store.js';
+import { useStore, basculerSouhait } from '../donnees/store.js';
 import { useUi, majUi } from '../donnees/ui.js';
 import { LIBELLES, cle, nomAffiche, euros, lienCardmarket, couleurDomaine, DATE_PRIX, NBSP } from '../donnees/cartes.js';
 import { ajouterAuDeck } from '../donnees/actionsDecks.js';
 import { Fenetre } from './Fenetre.jsx';
 import { Visuel } from './Visuel.jsx';
-import { Quantite } from './Quantite.jsx';
+import { Quantite, QuantiteFoil } from './Quantite.jsx';
 import { Icone } from './Icone.jsx';
 
 /** Texte de règles : [mot-clé], symboles :rb_…: (puissance, épuiser, énergie, runes). */
@@ -28,13 +28,14 @@ function TexteRegles({ texte }) {
   return morceaux;
 }
 
-/** « Chez tes potes : Léa ×2, Max ×1 » (toutes versions de la carte). */
+/** « Chez tes potes : Léa ×2 (1 foil), Max ×1 » (toutes versions de la carte). */
 function ChezLesPotes({ carte }) {
   const potes = useStore(s => s.potes), parId = useStore(s => s.parId);
   const k = cle(carte);
-  const L = Object.values(potes).map(f => {
-    const q = Object.entries(f.coll).reduce((a, [i, n]) => a + (parId[i] && cle(parId[i]) === k ? n : 0), 0);
-    return q ? `${f.name} ×${q}` : '';
+  const L = Object.values(potes).map(p => {
+    const total = o => Object.entries(o || {}).reduce((a, [i, n]) => a + (parId[i] && cle(parId[i]) === k ? n : 0), 0);
+    const q = total(p.coll), f = total(p.foils);
+    return q ? `${p.name} ×${q}${f ? ` (${f} foil)` : ''}` : '';
   }).filter(Boolean);
   return L.length ? <div className="note">Chez tes potes{NBSP}: {L.join(', ')}</div> : null;
 }
@@ -44,6 +45,7 @@ export function FicheCarte() {
   const c = useStore(s => s.parId[id]);
   const cartes = useStore(s => s.cartes), membre = useStore(s => s.membre);
   const deckOuvert = useUi(s => s.deck);
+  const possedees = useStore(s => s.coll[id] || 0), souhaitee = useStore(s => id in s.souhaits);
   if (!id || !c) return null;
   const x = LIBELLES, fermer = () => majUi({ fiche: null });
   const variantes = cartes.filter(v => v !== c && cle(v) === cle(c));
@@ -58,15 +60,19 @@ export function FicheCarte() {
   const ajoutPossible = deckOuvert && c.t !== 'legend' && c.t !== 'token';
 
   return (
-    <Fenetre titre={c.n} onFermer={fermer} contenu="dl">
+    <Fenetre titre={c.n} onFermer={fermer} contenu="dl" actions={
+      <button className="btn ter souhait" aria-pressed={souhaitee} aria-label={souhaitee ? 'Retirer de ma liste de souhaits' : 'Ajouter à ma liste de souhaits'}
+        onClick={() => basculerSouhait(c.i)}><Icone n={souhaitee ? 'heart-f' : 'heart'} /></button>
+    }>
       <Visuel key={c.i} carte={c} label={nomAffiche(c)} immediat />
       <div style={{ display: 'grid', gap: 'var(--e5)', alignContent: 'start' }}>
         {c.s && <div><div className="sub">{c.s}</div></div>}
         <div className="tx"><TexteRegles texte={c.x} /></div>
         <div className="dlf">
-          <span>Possédées</span><Quantite id={c.i} />
+          <span className="lib">Possédées</span><Quantite id={c.i} />
           {ajoutPossible && <button className="btn pri" onClick={() => ajouterAuDeck(c.i)}><Icone n="plus" />Ajouter au deck</button>}
         </div>
+        {possedees > 0 && <div className="dlf"><span className="lib foil"><Icone n="spark" />Dont foil</span><QuantiteFoil id={c.i} /></div>}
         <div>
           <h3>Cardmarket <small style={{ font: '400 var(--t-legende) var(--f-texte)', color: 'var(--texte-3)' }}>{DATE_PRIX}</small></h3>
           {prixL.length

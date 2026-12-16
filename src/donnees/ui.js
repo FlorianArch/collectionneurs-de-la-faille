@@ -26,7 +26,7 @@ export const useUi = create(() => ({
   dSec: 'main',
 
   // Échanges
-  pote: null,         // '__cours' ou uid du pote choisi
+  pote: null,         // '__cours', '__souhaits' ou uid du pote choisi
   pView: 'coll',      // 'coll' | 'ech'
   xSide: 'get',       // 'get' | 'give'
   brouillons: {},     // uid -> { get: {}, give: {} }

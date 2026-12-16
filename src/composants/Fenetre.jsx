@@ -19,9 +19,10 @@ function bloquerFond(n) {
 
 /**
  * Fenêtre modale : en-tête fixe avec la croix, contenu qui défile dessous, fond bloqué.
- * entete remplace le titre (ex. bouton retour + titre) ; largeur en px ; contenu : classe en plus sur la zone qui défile.
+ * entete remplace le titre (ex. bouton retour + titre) ; actions : boutons posés avant la croix ;
+ * largeur en px ; contenu : classe en plus sur la zone qui défile.
  */
-export function Fenetre({ titre, entete, onFermer, largeur, contenu, children }) {
+export function Fenetre({ titre, entete, actions, onFermer, largeur, contenu, children }) {
   const ref = useRef(null);
   useEffect(() => {
     const d = ref.current;
@@ -34,7 +35,8 @@ export function Fenetre({ titre, entete, onFermer, largeur, contenu, children })
       <div className="ab">
         <div className="dh">
           {entete ?? <h2>{titre}</h2>}
-          <button className="btn ter" aria-label="Fermer" onClick={onFermer}><Icone n="x" /></button>
+          {actions ? <div className="dha">{actions}<button className="btn ter" aria-label="Fermer" onClick={onFermer}><Icone n="x" /></button></div>
+            : <button className="btn ter" aria-label="Fermer" onClick={onFermer}><Icone n="x" /></button>}
         </div>
         <div className={'dsc' + (contenu ? ' ' + contenu : '')}>{children}</div>
       </div>

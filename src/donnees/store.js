@@ -13,6 +13,8 @@ export const useStore = create(() => ({
 
   // données du joueur
   coll: {},
+  foils: {},     // carte -> nombre d'exemplaires foil (compris dans coll)
+  souhaits: {},  // carte -> exemplaires possédés au moment du souhait
   decks: {},
   names: {},
 
@@ -71,24 +73,68 @@ export async function ecrireFirebase(k, fn) {
   if (encore) ecrireFirebase(k, encore);
 }
 
-const sauverLocal = () => { const { coll, decks, names } = lire(); ecrireSauvegarde({ coll, decks, names }); };
+const sauverLocal = () => { const { coll, foils, souhaits, decks, names } = lire(); ecrireSauvegarde({ coll, foils, souhaits, decks, names }); };
+
+/** Enregistre la ligne de collection d'une carte : { q } et, s'il y a des foils, { f }. */
+function enregistrerCarte(id) {
+  if (!depot) { sauverLocal(); return; }
+  enAttente.add(id);
+  plusTard('c' + id, () => ecrireFirebase('c' + id, async () => {
+    const q = lire().coll[id] || 0, f = lire().foils[id] || 0;
+    await (q ? depot.set('coll', id, f ? { q, f } : { q }) : depot.del('coll', id));
+    enAttente.delete(id);
+  }), 500);
+}
 
 /* ---------- actions ---------- */
 
-/** Fixe le nombre d'exemplaires possédés d'une carte (0 à 99). */
+/** Fixe le nombre d'exemplaires possédés d'une carte (0 à 99). Les foils ne dépassent jamais ce nombre. */
 export function fixerQuantite(id, q) {
   q = Math.max(0, Math.min(99, q));
-  const coll = { ...lire().coll };
+  const { coll: c, foils: fo } = lire();
+  const coll = { ...c }, foils = { ...fo };
   if (q) coll[id] = q; else delete coll[id];
-  ecrire({ coll });
-  if (depot) {
-    enAttente.add(id);
-    plusTard('c' + id, () => ecrireFirebase('c' + id, async () => {
-      const v = lire().coll[id] || 0;
-      await (v ? depot.set('coll', id, { q: v }) : depot.del('coll', id));
-      enAttente.delete(id);
-    }), 500);
-  } else sauverLocal();
+  if (foils[id] > q) { if (q) foils[id] = q; else delete foils[id]; }
+  ecrire({ coll, foils });
+  enregistrerCarte(id);
+  suivreSouhait(id, q);
+}
+
+/** Fixe combien d'exemplaires possédés sont foil (0 au nombre possédé). */
+export function fixerFoils(id, f) {
+  f = Math.max(0, Math.min(lire().coll[id] || 0, f));
+  const foils = { ...lire().foils };
+  if (f) foils[id] = f; else delete foils[id];
+  ecrire({ foils });
+  enregistrerCarte(id);
+}
+
+/* ---------- liste de souhaits : une carte en sort dès qu'on possède un exemplaire de plus qu'au moment du souhait ---------- */
+
+function enregistrerSouhait(id) {
+  if (!depot) { sauverLocal(); return; }
+  ecrireFirebase('w' + id, () => {
+    const b = lire().souhaits[id];
+    return b == null ? depot.del('wish', id) : depot.set('wish', id, { q: b, at: Date.now() });
+  });
+}
+
+/** Ajoute la carte à la liste de souhaits, ou l'en retire. */
+export function basculerSouhait(id) {
+  const souhaits = { ...lire().souhaits };
+  if (id in souhaits) delete souhaits[id]; else souhaits[id] = lire().coll[id] || 0;
+  ecrire({ souhaits });
+  enregistrerSouhait(id);
+}
+
+/** Après un changement de quantité : exemplaire en plus obtenu -> hors de la liste ; exemplaire perdu -> on attend toujours le suivant. */
+function suivreSouhait(id, q) {
+  const b = lire().souhaits[id];
+  if (b == null || q === b) return;
+  const souhaits = { ...lire().souhaits };
+  if (q > b) delete souhaits[id]; else souhaits[id] = q;
+  ecrire({ souhaits });
+  enregistrerSouhait(id);
 }
 
 /** Enregistre un deck (création ou modification). */

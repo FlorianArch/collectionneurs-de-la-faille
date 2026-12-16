@@ -1,5 +1,16 @@
 [
  {
+  "v": "0.2.0",
+  "tag": "bêta",
+  "date": "2026-12-16",
+  "items": [
+   "Foils : sur la fiche d’une carte, indique combien de tes exemplaires sont foil ; ils comptent au prix foil dans la valeur de ta collection.",
+   "Collection : une étincelle sur le nombre d’exemplaires signale les cartes que tu as en foil.",
+   "Liste de souhaits : touche le cœur sur la fiche d’une carte. Dans Échanges, « Souhaits » montre quels potes l’ont. Une carte sort de la liste dès que tu obtiens l’exemplaire en plus.",
+   "Prix Cardmarket mis à jour chaque semaine."
+  ]
+ },
+ {
   "v": "0.1.0",
   "tag": "bêta",
   "date": "2026-12-15",

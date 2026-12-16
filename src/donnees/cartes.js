@@ -26,6 +26,8 @@ export const compte = (n, singulier, pluriel) => n === 0 ? 'aucune ' + singulier
 export const cle = c => c.n + (c.s ? ' – ' + c.s : '');
 export const nomAffiche = c => c.n + (c.s ? ', ' + c.s : '');
 export const prix = c => c.px ? (c.px.trend ?? c.px.avg30 ?? c.px.trendFoil ?? null) : null;
+/** Prix d'un exemplaire foil : tendance foil, sinon le prix normal. */
+export const prixFoil = c => c.px?.trendFoil ?? prix(c);
 
 /** Lien Cardmarket de la carte ; enFrancais ajoute le filtre de langue. */
 export function lienCardmarket(c, enFrancais) {

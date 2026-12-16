@@ -1,10 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useStore, lire } from '../donnees/store.js';
 import { useUi, majUi, ui } from '../donnees/ui.js';
 import { modifierMoi } from '../donnees/firebase.js';
 import { estAMoi, aValider, faitParMoi, faitParLui } from '../donnees/notifications.js';
 import { somme, possedesParNom } from '../donnees/decks.js';
-import { cle, nomAffiche } from '../donnees/cartes.js';
+import { cle, nomAffiche, LIBELLES, NBSP } from '../donnees/cartes.js';
 import { connexion } from '../composants/Compte.jsx';
 import { Album, extensionDe } from '../composants/Album.jsx';
 import { Avatar } from '../composants/Avatar.jsx';
@@ -32,6 +32,60 @@ function EnCours() {
       {rubrique('Propositions reçues', T.filter(t => t.status === 'pending' && !estAMoi(t, uid)).sort(recent), 'Aucune proposition reçue.')}
       {rubrique('En attente', T.filter(t => (t.status === 'pending' && estAMoi(t, uid)) || (t.status === 'accepted' && faitParMoi(t, uid) && !faitParLui(t, uid))).sort(recent), 'Rien en attente.')}
       {historique.length > 0 && rubrique('Historique', historique, '')}
+    </>
+  );
+}
+
+/* ---------- liste de souhaits : quels potes ont les cartes que je cherche ---------- */
+const HAUTEUR_LIGNE = 60; // hauteur d’une ligne (48 px + marges), nom sur deux lignes compris
+function Souhaits() {
+  const souhaits = useStore(s => s.souhaits), cartes = useStore(s => s.cartes), potes = useStore(s => s.potes);
+  const liste = cartes.filter(c => c.i in souhaits);
+  const chez = c => Object.values(potes).filter(p => p.coll[c.i]).sort((a, b) => b.coll[c.i] - a.coll[c.i])
+    .map(p => `${p.name} ×${p.coll[c.i]}${p.foils?.[c.i] ? ` (${p.foils[c.i]} foil)` : ''}`).join(', ');
+
+  // autant de lignes par page que la hauteur de l'écran le permet (pas de défilement vertical)
+  const pages = useRef(null);
+  const [parPage, setParPage] = useState(8);
+  const [page, setPage] = useState(0);
+  useLayoutEffect(() => {
+    const mesurer = () => {
+      if (!pages.current) return;
+      const haut = pages.current.getBoundingClientRect().top + scrollY;
+      const barre = document.querySelector('.tabbar')?.offsetHeight || 72;
+      setParPage(Math.max(3, Math.floor((innerHeight - haut - barre - 64) / HAUTEUR_LIGNE)));
+    };
+    mesurer();
+    addEventListener('resize', mesurer);
+    return () => removeEventListener('resize', mesurer);
+  }, []);
+  const nbPages = Math.max(1, Math.ceil(liste.length / parPage));
+  const auDefilement = () => setPage(Math.round(pages.current.scrollLeft / (pages.current.clientWidth || 1)));
+  const tourner = sens => pages.current.scrollBy({ left: sens * pages.current.clientWidth, behavior: 'smooth' });
+
+  if (!liste.length) return <div className="vide">Aucune carte souhaitée. Touche le cœur sur la fiche d’une carte pour l’ajouter.</div>;
+  return (
+    <>
+      <div className="pages" ref={pages} onScroll={auDefilement}>
+        {Array.from({ length: nbPages }, (_, n) => (
+          <div className="page wl" key={n}>
+            {liste.slice(n * parPage, (n + 1) * parPage).map(c => {
+              const qui = chez(c);
+              return (
+                <div className="row" key={c.i}>
+                  <button className="n" onClick={() => majUi({ fiche: c.i })}>{nomAffiche(c)}<small>{c.c} · {LIBELLES.S[c.set]}</small></button>
+                  <span className={'chez' + (qui ? '' : ' mut')}>{qui || 'Personne'}</span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <div className="alb-n">
+        <button className="ib" aria-label="Page précédente" hidden={nbPages < 2} disabled={page <= 0} onClick={() => tourner(-1)}><Icone n="left" /></button>
+        <span className="num mut">{nbPages > 1 ? `Page ${Math.min(page, nbPages - 1) + 1}${NBSP}/${NBSP}${nbPages}` : ''}</span>
+        <button className="ib" aria-label="Page suivante" hidden={nbPages < 2} disabled={page >= nbPages - 1} onClick={() => tourner(1)}><svg className="i" style={{ transform: 'scaleX(-1)' }} aria-hidden="true"><use href="#i-left" /></svg></button>
+      </div>
     </>
   );
 }
@@ -134,7 +188,7 @@ export function Echanges() {
   const parDefaut = aFaire || !liste.length ? '__cours' : liste[0][0];
   useEffect(() => { if (choisi == null && potesPrets) majUi({ pote: parDefaut }); }, [choisi, potesPrets, parDefaut]);
   const pote = choisi ?? parDefaut;
-  const vue = pote === '__cours' ? 'cours' : pView;
+  const vue = pote === '__cours' ? 'cours' : pote === '__souhaits' ? 'souhaits' : pView;
   useEffect(() => { document.body.dataset.ech = vue; return () => { delete document.body.dataset.ech; }; }, [vue]);
 
   if (!firebaseDispo) return <div className="vide">Indisponible hors connexion.</div>;
@@ -152,6 +206,9 @@ export function Echanges() {
       <button aria-pressed={pote === '__cours'} onClick={() => majUi({ pote: '__cours' })}>
         <span className="av"><Icone n="swap" /></span>En cours{aFaire > 0 && <b className="pb">{aFaire}</b>}
       </button>
+      <button aria-pressed={pote === '__souhaits'} onClick={() => majUi({ pote: '__souhaits' })}>
+        <span className="av"><Icone n="heart" /></span>Souhaits
+      </button>
       {liste.map(([id, x]) => (
         <button key={id} aria-pressed={id === pote} onClick={() => majUi({ pote: id })}><Avatar nom={x.name} icone={x.icon} />{x.name}</button>
       ))}
@@ -159,6 +216,7 @@ export function Echanges() {
   );
 
   if (pote === '__cours') return <>{partage}{bandeau}<EnCours /></>;
+  if (pote === '__souhaits') return <>{partage}{bandeau}<Souhaits /></>;
   if (!liste.length) return <>{partage}{bandeau}<div className="vide">Personne d’autre ne partage sa collection pour l’instant.</div></>;
   const id = potes[pote] ? pote : liste[0][0], p = { ...potes[id], uid: id };
   return (

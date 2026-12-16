@@ -1,7 +1,8 @@
 // Connexion Google, sauvegarde Firestore, potes et échanges.
-// Mêmes chemins et mêmes champs que l'ancienne page : firestore.rules ne change pas.
+// Mêmes chemins et mêmes champs que l'ancienne page, plus f et wish : firestore.rules ne change pas.
 //   players/{uid}                 { name, shared, since, icon, seenV }
-//   players/{uid}/coll/{carte}    { q }
+//   players/{uid}/coll/{carte}    { q, f }   f = foils parmi les q (absent = 0, ajouté en 0.2.0)
+//   players/{uid}/wish/{carte}    { q, at }  liste de souhaits ; q = exemplaires possédés au moment du souhait
 //   players/{uid}/decks/{id}      deck
 //   players/{uid}/names/{carte}   { n, s }
 //   members/{uid}                 { code, at }
@@ -59,24 +60,38 @@ async function rattacher(u) {
   } catch (e) { console.error(e); }
   ecrire({ membre });
 
-  // Prêt quand les 4 premiers instantanés sont arrivés (fiche, collection, noms, decks).
+  // Prêt quand les 5 premiers instantanés sont arrivés (fiche, collection, noms, decks, souhaits).
   const recus = new Set();
   const premier = k => {
     if (recus.has(k)) return;
     recus.add(k);
-    if (recus.size === 4) { ecrire({ pret: true, statut: 'sync' }); proposerImport(); }
+    if (recus.size === 5) { ecrire({ pret: true, statut: 'sync' }); proposerImport(); }
   };
   const coupure = e => { console.error(e); ecrire({ statut: 'cut' }); };
 
   abonnements.push(S.onSnapshot(fiche, snap => { ecrire({ me: snap.data() || {} }); premier('p'); }, coupure));
 
   abonnements.push(S.onSnapshot(sous('coll'), snap => {
-    const ancien = lire().coll, coll = {};
-    snap.docs.forEach(x => { const q = x.data().q; if (q > 0) coll[x.id] = q; });
+    const { coll: ancien, foils: ancienF } = lire(), coll = {}, foils = {};
+    snap.docs.forEach(x => { const { q, f } = x.data(); if (q > 0) { coll[x.id] = q; if (f > 0) foils[x.id] = Math.min(f, q); } });
     // une quantité pas encore enregistrée garde sa valeur locale
-    enAttente.forEach(id => { if (ancien[id]) coll[id] = ancien[id]; else delete coll[id]; });
-    ecrire({ coll });
+    enAttente.forEach(id => {
+      if (ancien[id]) coll[id] = ancien[id]; else delete coll[id];
+      if (ancienF[id]) foils[id] = ancienF[id]; else delete foils[id];
+    });
+    ecrire({ coll, foils });
     premier('c');
+  }, coupure));
+
+  abonnements.push(S.onSnapshot(sous('wish'), snap => {
+    const ancien = lire().souhaits, souhaits = {};
+    snap.docs.forEach(x => { souhaits[x.id] = x.data().q || 0; });
+    // un souhait en cours d'enregistrement garde sa valeur locale
+    new Set([...Object.keys(ancien), ...Object.keys(souhaits)]).forEach(id => {
+      if (ecritureEnCours('w' + id)) { if (id in ancien) souhaits[id] = ancien[id]; else delete souhaits[id]; }
+    });
+    ecrire({ souhaits });
+    premier('w');
   }, coupure));
 
   abonnements.push(S.onSnapshot(sous('names'), snap => {
@@ -106,7 +121,7 @@ function suivrePotes() {
       const id = d.id;
       if (id === moi) return;
       vus.add(id);
-      potes[id] = { coll: {}, decks: {}, ...potes[id], name: d.data().name || '?', icon: d.data().icon || '' };
+      potes[id] = { coll: {}, foils: {}, decks: {}, ...potes[id], name: d.data().name || '?', icon: d.data().icon || '' };
       if (!abonnementsPotes[id]) {
         const base = n => S.collection(db, 'players', id, n);
         const maj = (champ, valeur) => {
@@ -114,7 +129,12 @@ function suivrePotes() {
           if (p[id]) ecrire({ potes: { ...p, [id]: { ...p[id], [champ]: valeur } } });
         };
         abonnementsPotes[id] = [
-          S.onSnapshot(base('coll'), s => { const c = {}; s.docs.forEach(x => { const q = x.data().q; if (q > 0) c[x.id] = q; }); maj('coll', c); }, () => {}),
+          S.onSnapshot(base('coll'), s => {
+            const c = {}, f = {};
+            s.docs.forEach(x => { const v = x.data(); if (v.q > 0) { c[x.id] = v.q; if (v.f > 0) f[x.id] = Math.min(v.f, v.q); } });
+            maj('coll', c);
+            maj('foils', f);
+          }, () => {}),
           S.onSnapshot(base('decks'), s => { const c = {}; s.docs.forEach(x => { c[x.id] = x.data(); }); maj('decks', c); }, () => {}),
         ];
       }
@@ -177,7 +197,7 @@ export function modifierMoi(v) {
 /** À la première connexion, propose d'envoyer ce qui a été saisi hors connexion. */
 function proposerImport() {
   const l = lireSauvegarde(), { coll, decks } = lire();
-  const n = Object.keys(l.coll).length + Object.keys(l.decks).length;
+  const n = Object.keys(l.coll).length + Object.keys(l.decks).length + Object.keys(l.souhaits).length;
   ecrire({ importN: (Object.keys(coll).length || Object.keys(decks).length) ? 0 : n });
 }
 
@@ -185,7 +205,11 @@ function proposerImport() {
 export async function importerLocal() {
   const l = lireSauvegarde(), { S, db } = fb, uid = lire().user.uid, { parId } = lire();
   const ops = [];
-  Object.entries(l.coll).forEach(([id, q]) => parId[id] && q > 0 && ops.push(['coll', id, { q }]));
+  Object.entries(l.coll).forEach(([id, q]) => {
+    const f = Math.min(l.foils[id] || 0, q);
+    if (parId[id] && q > 0) ops.push(['coll', id, f ? { q, f } : { q }]);
+  });
+  Object.entries(l.souhaits).forEach(([id, q]) => parId[id] && ops.push(['wish', id, { q, at: Date.now() }]));
   Object.entries(l.decks).forEach(([id, d]) => { const o = { ...d }; delete o._id; ops.push(['decks', id, o]); });
   Object.entries(l.names).forEach(([id, v]) => ops.push(['names', id, v]));
   for (let i = 0; i < ops.length; i += 400) {

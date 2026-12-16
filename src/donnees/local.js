@@ -15,11 +15,12 @@ export function ecrireTexte(cle, valeur) {
   try { localStorage.setItem(cle, valeur); } catch { /* idem */ }
 }
 
-/** Sauvegarde hors connexion : collection, decks et noms saisis. */
+/** Sauvegarde hors connexion : collection (et foils), souhaits, decks et noms saisis.
+ *  foils et wish sont des entrées ajoutées en 0.2.0 : absentes des anciennes sauvegardes, elles valent vide. */
 export function lireSauvegarde() {
   const o = lireJson(CLE_SAUVEGARDE, {}) || {};
-  return { coll: o.coll || {}, decks: o.decks || {}, names: o.names || {} };
+  return { coll: o.coll || {}, foils: o.foils || {}, souhaits: o.wish || {}, decks: o.decks || {}, names: o.names || {} };
 }
-export function ecrireSauvegarde({ coll, decks, names }) {
-  ecrireJson(CLE_SAUVEGARDE, { coll, decks, names });
+export function ecrireSauvegarde({ coll, foils, souhaits, decks, names }) {
+  ecrireJson(CLE_SAUVEGARDE, { coll, foils, wish: souhaits, decks, names });
 }

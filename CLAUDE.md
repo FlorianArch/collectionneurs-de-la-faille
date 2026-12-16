@@ -129,6 +129,7 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 - [2026-12-16] Retour arrière en ligne : Firebase › Hosting › Historique des versions › ⋮ › Rétablir (annulé par le push suivant sur `main`).
 - [2026-12-16] Prix relevés chaque lundi par GitHub Actions (grille publique Cardmarket, jeu n° 22) : pas de nouvelle version ni de notification. Le robot pousse un commit sur `main` → **faire `git pull` avant tout travail**. Sans tendance, la tendance prend le prix le plus bas (règle du relevé d'origine).
 - [2026-12-16] GitHub peut suspendre une tâche planifiée après 60 jours sans activité sur le dépôt : un mail prévient, la réactiver dans Actions.
+- [2026-12-16] Foils (0.2.0) : champ `f` dans `players/{uid}/coll/{carte}`, compris dans `q` (absent = 0). Liste de souhaits : `players/{uid}/wish/{carte}` `{ q, at }`, q = exemplaires possédés au moment du souhait ; la carte sort de la liste dès qu'un exemplaire est ajouté ensuite. Hors connexion : entrées `foils` et `wish` dans `rbdb-v1`. Aucune migration, `firestore.rules` inchangé.
 
 ## 9. Liens
 

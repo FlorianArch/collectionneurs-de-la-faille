@@ -1,4 +1,4 @@
-import { useStore, lire, fixerQuantite } from '../donnees/store.js';
+import { useStore, lire, fixerQuantite, fixerFoils } from '../donnees/store.js';
 import { toast } from '../donnees/ui.js';
 import { Icone } from './Icone.jsx';
 
@@ -10,6 +10,22 @@ export function changerQuantite(id, pas) {
   fixerQuantite(id, avant + pas);
   const apres = lire().coll[id] || 0;
   if (apres !== avant) toast(`${parId[id].n} : ${apres}`, () => fixerQuantite(id, avant));
+}
+
+/** Contrôle − foils + : combien des exemplaires possédés sont foil. */
+export function QuantiteFoil({ id }) {
+  const q = useStore(s => s.coll[id] || 0), f = useStore(s => s.foils[id] || 0);
+  const changer = pas => {
+    if (!lire().pret) { toast('Ta collection se charge encore'); return; }
+    fixerFoils(id, f + pas);
+  };
+  return (
+    <div className={'qty' + (f ? ' has' : '')}>
+      <button aria-label="Retirer un foil" disabled={!f} onClick={() => changer(-1)}><Icone n="minus" /></button>
+      <output aria-label="Dont foil">{f}</output>
+      <button aria-label="Ajouter un foil" disabled={f >= q} onClick={() => changer(1)}><Icone n="plus" /></button>
+    </div>
+  );
 }
 
 /** Contrôle − quantité + d'une carte de sa collection. */
