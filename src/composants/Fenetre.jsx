@@ -1,0 +1,43 @@
+import { useEffect, useRef } from 'react';
+import { Icone } from './Icone.jsx';
+
+/* Fond bloqué tant qu'une fenêtre est ouverte (iOS compris), position de défilement rendue à la fermeture. */
+let ouvertes = 0, yAvant = 0;
+function bloquerFond(n) {
+  const avant = ouvertes;
+  ouvertes += n;
+  if (avant === 0 && ouvertes > 0) {
+    yAvant = scrollY;
+    document.documentElement.classList.add('modal');
+    document.body.style.cssText = `position:fixed;top:-${yAvant}px;left:0;right:0`;
+  } else if (avant > 0 && ouvertes === 0) {
+    document.documentElement.classList.remove('modal');
+    document.body.style.cssText = '';
+    scrollTo(0, yAvant);
+  }
+}
+
+/**
+ * Fenêtre modale : en-tête fixe avec la croix, contenu qui défile dessous, fond bloqué.
+ * entete remplace le titre (ex. bouton retour + titre) ; largeur en px ; contenu : classe en plus sur la zone qui défile.
+ */
+export function Fenetre({ titre, entete, onFermer, largeur, contenu, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d.open) d.showModal();
+    bloquerFond(1);
+    return () => bloquerFond(-1);
+  }, []);
+  return (
+    <dialog ref={ref} onCancel={e => { e.preventDefault(); onFermer(); }} style={largeur ? { width: `min(${largeur}px,96vw)` } : undefined}>
+      <div className="ab">
+        <div className="dh">
+          {entete ?? <h2>{titre}</h2>}
+          <button className="btn ter" aria-label="Fermer" onClick={onFermer}><Icone n="x" /></button>
+        </div>
+        <div className={'dsc' + (contenu ? ' ' + contenu : '')}>{children}</div>
+      </div>
+    </dialog>
+  );
+}

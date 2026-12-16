@@ -6,7 +6,8 @@
    - Z (correctif) : bug corrigé, retouche visuelle ;
    - Y (évolution) : nouvelle fonction ou changement visible d'un écran ;
    - X : sortie de bêta ou refonte.
-   Si la version change : mettre à jour `APP_VERSION` dans `index.html` et ajouter en tête de `notes.json` la note de patch (date, liste courte en français, sans jargon). Les utilisateurs reçoivent alors une notification avec un lien vers la note.
+   Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js` et ajouter en tête de `public/notes.json` la note de patch (date, liste courte en français, sans jargon). Les utilisateurs reçoivent alors une notification avec un lien vers la note.
 4. Thème : `theme.css` est la seule source des couleurs, rayons et polices (choix expliqués dans `docs/decisions/0001-theme.md`). `tools/check-tokens.sh` doit passer.
 5. Vérifier le rendu sur téléphone (320 à 430 px de large) et sur ordinateur avant de pousser.
 6. Les règles Firestore (`firestore.rules`) ne se déploient pas toutes seules : si elles changent, prévenir Florian qu'il doit les recoller dans la console Firebase.
+7. **L'appli est en React + Vite** (décision `docs/decisions/0002-react.md`). Travailler avec `npm install` puis `npm run dev` ; `npm run build` doit passer. L'ancienne page reste dans `legacy/index.html` comme référence, elle n'est plus mise en ligne.

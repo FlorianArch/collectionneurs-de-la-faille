@@ -2,8 +2,9 @@
 
 Base de toutes les cartes Riftbound, avec suivi de collection, construction de decks et cote Cardmarket.
 
-- Site : publié avec GitHub Pages depuis la branche `main`.
-- Sauvegarde : Firebase (connexion Google, offre gratuite Spark). Tant que `firebase-config.js` n'est pas rempli, tout reste dans le navigateur.
+- Site : construit avec Vite (`npm run build`) et mis en ligne sur Firebase Hosting à chaque push sur `main`. La branche `react` a sa propre prévisualisation (canal Firebase `react`), utile pour tester une grosse modification sur téléphone avant de la fusionner.
+- Développement : `npm install`, puis `npm run dev`.
+- Sauvegarde : Firebase (connexion Google, offre gratuite Spark). Sans connexion, tout reste dans le navigateur.
 - Partage : chacun choisit de partager sa collection ; seuls les membres du groupe (code d'invitation) la voient. Onglet Échanges pour trouver les doubles.
 - Mise en place : voir [SETUP.md](SETUP.md).
 
@@ -11,10 +12,14 @@ Base de toutes les cartes Riftbound, avec suivi de collection, construction de d
 
 | Fichier | Contenu |
 | --- | --- |
-| `index.html` | L'appli (interface, styles, logique) |
-| `cards.json` | Les cartes : données de la galerie officielle Riot, liens et prix Cardmarket (relevé du 12/12/2026) |
-| `s/*.webp` | Les visuels des cartes, regroupés par planches de 100 |
-| `firebase-config.js` | Configuration publique du projet Firebase |
+| `src/` | L'appli React : `donnees/` (cartes, Firebase, sauvegarde locale, notifications), `composants/`, `ecrans/`, `styles/` |
+| `src/donnees/config.js` | Configuration publique du projet Firebase et numéro de version |
+| `index.html` | Point d'entrée de la page |
+| `theme.css` | Couleurs, rayons et polices (seule source du thème) |
+| `public/cards.json` | Les cartes : données de la galerie officielle Riot, liens et prix Cardmarket (relevé du 12/12/2026) |
+| `public/s/*.webp` | Les visuels des cartes, regroupés par planches de 100 |
+| `public/notes.json` | Notes de version |
+| `legacy/index.html` | Ancienne page d'avant React (plus mise en ligne), gardée comme référence |
 | `firestore.rules` | Règles de sécurité de la base, à coller dans la console Firebase |
 | `SETUP.md` | Mise en place de Firebase pas à pas |
 

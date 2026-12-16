@@ -1,0 +1,32 @@
+# Prévisualisation de la branche react sur un canal Firebase à part (le site en ligne ne change pas).
+# L'adresse s'affiche dans le résumé de l'exécution GitHub Actions.
+name: Prévisualisation React
+on:
+  push:
+    branches: [react]
+  workflow_dispatch:
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Vérifier le thème (aucune valeur en dur)
+        run: bash tools/check-tokens.sh
+      - run: npm ci
+      - name: Construire l'appli
+        run: npm run build
+      - id: deploy
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: collectionneurs-de-la-faille
+          channelId: react
+          expires: 30d
+      - name: Adresse de la prévisualisation
+        run: |
+          echo "Prévisualisation : ${{ steps.deploy.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"

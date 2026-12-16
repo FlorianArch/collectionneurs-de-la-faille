@@ -39,7 +39,7 @@ Pour changer le code plus tard, modifie ce champ. Les personnes déjà membres l
 2. Rubrique **Vos applications** : clique sur l'icône **Web** (`</>`).
 3. Surnom : `site`. Ne coche pas Firebase Hosting. **Enregistrer l'application**.
 4. Firebase affiche un bloc `firebaseConfig` avec `apiKey`, `authDomain`, `projectId`, etc.
-5. Recopie ces valeurs dans `firebase-config.js` (ou envoie-les à Claude). Elles ne sont pas secrètes : c'est normal qu'elles soient visibles dans le dépôt public, la sécurité vient des règles.
+5. Recopie ces valeurs dans `src/donnees/config.js` (ou envoie-les à Claude). Elles ne sont pas secrètes : c'est normal qu'elles soient visibles dans le dépôt public, la sécurité vient des règles.
 
 ## 6. Premier lancement
 
