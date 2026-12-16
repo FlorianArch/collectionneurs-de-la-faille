@@ -1,6 +1,6 @@
 # 0002 : Passage à React + Vite
 
-Date : 2026-12-16 · Statut : accepté, en cours (branche `react`)
+Date : 2026-12-16 · Statut : accepté, fait (en ligne depuis le 16/12/2026)
 
 ## Contexte
 L'appli tient dans un seul `index.html` de 144 Ko : environ 640 lignes de JavaScript très compactes, une trentaine de variables globales (`coll`, `decks`, `friends`, `TRADES`…) et une dizaine de fonctions `render*` qui réécrivent des blocs entiers avec `innerHTML`. Neuf écouteurs Firestore déclenchent ces fonctions selon l'onglet affiché.
@@ -29,6 +29,7 @@ Pendant la migration, `main` ne reçoit que des correctifs ; chacun est reporté
 ## Avancement
 - 16/12/2026 : phase 1 faite. Socle Vite + React, état central, Firebase (chargé à part après les cartes), sauvegarde locale relue avec les mêmes clés, en-tête et barre d'onglets ; écrans provisoires qui montrent seulement les données (`src/ecrans/Provisoires.jsx`). Les styles de l'ancienne page sont repris tels quels dans `src/styles/app.css`, à découper par écran en phase 2. L'appli passe en français seulement : la bascule de langue de l'ancienne page était déjà désactivée. Prévisualisation : workflow `.github/workflows/preview.yml`.
 - 16/12/2026 : phase 2 écrite. Tous les écrans sont portés : Cartes (recherche, filtres, ajout rapide, ajout au deck, chargement par lots de 48), Collection (album paginé), Decks (liste, deck avec onglets Cartes / Analyse / Achats, règles officielles, export), Échanges (En cours, collection d'un pote, préparation et contre-proposition), compte, cloche et notes de version, fiche de carte, galerie. Vérifié en local sans connexion : captures identiques à la référence à quelques pixels près, parcours deck complet, quantités, album, notifications. Reste à vérifier sur la prévisualisation avec de vrais comptes (synchro, potes, échanges à deux), puis la phase 3.
+- 16/12/2026 : phase 3. Recette cochée (`docs/RECETTE-REACT.md`) : rien à corriger. Branche `react` fusionnée dans `main`, mise en ligne par le workflow habituel. Reste le test d'échange complet entre deux comptes sur le site en ligne. Version inchangée (0.1.0) : la refonte est invisible.
 
 ## Conséquences
 - Une étape de construction (`npm run build`) avant chaque mise en ligne ; Node est nécessaire pour travailler sur l'appli.

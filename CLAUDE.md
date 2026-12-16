@@ -10,4 +10,4 @@
 4. Thème : `theme.css` est la seule source des couleurs, rayons et polices (choix expliqués dans `docs/decisions/0001-theme.md`). `tools/check-tokens.sh` doit passer.
 5. Vérifier le rendu sur téléphone (320 à 430 px de large) et sur ordinateur avant de pousser.
 6. Les règles Firestore (`firestore.rules`) ne se déploient pas toutes seules : si elles changent, prévenir Florian qu'il doit les recoller dans la console Firebase.
-7. **Migration React en cours (branche `react`)** : suivre `docs/decisions/0002-react.md` et cocher `docs/RECETTE-REACT.md`. Travailler avec `npm install` puis `npm run dev` ; `npm run build` doit passer. L'ancienne page reste dans `legacy/index.html` comme référence à porter, elle n'est plus mise en ligne.
+7. **L'appli est en React + Vite** (décision `docs/decisions/0002-react.md`). Travailler avec `npm install` puis `npm run dev` ; `npm run build` doit passer. L'ancienne page reste dans `legacy/index.html` comme référence, elle n'est plus mise en ligne.
