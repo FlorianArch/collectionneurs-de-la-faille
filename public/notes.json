@@ -1,5 +1,13 @@
 [
  {
+  "v": "0.3.3",
+  "tag": "bêta",
+  "date": "2026-12-16",
+  "items": [
+   "Fiche d’une carte : le nombre de foils est de retour à l’écran, en bas de la fiche, sous le nombre possédé."
+  ]
+ },
+ {
   "v": "0.3.2",
   "tag": "bêta",
   "date": "2026-12-16",
