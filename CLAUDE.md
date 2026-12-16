@@ -92,6 +92,8 @@ docs/                 RETOURS.md (critiques de Florian), decisions/, RECETTE-REA
 
 Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js` et ajouter en tête de `public/notes.json` la note de patch (date, liste courte en français, sans jargon). Les utilisateurs reçoivent alors une notification avec un lien vers la note. Changer de version avec parcimonie : ne pas spammer les potes.
 
+**À chaque nouvelle version, demander à Florian s'il faut mettre à jour la méta** (onglet Decks › Méta, données dans `public/decks.json`). Si oui : relire la méta à la main sur une source qui le permet (Riftools), citer la source et la date. Jamais de relevé automatique de la méta sans l'accord écrit du site.
+
 ### Git
 - Petites modifications : commit sur `main`. Grosse refonte : branche dédiée (ex. `react`) avec sa prévisualisation, puis fusion dans `main` après accord.
 - **Un push sur `main` met le site en ligne.**
@@ -130,6 +132,7 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 - [2026-12-16] Prix relevés chaque lundi par GitHub Actions (grille publique Cardmarket, jeu n° 22) : pas de nouvelle version ni de notification. Le robot pousse un commit sur `main` → **faire `git pull` avant tout travail**. Sans tendance, la tendance prend le prix le plus bas (règle du relevé d'origine).
 - [2026-12-16] GitHub peut suspendre une tâche planifiée après 60 jours sans activité sur le dépôt : un mail prévient, la réactiver dans Actions.
 - [2026-12-16] Foils (0.2.0) : champ `f` dans `players/{uid}/coll/{carte}`, compris dans `q` (absent = 0). Liste de souhaits : `players/{uid}/wish/{carte}` `{ q, at }`, q = exemplaires possédés au moment du souhait ; la carte sort de la liste dès qu'un exemplaire est ajouté ensuite. Hors connexion : entrées `foils` et `wish` dans `rbdb-v1`. Aucune migration, `firestore.rules` inchangé.
+- [2026-12-16] Méta : aucun site ne permet un relevé automatique (ExBurst, riftbound.zone, Piltover Archive l'interdisent ; TCG Contender refuse les robots ; Riftools ne l'autorise pas explicitement). Donc méta mise à jour à la main, à la demande de Florian, à chaque version. Captures d'écran : même interdiction, pas de contournement.
 
 ## 9. Liens
 

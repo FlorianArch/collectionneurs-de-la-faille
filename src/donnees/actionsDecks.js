@@ -2,6 +2,7 @@
 import { lire, enregistrerDeck, supprimerDeck } from './store.js';
 import { ui, majUi, toast, allerA } from './ui.js';
 import { section, tagLegende, deckVide, nouvelId } from './decks.js';
+import { lireListe } from './importDeck.js';
 
 export const deckOuvert = () => { const id = ui().deck; return id ? lire().decks[id] || null : null; };
 
@@ -54,6 +55,30 @@ export function changerDansDeck(id, s, pas) {
     if (s === 'main' && id === d.champ && pas < 0 && !d.main[id]) d.champ = '';
     else { const v = (d[s][id] || 0) + pas; if (v > 0) d[s][id] = v; else delete d[s][id]; }
   });
+}
+
+/** Crée un deck à partir d'une liste collée ; renvoie { n, inconnues } (n = 0 : rien de reconnu, aucun deck créé). */
+export function importerListe(texte) {
+  const { cartes, parId, pret } = lire();
+  if (!pret) { toast('Tes données se chargent encore'); return null; }
+  const r = lireListe(texte, cartes, d => tagLegende(d, parId));
+  if (!r.n) return r;
+  const id = nouvelId();
+  enregistrerDeck(id, { ...deckVide(), ...r.deck, name: r.deck.name || 'Deck importé' });
+  majUi({ importer: false, dVue: 'mes', deckExt: null });
+  ouvrirDeck(id);
+  toast(`${r.n} ${r.n > 1 ? 'cartes importées' : 'carte importée'}` + (r.inconnues.length ? `, ${r.inconnues.length} non reconnue${r.inconnues.length > 1 ? 's' : ''}` : ''));
+  return r;
+}
+
+/** Copie un deck (pote, officiel, méta) dans ses propres decks et l'ouvre. */
+export function copierDansMesDecks(d) {
+  if (!lire().pret) { toast('Tes données se chargent encore'); return; }
+  const id = nouvelId(), { name, leg, champ, main, runes, bf, side } = structuredClone(d);
+  enregistrerDeck(id, { ...deckVide(), name: name || 'Deck copié', leg: leg || '', champ: champ || '', main: main || {}, runes: runes || {}, bf: bf || {}, side: side || {} });
+  majUi({ deckExt: null, dVue: 'mes' });
+  ouvrirDeck(id);
+  toast('Deck copié dans tes decks');
 }
 
 /** Passe à l'onglet Cartes pour choisir des cartes à ajouter au deck ouvert. */

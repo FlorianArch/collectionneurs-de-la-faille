@@ -75,6 +75,33 @@ export function courbe(d, parId) {
   return { barres: b, couts: COUTS, moyenne: n ? (s / n).toFixed(1).replace('.', ',') : '' };
 }
 
+/* ---------- main de départ : 4 cartes piochées dans le deck principal (le champion choisi n'y est pas) ---------- */
+export const TAILLE_MAIN = 4;
+
+/** Probabilité d'avoir au moins une des k cartes voulues parmi m cartes piochées dans un paquet de n. */
+export function auMoinsUne(n, k, m = TAILLE_MAIN) {
+  if (k <= 0 || n <= 0) return 0;
+  if (n - k < m) return 1;
+  let rien = 1;
+  for (let i = 0; i < m; i++) rien *= (n - k - i) / (n - i);
+  return 1 - rien;
+}
+
+/** Par coût : { cout, k, p } = nombre de cartes de ce coût et chance d'en avoir au moins une en main de départ. */
+export function chancesParCout(d, parId) {
+  const k = Array(8).fill(0);
+  let n = 0;
+  for (const [i, q] of Object.entries(d.main || {})) { const c = parId[i]; if (!c) continue; n += q; if (c.e != null) k[Math.min(7, c.e)] += q; }
+  return { n, lignes: k.map((x, i) => ({ cout: COUTS[i], k: x, p: auMoinsUne(n, x) })).filter(l => l.k) };
+}
+
+/** Tire une main de départ au hasard : identifiants des cartes. */
+export function tirerMain(d, parId) {
+  const paquet = Object.entries(d.main || {}).filter(([i]) => parId[i]).flatMap(([i, q]) => Array(q).fill(i));
+  for (let i = paquet.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [paquet[i], paquet[j]] = [paquet[j], paquet[i]]; }
+  return paquet.slice(0, TAILLE_MAIN);
+}
+
 /** Cartes à acheter (runes non comprises) : { lignes: [{ id, manque, prix }], total, cout }. */
 export function manquantes(d, cartes, parId, coll) {
   const vues = new Set(), lignes = [];

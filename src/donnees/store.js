@@ -30,6 +30,7 @@ export const useStore = create(() => ({
 
   // divers
   notes: [],
+  decksPublics: null, // public/decks.json : { officiels: [...], meta: {...} }, chargé à la première visite de Decks
   versionDD: '',
 }));
 

@@ -1,5 +1,16 @@
 [
  {
+  "v": "0.3.0",
+  "tag": "bêta",
+  "date": "2026-12-16",
+  "items": [
+   "Decks : importe une liste copiée d’un site ou d’un pote (bouton « Importer »).",
+   "Analyse d’un deck : chances d’avoir une carte de chaque coût dans ta main de départ, et bouton « Tirer une main » pour t’entraîner.",
+   "Nouveaux onglets dans Decks : les decks de tes potes, les decks préconstruits de Riot et les meilleurs decks de la méta, avec leur classement.",
+   "Tous ces decks s’ouvrent en lecture ; « Copier » en fait une copie dans tes decks."
+  ]
+ },
+ {
   "v": "0.2.0",
   "tag": "bêta",
   "date": "2026-12-16",

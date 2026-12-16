@@ -1,0 +1,240 @@
+# Decks préconstruits officiels de Riot, recopiés depuis playriftbound.com (source indiquée pour chaque deck).
+# Un deck commence par « === Nom | Produit | date de sortie AAAA-MM-JJ | source ».
+# Format des cartes : celui de l'import de l'appli. Sous « Champion: », la première carte est le champion choisi,
+# les suivantes vont dans le deck principal. Régénérer l'appli ensuite : npm run decks
+# Fautes de la page de Riot corrigées : « Carion Dredger » → Carrion Dredger, « Mageseeker, Investigator » → Mageseeker Investigator, « Evelyn » → Evelynn.
+# Pas encore repris : Zed (Showdown Vendetta), car « Shadowcloaked Assassin » n'existe pas dans public/cards.json ; Origins (Jinx, Viktor, Lee Sin) : listes absentes du site de Riot.
+
+=== Vi | Champion Deck · Unleashed | 2026-05-08 | https://playriftbound.com/en-us/news/announcements/vi--vex-champion-decks/
+Legend: 1 Vi, Piltover Enforcer
+Champion:
+1 Vi, Destructive
+1 Vi, Hotheaded
+2 Vi, Peacekeeper
+Main deck:
+2 Vault Breaker
+3 Inferna
+2 Loyal Poro
+2 Crimson Pigeons
+2 Sharkling
+2 Square Up
+1 Hextech Gauntlets
+2 Right of Conquest
+1 Arena Kingpin
+2 Lord Broadmane
+2 Towering Pairofant
+2 Yeti Brawler
+2 Carrion Dredger
+1 Rengar, Unseen
+2 Serrated Dirk
+1 Tactical Retreat
+2 Divining Shells
+2 Mageseeker Investigator
+1 Xerath, Freed
+1 Upstage Comedy
+1 Soul Harvest
+Runes:
+6 Order Rune
+6 Fury Rune
+Battlefields:
+1 Trapping Grounds
+1 Star Spring
+1 Valley of Idols
+
+=== Vex | Champion Deck · Unleashed | 2026-05-08 | https://playriftbound.com/en-us/news/announcements/vi--vex-champion-decks/
+Legend: 1 Vex, Gloomist
+Champion:
+1 Vex, Apathetic
+1 Vex, Cheerless
+2 Vex, Mocking
+Main deck:
+2 Mutated Mouser
+1 Monch
+2 Existential Dread
+2 Allay, Eager Admirer
+3 Back Off
+1 Enthusiastic Promoter
+2 Trevor Snoozebottom
+2 Blast Cone
+1 Megatusk
+1 Evelynn, Entrancing
+1 Nami, Headstrong
+1 Iascylla
+1 Shadow
+1 Scryer's Bloom
+2 Soul Sword
+2 Mister Root
+2 Skyward Strike
+2 Combat Experience
+2 Herald of Spring
+3 Wuju Apprentice
+2 Mosstomper
+Runes:
+6 Calm Rune
+6 Chaos Rune
+Battlefields:
+1 Amateur Recital
+1 Gardens of Becoming
+1 Ripper's Bay
+
+=== Rumble | Champion Deck · Spiritforged | 2026-02-13 | https://playriftbound.com/en-us/news/announcements/spiritforged-precons-fiora-rumble/
+2 Ferrous Forerunner (SFD-021/221)
+2 Rumble, Hotheaded (SFD-026/221)
+3 Gem Jammer (SFD-007/221)
+3 Dangerous Duo (OGN-016/298)
+3 Forecaster (SFD-065/221)
+3 Bubble Bot (SFD-062/221)
+3 Plundering Poro (SFD-069/221)
+2 Breakneck Mech (SFD-071/221)
+1 Rumble, Scrapper (SFD-089/221)
+2 Consult the Past (OGN-083/298)
+1 Singularity (OGN-105/298)
+2 Wages of Pain (SFD-070/221)
+2 Frigid Touch (SFD-066/221)
+3 Production Surge (SFD-076/221)
+2 Stupefy (OGN-095/298)
+3 Void Seeker (OGN-024/298)
+1 Danger Zone (SFD-182/221)
+1 Assembly Rig (SFD-019/221)
+1 Long Sword (SFD-022/221)
+1 Mechanized Menace (SFD-181/221)
+1 Minefield (SFD-212/221)
+1 Ravenbloom Conservatory (SFD-215/221)
+1 Treasure Hoard (SFD-220/221)
+6 Mind Rune (OGN-089/298)
+6 Fury Rune (OGN-007/298)
+
+=== Fiora | Champion Deck · Spiritforged | 2026-02-13 | https://playriftbound.com/en-us/news/announcements/spiritforged-precons-fiora-rumble/
+2 Fiora, Peerless (SFD-110/221)
+2 Jaull-Fish (SFD-103/221)
+2 Laurent Duelist (SFD-156/221)
+2 Lucian, Merciless (SFD-113/221)
+2 Veteran Poro (SFD-099/221)
+2 Pit Rookie (OGN-136/298)
+2 Dauntless Vanguard (SFD-093/221)
+2 Unsung Hero (SFD-167/221)
+2 Royal Guard (SFD-157/221)
+1 Fiora, Worthy (SFD-180/221)
+1 Yone, Blademaster (SFD-116/221)
+2 Punch First (SFD-097/221)
+3 Strike Down (SFD-107/221)
+2 Vengeance (OGN-229/298)
+1 Riposte (SFD-206/221)
+2 Show of Strength (SFD-106/221)
+3 B.F. Sword (SFD-161/221)
+3 Warmog's Armor (SFD-108/221)
+1 Sacred Shears (SFD-172/221)
+3 Doran's Blade (SFD-095/221)
+1 Grand Duelist (SFD-205/221)
+1 Ornn's Forge (SFD-213/221)
+1 Veiled Temple (SFD-221/221)
+1 Sunken Temple (SFD-218/221)
+6 Order Rune (OGN-214/298)
+6 Body Rune (OGN-126/298)
+
+=== Shen | Showdown Deck · Vendetta | ? | https://playriftbound.com/en-us/news/announcements/the-vendetta-overview/
+Legend: 1 Eye of Twilight
+Champion:
+1 Shen, Leader of the Kinkou Order
+2 Shen, Scourge of Shadows
+1 Shen, Kinkou
+Main deck:
+1 Shadow Dash
+1 Steel Paws
+1 Kennen, Keeper of Balance
+2 Sacred Protector
+1 Resonating Strike
+1 Ki Barrier
+2 Discipline
+2 Noxian Emissary
+2 Pakaa Protector
+1 Lacerate
+3 Mournful Witness
+3 Disciple of Shen
+2 Hand Hammer
+1 Twilight Shroud
+2 Soulspinner
+2 Keeper of Law
+2 Field Musicians
+2 Charm
+2 Serene Ascetic
+2 Loyal Poro
+1 Dragon Form
+Runes:
+6 Order Rune
+6 Calm Rune
+Battlefields:
+1 Kinkou Temple
+1 Grove of the God-Willow
+1 Threshold of the Gray
+
+=== Seraphine | Showdown Deck · Radiance | ? | https://playriftbound.com/en-us/news/announcements/the-radiance-overview/
+Legend: 1 Starry-Eyed Songstress
+Champion:
+1 Seraphine, Not Alone
+2 Seraphine, Inspiring
+Main deck:
+1 Encore
+1 Heimerdinger, Academy Instructor
+2 Raucous Anthem
+2 Piltovan Guidebot
+1 Dune Devourer
+1 The Empyrean
+2 Steadfast Outrider
+2 Rousing Display
+2 Supernova
+1 Burn Away
+3 Concert Poster
+3 Strigian Oracle
+2 High Note
+2 Fanfare
+2 Hunting Dog
+2 Industrious Mechsmith
+1 Herald of the Emperor
+1 Party Crasher
+2 Faithful Manufactor
+2 Meticulous Restorationist
+1 For Demacia!
+1 Moonlight Affliction
+Runes:
+6 Mind Rune
+6 Order Rune
+Battlefields:
+1 Black Rose Sanctum
+1 Ruined Monastery
+1 Valley of Idols
+
+=== Evelynn | Showdown Deck · Radiance | ? | https://playriftbound.com/en-us/news/announcements/the-radiance-overview/
+Legend: 1 Agony's Embrace
+Champion:
+1 Evelynn, Consuming
+1 Evelynn, In Control
+2 Evelynn, Entrancing
+Main deck:
+1 Last Caress
+1 Bushwhack Trap
+1 K'Sante, Courageous
+2 Gutter Guardian
+1 Demon Shade
+1 The Good Stuff
+2 Elnuk Herd
+2 Reckless Innovator
+2 Wind and Ghosts
+1 Pitiless Stalker
+3 Sneaky Zeebles
+3 Siren of the Shallows
+2 Hold 'Em
+2 The Waters' Wage
+2 Momentary Companion
+2 Suave Negotiator
+2 Pakaa Cub
+2 Wrath of the Freljord
+2 Black Market Broker
+2 Siren's Song
+Runes:
+6 Body Rune
+6 Chaos Rune
+Battlefields:
+1 Bandle Scouts' Academy
+1 Rakelstake
+1 Bandle Tree

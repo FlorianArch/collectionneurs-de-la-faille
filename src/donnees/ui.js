@@ -20,6 +20,9 @@ export const useUi = create(() => ({
   echange: null,      // proposition affichée (objet, brouillon compris)
 
   // Decks
+  dVue: 'mes',        // liste affichée : 'mes' | 'potes' | 'off' | 'meta'
+  deckExt: null,      // deck d'un pote, officiel ou de la méta ouvert en lecture : { d, titre, sous }
+  importer: false,    // fenêtre « Importer une liste » ouverte
   deck: null,         // identifiant du deck ouvert
   ajoutDeck: false,   // on choisit des cartes pour le deck ouvert
   dTab: 'cartes',
