@@ -22,5 +22,9 @@ Base de toutes les cartes Riftbound, avec suivi de collection, construction de d
 | `legacy/index.html` | Ancienne page d'avant React (plus mise en ligne), gardée comme référence |
 | `firestore.rules` | Règles de sécurité de la base, à coller dans la console Firebase |
 | `SETUP.md` | Mise en place de Firebase pas à pas |
+| `CLAUDE.md` | Fiche du projet pour Claude Code : but, stack, commandes, architecture, règles de travail, interdits, décisions |
+| `STACK_TECH.md` | Choix des technologies et leurs raisons |
+| `STYLE_UI.md` | Résumé de la charte de l'interface et renvoi vers `theme.css` |
+| `docs/` | Critiques de Florian (`RETOURS.md`), décisions, recette React, captures de référence |
 
 Projet de fan non officiel. Riftbound et League of Legends sont des marques de Riot Games, Inc. Les visuels et textes des cartes appartiennent à Riot Games.

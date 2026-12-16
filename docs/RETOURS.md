@@ -13,7 +13,7 @@ Les nouvelles critiques ne s'ajoutent ici qu'après accord de Florian (on lui de
 - **Rien ne doit être coupé ni dépasser** : ni texte tronqué, ni élément qui passe sous un bandeau. *(15/12/2026)*
 - **Les images ne doivent jamais être étirées ou déformées.** *(15/12/2026)*
 - **Rien ne doit clignoter quand on appuie sur un bouton.** *(15/12/2026)*
-- Entièrement gratuit (offre Firebase Spark), en français, nom de Florian absent de l'adresse. Style de référence : STYLE_UI.md de Lumea, aux couleurs de Riftbound. *(déc. 2026)*
+- Entièrement gratuit (offre Firebase Spark), en français, nom de Florian absent de l'adresse. Style de référence : `STYLE_UI.md` du projet (valeurs dans `theme.css`), aux couleurs de Riftbound. *(déc. 2026, mis à jour le 16/12/2026)*
 - Vérifier sur téléphone (320 à 430 px de large) **et** sur ordinateur avant de livrer.
 
 ## En-tête
