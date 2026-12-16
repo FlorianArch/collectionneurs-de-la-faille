@@ -1,9 +1,152 @@
-# Decks préconstruits officiels de Riot, recopiés depuis playriftbound.com (source indiquée pour chaque deck).
-# Un deck commence par « === Nom | Produit | date de sortie AAAA-MM-JJ | source ».
-# Format des cartes : celui de l'import de l'appli. Sous « Champion: », la première carte est le champion choisi,
-# les suivantes vont dans le deck principal. Régénérer l'appli ensuite : npm run decks
-# Fautes de la page de Riot corrigées : « Carion Dredger » → Carrion Dredger, « Mageseeker, Investigator » → Mageseeker Investigator, « Evelyn » → Evelynn.
-# Pas encore repris : Zed (Showdown Vendetta), car « Shadowcloaked Assassin » n'existe pas dans public/cards.json ; Origins (Jinx, Viktor, Lee Sin) : listes absentes du site de Riot.
+# Decks préconstruits officiels de Riot, du plus récent au plus ancien. Un deck commence par
+# « === Nom | Produit | date de sortie AAAA-MM-JJ | source ». Format des cartes : celui de l’import de l’appli.
+# Sous « Champion: », la première carte est le champion choisi, les suivantes vont dans le deck principal.
+# Régénérer l’appli ensuite : npm run decks
+#
+# Sources : pages de Riot (playriftbound.com) quand elles donnent la liste en texte ; sinon Riftwatch
+# (riftwatch.gg/sets/starter-decks), qui reprend les listes de Riot. Dates de sortie : Riftwatch.
+# Corrections des pages de Riot, vérifiées sur Riftwatch : « Carion Dredger » → Carrion Dredger,
+# « Mageseeker, Investigator » → Mageseeker Investigator, « Evelyn » → Evelynn,
+# « Shadowcloaked Assassin » (Zed) → Shadowblade Lurker.
+
+=== Seraphine | Showdown Deck · Radiance | 2026-10-23 | https://playriftbound.com/en-us/news/announcements/the-radiance-overview/
+Legend: 1 Starry-Eyed Songstress
+Champion:
+1 Seraphine, Not Alone
+2 Seraphine, Inspiring
+Main deck:
+1 Encore
+1 Heimerdinger, Academy Instructor
+2 Raucous Anthem
+2 Piltovan Guidebot
+1 Dune Devourer
+1 The Empyrean
+2 Steadfast Outrider
+2 Rousing Display
+2 Supernova
+1 Burn Away
+3 Concert Poster
+3 Strigian Oracle
+2 High Note
+2 Fanfare
+2 Hunting Dog
+2 Industrious Mechsmith
+1 Herald of the Emperor
+1 Party Crasher
+2 Faithful Manufactor
+2 Meticulous Restorationist
+1 For Demacia!
+1 Moonlight Affliction
+Runes:
+6 Mind Rune
+6 Order Rune
+Battlefields:
+1 Black Rose Sanctum
+1 Ruined Monastery
+1 Valley of Idols
+
+=== Evelynn | Showdown Deck · Radiance | 2026-10-23 | https://playriftbound.com/en-us/news/announcements/the-radiance-overview/
+Legend: 1 Agony's Embrace
+Champion:
+1 Evelynn, Consuming
+1 Evelynn, In Control
+2 Evelynn, Entrancing
+Main deck:
+1 Last Caress
+1 Bushwhack Trap
+1 K'Sante, Courageous
+2 Gutter Guardian
+1 Demon Shade
+1 The Good Stuff
+2 Elnuk Herd
+2 Reckless Innovator
+2 Wind and Ghosts
+1 Pitiless Stalker
+3 Sneaky Zeebles
+3 Siren of the Shallows
+2 Hold 'Em
+2 The Waters' Wage
+2 Momentary Companion
+2 Suave Negotiator
+2 Pakaa Cub
+2 Wrath of the Freljord
+2 Black Market Broker
+2 Siren's Song
+Runes:
+6 Body Rune
+6 Chaos Rune
+Battlefields:
+1 Bandle Scouts' Academy
+1 Rakelstake
+1 Bandle Tree
+
+=== Shen | Showdown Deck · Vendetta | 2026-07-31 | https://playriftbound.com/en-us/news/announcements/the-vendetta-overview/
+Legend: 1 Eye of Twilight
+Champion:
+1 Shen, Leader of the Kinkou Order
+2 Shen, Scourge of Shadows
+1 Shen, Kinkou
+Main deck:
+1 Shadow Dash
+1 Steel Paws
+1 Kennen, Keeper of Balance
+2 Sacred Protector
+1 Resonating Strike
+1 Ki Barrier
+2 Discipline
+2 Noxian Emissary
+2 Pakaa Protector
+1 Lacerate
+3 Mournful Witness
+3 Disciple of Shen
+2 Hand Hammer
+1 Twilight Shroud
+2 Soulspinner
+2 Keeper of Law
+2 Field Musicians
+2 Charm
+2 Serene Ascetic
+2 Loyal Poro
+1 Dragon Form
+Runes:
+6 Order Rune
+6 Calm Rune
+Battlefields:
+1 Kinkou Temple
+1 Grove of the God-Willow
+1 Threshold of the Gray
+
+=== Zed | Showdown Deck · Vendetta | 2026-07-31 | https://playriftbound.com/en-us/news/announcements/the-vendetta-overview/
+Legend: 1 Master of Shadows
+Champion:
+2 Zed, Without a Sound
+1 Zed, From the Shadows
+Main deck:
+1 Mel, Defiant Soul
+1 Morgana, Vindictive
+1 Death Mark
+1 Twilight Reveler
+2 Twilight Step
+2 Perfect Execution
+1 Wind and Ghosts
+2 Gust Monk
+2 Shadow Fiend
+3 Shadow Assassin
+1 Ravenbloom Prefect
+2 Traveling Merchant
+3 Shadow Order Disciple
+3 Punching Poro
+3 Ruthless Strike
+3 Shadowblade Lurker
+3 Blade Twirler
+3 Kinkou Lifeblade
+Runes:
+6 Chaos Rune
+6 Fury Rune
+Battlefields:
+1 Zaun Warrens
+1 Shadow Temple
+1 Threshold of the Gray
 
 === Vi | Champion Deck · Unleashed | 2026-05-08 | https://playriftbound.com/en-us/news/announcements/vi--vex-champion-decks/
 Legend: 1 Vi, Piltover Enforcer
@@ -132,109 +275,90 @@ Battlefields:
 6 Order Rune (OGN-214/298)
 6 Body Rune (OGN-126/298)
 
-=== Shen | Showdown Deck · Vendetta | ? | https://playriftbound.com/en-us/news/announcements/the-vendetta-overview/
-Legend: 1 Eye of Twilight
-Champion:
-1 Shen, Leader of the Kinkou Order
-2 Shen, Scourge of Shadows
-1 Shen, Kinkou
+=== Jinx | Champion Deck · Origins | 2025-10-31 | https://riftwatch.gg/sets/starter-decks/jinx-champion-deck/
+Legend: 1 Jinx, Loose Cannon
+Champion: 1 Jinx, Demolitionist
 Main deck:
-1 Shadow Dash
-1 Steel Paws
-1 Kennen, Keeper of Balance
-2 Sacred Protector
-1 Resonating Strike
-1 Ki Barrier
-2 Discipline
-2 Noxian Emissary
-2 Pakaa Protector
-1 Lacerate
-3 Mournful Witness
-3 Disciple of Shen
-2 Hand Hammer
-1 Twilight Shroud
-2 Soulspinner
-2 Keeper of Law
-2 Field Musicians
-2 Charm
-2 Serene Ascetic
-2 Loyal Poro
-1 Dragon Form
+3 Chemtech Enforcer
+3 Traveling Merchant
+1 Vi, Destructive
+2 Cemetery Attendant
+3 Flame Chompers
+3 Raging Soul
+2 Blazing Scorcher
+2 Undercover Agent
+3 Brazen Buccaneer
+1 Magma Wurm
+1 Rhasa the Sunderer
+3 Gust
+3 Fight or Flight
+2 Get Excited!
+2 Void Seeker
+2 Fading Memories
+3 Scrapheap
 Runes:
-6 Order Rune
-6 Calm Rune
+6 Chaos Rune
+6 Fury Rune
 Battlefields:
-1 Kinkou Temple
-1 Grove of the God-Willow
-1 Threshold of the Gray
+1 Reaver's Row
+1 Targon's Peak
+1 Zaun Warrens
 
-=== Seraphine | Showdown Deck · Radiance | ? | https://playriftbound.com/en-us/news/announcements/the-radiance-overview/
-Legend: 1 Starry-Eyed Songstress
-Champion:
-1 Seraphine, Not Alone
-2 Seraphine, Inspiring
+=== Viktor | Champion Deck · Origins | 2025-10-31 | https://riftwatch.gg/sets/starter-decks/viktor-champion-deck/
+Legend: 1 Viktor, Herald of the Arcane
+Champion: 1 Viktor, Innovator
 Main deck:
-1 Encore
-1 Heimerdinger, Academy Instructor
-2 Raucous Anthem
-2 Piltovan Guidebot
-1 Dune Devourer
-1 The Empyrean
-2 Steadfast Outrider
-2 Rousing Display
-2 Supernova
-1 Burn Away
-3 Concert Poster
-3 Strigian Oracle
-2 High Note
-2 Fanfare
-2 Hunting Dog
-2 Industrious Mechsmith
-1 Herald of the Emperor
-1 Party Crasher
-2 Faithful Manufactor
-2 Meticulous Restorationist
-1 For Demacia!
-1 Moonlight Affliction
+3 Ravenbloom Student
+3 Soaring Scout
+3 Eager Apprentice
+1 Heimerdinger, Inventor
+3 Noxian Drummer
+3 Cruel Patron
+2 Jeweled Colossus
+1 Wraith of Echoes
+2 Stupefy
+3 Cull the Weak
+2 Hidden Blade
+2 Smoke Screen
+2 Back to Back
+2 Sprite Call
+2 Consult the Past
+1 Grand Strategem
+2 Orb of Regret
+2 Mushroom Pouch
 Runes:
 6 Mind Rune
 6 Order Rune
 Battlefields:
-1 Black Rose Sanctum
-1 Ruined Monastery
-1 Valley of Idols
+1 Altar to Unity
+1 The Grand Plaza
+1 Trifarian War Camp
 
-=== Evelynn | Showdown Deck · Radiance | ? | https://playriftbound.com/en-us/news/announcements/the-radiance-overview/
-Legend: 1 Agony's Embrace
-Champion:
-1 Evelynn, Consuming
-1 Evelynn, In Control
-2 Evelynn, Entrancing
+=== Lee Sin | Champion Deck · Origins | 2025-10-31 | https://riftwatch.gg/sets/starter-decks/lee-sin-champion-deck/
+Legend: 1 Lee Sin, Blind Monk
+Champion: 1 Lee Sin, Centered
 Main deck:
-1 Last Caress
-1 Bushwhack Trap
-1 K'Sante, Courageous
-2 Gutter Guardian
-1 Demon Shade
-1 The Good Stuff
-2 Elnuk Herd
-2 Reckless Innovator
-2 Wind and Ghosts
-1 Pitiless Stalker
-3 Sneaky Zeebles
-3 Siren of the Shallows
-2 Hold 'Em
-2 The Waters' Wage
-2 Momentary Companion
-2 Suave Negotiator
+3 Pit Rookie
+3 Stalwart Poro
+3 First Mate
 2 Pakaa Cub
-2 Wrath of the Freljord
-2 Black Market Broker
-2 Siren's Song
+3 Wielder of Water
+3 Wildclaw Shaman
+3 Wizened Elder
+2 Bilgewater Bully
+1 Udyr, Wildman
+2 Stormclaw Ursine
+2 Mountain Drake
+2 Charm
+3 Challenge
+3 Discipline
+2 Stand United
+1 Mask of Foresight
+1 Mistfall
 Runes:
 6 Body Rune
-6 Chaos Rune
+6 Calm Rune
 Battlefields:
-1 Bandle Scouts' Academy
-1 Rakelstake
-1 Bandle Tree
+1 Grove of the God-Willow
+1 Monastery of Hirana
+1 Targon's Peak

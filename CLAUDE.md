@@ -133,6 +133,7 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 - [2026-12-16] GitHub peut suspendre une tâche planifiée après 60 jours sans activité sur le dépôt : un mail prévient, la réactiver dans Actions.
 - [2026-12-16] Foils (0.2.0) : champ `f` dans `players/{uid}/coll/{carte}`, compris dans `q` (absent = 0). Liste de souhaits : `players/{uid}/wish/{carte}` `{ q, at }`, q = exemplaires possédés au moment du souhait ; la carte sort de la liste dès qu'un exemplaire est ajouté ensuite. Hors connexion : entrées `foils` et `wish` dans `rbdb-v1`. Aucune migration, `firestore.rules` inchangé.
 - [2026-12-16] Méta : aucun site ne permet un relevé automatique (ExBurst, riftbound.zone, Piltover Archive l'interdisent ; TCG Contender refuse les robots ; Riftools ne l'autorise pas explicitement). Donc méta mise à jour à la main, à la demande de Florian, à chaque version. Captures d'écran : même interdiction, pas de contournement.
+- [2026-12-16] Base de cartes : 16 cartes de Radiance avaient une couleur, un type ou des tags faux ou absents (corrigés d’après les fiches de riftwatch.gg). Indice d’erreur : les numéros d’une extension suivent l’ordre des couleurs (Fureur, Calme, Esprit, Corps, Chaos, Ordre). Decks officiels et méta : `donnees-decks/*.txt` puis `npm run decks`.
 
 ## 9. Liens
 
