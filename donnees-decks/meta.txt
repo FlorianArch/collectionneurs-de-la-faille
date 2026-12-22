@@ -1,87 +1,60 @@
 # Méta du moment, relue à la main sur Riftools (tier list « Set 5 post ban ») : voir CLAUDE.md, Versionnage.
 # Ordre = classement de Riftools (score moyen en tournoi). Une liste « meilleure liste » par deck, avec son tournoi.
 # Mettre à jour : remplacer la ligne @ et les decks, puis npm run decks.
-@ maj 2026-12-16 | Riftools | https://www.riftools.app/meta/tier-list?set=set4
+@ maj 2026-12-22 | Riftools | https://www.riftools.app/meta/tier-list
 
-=== Sett | Tier S · score 68,9 · 75 decks | 2026-12-11 | https://www.riftools.app/decklists/riftbound-regional-championship-north-america-2026/2-100t-collin-k-sett-the-boss
-Legend: 1 Sett, The Boss
-Champion: 1 Sett, Kingpin
-Main deck:
-3 Call to Glory
-3 Fiora, Victorious
-3 First Mate
-3 Irresistible Faefolk
-2 Kayle, Justified
-1 Kinkou Initiate
-1 Nidalee, Cat Form
-3 Pillaged Armory
-3 Pit Rookie
-3 Punch First
-2 Rampage
-2 Rengar, Trophy Hunter
-2 Ruin Runner
-3 Showstopper
-3 Trifarian Captain
-2 Vi, Peacekeeper
-Runes:
-6 Body Rune
-6 Order Rune
-Battlefields:
-1 Amateur Recital
-1 Monastery of Hirana
-1 Valley of Idols
-
-=== LeBlanc | Tier S · score 67,2 · 35 decks | 2026-12-12 | https://www.riftools.app/decklists/s5-tianjin-city-challenge-2026-12-12-230850/8-ecg-leblanc-deceiver
+=== LeBlanc | Tier S · score 74,6 · 36 decks | 2026-12-19 | https://www.riftools.app/decklists/s5-guangzhou-city-challenge-2026-12-19-233224/24--leblanc-deceiver
 Legend: 1 LeBlanc, Deceiver
 Champion: 1 LeBlanc, Everywhere at Once
 Main deck:
-3 Black Rose Dignitary
-2 Deathgrip
-2 Hidden Blade
-2 Honest Broker
-3 Mirror Image
 2 Mordekaiser, Dominating
 3 Rift Herald
-3 Sacrifice
-3 Soaring Scout
-3 Sprite Burst
-2 Stupefy
-1 Temporal Breach
-2 The Empyrean
 3 Thousand-Tailed Watcher
 2 Vi, Peacekeeper
+2 The Empyrean
+3 Black Rose Dignitary
+2 Honest Broker
+1 Ruined Rex
+3 Soaring Scout
 3 Watchful Sentry
+2 Mirror Image
+3 Sacrifice
+1 Deathgrip
+2 Retreat
+3 Dredge Up
+2 Hidden Blade
+2 Sprite Burst
 Runes:
-5 Mind Rune
-7 Order Rune
+6 Order Rune
+6 Mind Rune
 Battlefields:
 1 Dusk Rose Lab
 1 Ruined Monastery
 1 Windswept Hillock
 
-=== Fiora | Tier S · score 66,5 · 113 decks | 2026-12-12 | https://www.riftools.app/decklists/s5-shanghai-city-challenge-2026-12-12-230805/1-hbg-kami-fiora-grand-duelist
+=== Fiora | Tier S · score 67 · 172 decks | 2026-12-20 | https://www.riftools.app/decklists/s5-shanghai-city-challenge-2026-12-20-234001/2--fiora-grand-duelist
 Legend: 1 Fiora, Grand Duelist
 Champion: 1 Fiora, Victorious
 Main deck:
-2 Call to Glory
 2 Elder Dragon
-2 First Mate
-2 Harnessed Dragon
-2 Kinkou Initiate
-3 Pillaged Armory
-2 Pit Rookie
-1 Poppy, Paragon
-1 Portable Portal
-3 Punch First
-2 Rampage
+2 Mordekaiser, Dominating
 3 Rift Herald
+2 Kayle, Justified
+2 First Mate
+2 Kinkou Initiate
+2 Pit Rookie
+3 Sea Monkey
+1 Skystrike Squadron
 2 Riposte
 2 Sacrifice
-1 Shen, Kinkou
+1 Repulse
+2 Call to Glory
+2 Hidden Blade
+3 Punch First
+1 Portable Portal
+1 Doran's Blade
+3 Pillaged Armory
 3 Shepherd's Heirloom
-2 Skystrike Squadron
-3 Trifarian Captain
-1 Vi, Peacekeeper
 Runes:
 7 Body Rune
 5 Order Rune
@@ -90,31 +63,113 @@ Battlefields:
 1 Sunken Temple
 1 Valley of Idols
 
-=== Irelia | Tier S · score 66,1 · 160 decks | 2026-12-14 | https://www.riftools.app/decklists/weekly-clash-finale/1-despokin-irelia-blade-dancer
+=== Sett | Tier S · score 66,4 · 107 decks | 2026-12-20 | https://www.riftools.app/decklists/s5-shanghai-city-challenge-2026-12-20-234001/6--sett-the-boss
+Legend: 1 Sett, The Boss
+Champion: 1 Sett, Kingpin
+Main deck:
+2 Rengar, Trophy Hunter
+3 Fiora, Victorious
+3 Irresistible Faefolk
+2 Nidalee, Cat Form
+2 Vi, Peacekeeper
+2 Ruin Runner
+3 Trifarian Captain
+2 First Mate
+2 Kinkou Initiate
+3 Pit Rookie
+3 Showstopper
+3 Rampage
+3 Call to Glory
+3 Punch First
+3 Pillaged Armory
+Runes:
+7 Body Rune
+5 Order Rune
+Battlefields:
+1 Monastery of Hirana
+1 Sunken Temple
+1 Valley of Idols
+
+=== Draven | Tier S · score 66 · 32 decks | 2026-12-20 | https://www.riftools.app/decklists/s5-shenzhen-city-challenge-2026-12-20-233418/14-edg-et3rna1ly-draven-glorious-executioner
+Legend: 1 Draven, Glorious Executioner
+Champion: 1 Draven, Showboat
+Main deck:
+3 Kai'Sa, Survivor
+1 Rek'Sai, Breacher
+3 Vex, Apathetic
+3 Bedeviling Stranger
+3 Evelynn, Entrancing
+2 Ferrous Forerunner
+1 Kha'Zix, Mutating Horror
+2 Pyke, Returned
+3 Tideturner
+2 Reckless Innovator
+3 Noxus Hopeful
+2 Switcheroo
+1 Gust
+3 Rebuke
+3 Spinning Axe
+2 Edge of Night
+2 Boots of Swiftness
+Runes:
+6 Chaos Rune
+6 Fury Rune
+Battlefields:
+1 Bandle Scouts' Academy
+1 Forge of the Fluft
+1 Packed Amphitheater
+
+=== Nasus | Tier S · score 65,6 · 313 decks | 2026-12-19 | https://www.riftools.app/decklists/riftbound-showdown-mexico-city-2026/151-momozv-nasus-curator-of-the-sands
+Legend: 1 Nasus, Curator of the Sands
+Champion: 1 Nasus, Ascended
+Main deck:
+2 Scuttle Crab
+2 Steel Paws
+3 Thousand-Tailed Watcher
+2 Otterpus
+3 Ravenbloom Student
+3 The Empyrean
+1 Time Warp
+2 Bellows Breath
+3 Temporal Breach
+1 Back Off
+3 Discipline
+2 Retreat
+1 Charm
+3 Defy
+3 Find Your Center
+3 Life from Stone
+2 Stupefy
+Runes:
+6 Calm Rune
+6 Mind Rune
+Battlefields:
+1 Rockfall Path
+1 Targon's Peak
+1 Vilemaw's Lair
+
+=== Irelia | Tier S · score 65 · 202 decks | 2026-12-11 | https://www.riftools.app/decklists/riftbound-regional-championship-north-america-2026/83-durantula-irelia-blade-dancer
 Legend: 1 Irelia, Blade Dancer
 Champion: 1 Irelia, Fervent
 Main deck:
-1 Battle Preparations
-3 Boots of Swiftness
-1 Charm
-3 Defiant Dance
-3 Defy
-3 Discipline
-1 Edge of Night
-1 En Garde
-1 Find Your Center
-3 Guardian Angel
-2 Hunker Down
-1 Lonely Poro
-1 Not So Fast
-3 Reckless Innovator
-1 Ride the Wind
-3 Scuttle Crab
-1 Star-Crossed
-2 The Good Stuff
-2 Tideturner
-1 Twilight Shroud
+1 Irelia, Fervent
 2 Vex, Apathetic
+2 Tideturner
+1 Vex, Cheerless
+3 Lonely Poro
+3 Defiant Dance
+3 Battle Preparations
+3 Discipline
+2 Hunker Down
+1 Not So Fast
+3 Defy
+3 Find Your Center
+1 Rebuke
+1 Twilight Shroud
+1 Edge of Night
+3 Guardian Angel
+3 Boots of Swiftness
+3 The Good Stuff
 Runes:
 6 Calm Rune
 6 Chaos Rune
@@ -123,92 +178,60 @@ Battlefields:
 1 Sunken Temple
 1 Targon's Peak
 
-=== Vex | Tier S · score 65,4 · 150 decks | 2026-12-11 | https://www.riftools.app/decklists/riftbound-regional-championship-north-america-2026/7-bsweitz-vex-gloomist
-Legend: 1 Vex, Gloomist
-Champion: 1 Vex, Apathetic
+=== Viktor | Tier S · score 64,8 · 35 decks | 2026-12-20 | https://www.riftools.app/decklists/s5-shenzhen-city-challenge-2026-12-20-233418/8--viktor-herald-of-the-arcane
+Legend: 1 Viktor, Herald of the Arcane
+Champion: 1 Viktor, Leader
 Main deck:
-1 An Offer You Can't Refuse
-3 Astral Heron
-2 Battle Preparations
-3 Bedeviling Stranger
-2 Boots of Swiftness
-2 Charm
-2 Defy
-2 Edge of Night
-1 En Garde
-3 Evelynn, Entrancing
-1 Gust
-2 Gutter Guardian
-3 Hunting Blind
-1 Janna, Savior
-1 Mutated Mouser
-1 Pyke, Returned
-2 Reckless Innovator
-1 Star-Crossed
-2 Switcheroo
-2 The Good Stuff
-1 Tideturner
-1 Vex, Apathetic
-Runes:
-6 Calm Rune
-6 Chaos Rune
-Battlefields:
-1 Bandle Scouts' Academy
-1 Fortified Position
-1 Hunters' Circle
-
-=== Nasus | Tier S · score 63,8 · 236 decks | 2026-12-11 | https://www.riftools.app/decklists/riftbound-regional-championship-north-america-2026/10-mice-manukoka-nasus-curator-of-the-sands
-Legend: 1 Nasus, Curator of the Sands
-Champion: 1 Nasus, Ascended
-Main deck:
-2 Back Off
-2 Bellows Breath
-1 Charm
-3 Defy
-3 Discipline
-1 En Garde
-3 Find Your Center
-2 Lonely Poro
-3 Ravenbloom Student
-1 Retreat
-3 Scuttle Crab
-1 Siphoning Strike
-1 Steel Paws
+1 Thousand-Tailed Watcher
+1 Vi, Peacekeeper
+1 Xin Zhao, Vigilant
+2 Safety Inspector
+2 Carrion Dredger
+3 Hunting Dog
+3 Bellows Breath
+3 Deadly Flourish
+1 Facebreaker
+3 Imperial Decree
+2 Shadow's Call
+1 Singularity
+3 Cull the Weak
+3 Hidden Blade
 3 Stupefy
-3 Temporal Breach
-3 The Empyrean
-3 Thousand-Tailed Watcher
-1 Time Warp
+3 Wages of Pain
+1 B.F. Sword
+3 Sprite Fountain
 Runes:
-6 Calm Rune
 6 Mind Rune
+6 Order Rune
 Battlefields:
+1 Forbidding Waste
+1 Ravenbloom Conservatory
 1 Rockfall Path
-1 Sigil of the Storm
-1 Targon's Peak
 
-=== Mordekaiser | Tier S · score 62,8 · 24 decks | 2026-12-13 | https://www.riftools.app/decklists/s5-shenzhen-tournament-2026-12-13-232820/1-sfg-mordekaiser-iron-revenant
+=== Mordekaiser | Tier S · score 64,6 · 28 decks | 2026-12-20 | https://www.riftools.app/decklists/s5-shenzhen-city-challenge-2026-12-20-233418/34-jarvis-mordekaiser-iron-revenant
 Legend: 1 Mordekaiser, Iron Revenant
 Champion: 1 Mordekaiser, Dominating
 Main deck:
-2 Bilgewater Tracker
-2 Falling Star
-2 Ferrous Forerunner
-2 Gem Jammer
-2 Harnessed Dragon
-2 Hidden Blade
-3 Honest Broker
-3 Jhin, Murderous Artist
 3 Kai'Sa, Survivor
+2 Rift Herald
+2 Ferrous Forerunner
+2 Harnessed Dragon
+3 Jhin, Murderous Artist
 1 Kennen, Keeper of Balance
-2 Long Sword
-1 Mordekaiser, Dominating
-2 Perfect Execution
-3 Realm of Death
 1 Rengar, Unseen
-3 Rift Herald
-3 Soaring Scout
+1 Shen, Kinkou
 2 Vi, Peacekeeper
+2 Bilgewater Tracker
+2 Gem Jammer
+3 Honest Broker
+3 Soaring Scout
+3 Realm of Death
+2 Falling Star
+1 Deathgrip
+1 Forbidden Technique
+1 Perfect Execution
+2 Hidden Blade
+2 Long Sword
 Runes:
 6 Fury Rune
 6 Order Rune
@@ -216,33 +239,3 @@ Battlefields:
 1 Minefield
 1 Ruined Monastery
 1 Zaun Warrens
-
-=== Lillia | Tier S · score 62,6 · 309 decks | 2026-12-14 | https://www.riftools.app/decklists/weekly-clash-finale/2-caalipso-lillia-bashful-bloom
-Legend: 1 Lillia, Bashful Bloom
-Champion: 1 Lillia, Fae Fawn
-Main deck:
-2 Akali, Silent
-1 Azir, Ascendant
-2 Blastcone Fae
-2 Charm
-3 Consult the Past
-3 Defy
-3 Discipline
-2 Frigid Jewel
-2 Lillia, Fae Fawn
-1 Lilting Lullaby
-3 Mask of Foresight
-3 Plundering Poro
-2 Resonating Strike
-3 Smoke and Mirrors
-3 Sprite Fountain
-2 Stupefy
-1 Twilight Shroud
-1 Unchecked Power
-Runes:
-6 Calm Rune
-6 Mind Rune
-Battlefields:
-1 Bandle Scouts' Academy
-1 Dusk Rose Lab
-1 Seat of Power
