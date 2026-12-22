@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "check": "bash tools/check-tokens.sh",
     "prix": "node tools/maj-prix.mjs",
-    "decks": "node tools/maj-decks.mjs"
+    "decks": "node tools/maj-decks.mjs",
+    "empreintes": "node tools/maj-empreintes.mjs"
   },
   "dependencies": {
     "firebase": "^13.5.1",

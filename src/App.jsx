@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { majUi } from './donnees/ui.js';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { majUi, useUi } from './donnees/ui.js';
 import { PlancheIcones } from './composants/Icone.jsx';
 import { Entete } from './composants/Entete.jsx';
 import { BarreOnglets } from './composants/BarreOnglets.jsx';
@@ -13,6 +13,9 @@ import { Collection } from './ecrans/Collection.jsx';
 import { Decks } from './ecrans/Decks.jsx';
 import { Echanges } from './ecrans/Echanges.jsx';
 import { Galerie } from './ecrans/Galerie.jsx';
+
+// chargé seulement à l'ouverture du scanner
+const Scanner = lazy(() => import('./composants/Scanner.jsx'));
 
 const VUES = { cartes: Cartes, collection: Collection, decks: Decks, echanges: Echanges, galerie: Galerie };
 
@@ -29,7 +32,7 @@ function useVue() {
     // les styles dépendent de l'écran affiché (body[data-v=…])
     document.body.dataset.v = vue;
     // changer d'onglet ferme la fiche ; l'ajout au deck et l'ajout rapide ne valent que dans Cartes
-    const p = { fiche: null };
+    const p = { fiche: null, scanner: false };
     if (vue !== 'cartes') { p.saisie = false; p.ajoutDeck = false; }
     majUi(p);
   }, [vue]);
@@ -39,6 +42,7 @@ function useVue() {
 export default function App() {
   const vue = useVue();
   const Ecran = VUES[vue];
+  const scanner = useUi(s => s.scanner);
   return (
     <>
       <PlancheIcones />
@@ -53,6 +57,7 @@ export default function App() {
       )}
       <BarreOnglets vue={vue} />
       <Toast />
+      {scanner && <Suspense fallback={null}><Scanner /></Suspense>}
       <FicheCarte />
       <FenetreEchange />
       <Compte />

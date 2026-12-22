@@ -27,6 +27,7 @@ export function BarreCartes() {
     <div className="cbar">
       <div className="r">
         <input type="search" autoComplete="off" aria-label="Rechercher une carte" placeholder="Rechercher" value={f.q} onChange={e => majFiltres({ q: e.target.value })} />
+        <button className="ib" aria-label="Scanner une carte" title="Scanner une carte" onClick={() => majUi({ scanner: true })}><Icone n="scan" /></button>
         <button className="ib" aria-expanded={ouverts} aria-label="Filtres" title="Filtres" onClick={() => majUi({ filtresOuverts: !ouverts })}>
           <Icone n="filter" />{n > 0 && <b>{n}</b>}
         </button>

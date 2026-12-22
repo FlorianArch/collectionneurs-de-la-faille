@@ -34,6 +34,7 @@ npm run check        # vérifier le thème (aucune couleur ni rayon en dur hors 
 npm run build        # construire dans dist/ ; doit passer avant chaque push
 # Pas de tests automatisés : vérifier à la main (section 5) et sur la page #galerie.
 # Déploiement : push sur main -> GitHub Actions -> site en ligne.
+# Scanner : npm run empreintes, à relancer quand des cartes ou des visuels sont ajoutés (fabrique public/empreintes.bin, avec Edge).
 # Prix : relevés chaque lundi par GitHub Actions (ou à la main : npm run prix).
 # Prévisualisation : push sur la branche react -> canal Firebase « react ».
 # Captures d'écran de comparaison : powershell -File tools/capture-reference.ps1 -OutDir <dossier> -Url <adresse>

@@ -16,6 +16,7 @@ export const useUi = create(() => ({
   // Fenêtres
   fiche: null,        // identifiant de la carte affichée
   compte: false,
+  scanner: false,
   notifs: false,      // 'liste' | 'notes' | false
   echange: null,      // proposition affichée (objet, brouillon compris)
 
