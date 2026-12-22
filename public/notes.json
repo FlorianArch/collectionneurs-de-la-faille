@@ -1,5 +1,16 @@
 [
  {
+  "v": "0.4.0",
+  "tag": "bêta",
+  "date": "2026-12-22",
+  "items": [
+   "Nouveau, en test : le scanner de cartes. Dans Cartes, le bouton caméra à côté de la recherche ouvre la fiche de la carte placée dans le cadre.",
+   "Champs de bataille : place-les couchés dans le cadre.",
+   "Scanner : les photos restent dans ton téléphone, rien n’est envoyé.",
+   "Une carte mal reconnue ? Dis-le à Florian, avec son numéro."
+  ]
+ },
+ {
   "v": "0.3.3",
   "tag": "bêta",
   "date": "2026-12-16",

@@ -45,7 +45,7 @@ export default function Scanner() {
   const video = useRef(null), cadre = useRef(null);
   const [erreur, setErreur] = useState('');
   const [pret, setPret] = useState(false);
-  const [vue, setVue] = useState(null);       // carte la plus probable : { id, score }
+  const [vue, setVue] = useState(null);       // carte la plus probable (identifiant)
   const [choix, setChoix] = useState(null);   // versions presque identiques à départager
   const parId = useStore(s => s.parId), fiche = useUi(s => s.fiche);
   const pause = useRef(false);
@@ -62,6 +62,8 @@ export default function Scanner() {
     let points = 0, nom = '', derniere = '', vides = 0;
     const moyen = toile(LARGEUR * 4, HAUTEUR * 4), petit = toile(LARGEUR, HAUTEUR);
     const travail = new Worker(new URL('../donnees/scanner.worker.js', import.meta.url), { type: 'module' });
+
+    travail.onerror = () => { if (!fini) setErreur('donnees'); };
 
     const suite = () => { minuteur = setTimeout(analyser, 80); };
     function analyser() {
@@ -80,10 +82,11 @@ export default function Scanner() {
         return;
       }
       vides = 0;
-      setVue(un);
       if (nomDe(un) === derniere) return; // la carte qu'on vient de scanner est encore dans le cadre
-      points = nomDe(un) === nom ? points + gain : gain;
+      const confirmee = nomDe(un) === nom;
+      points = confirmee ? points + gain : gain;
       nom = nomDe(un);
+      if (confirmee) setVue(un.id); // nom affiché seulement s'il revient deux fois de suite : il ne clignote pas
       if (points < POINTS) return;
       points = 0;
       derniere = nom;
@@ -138,7 +141,7 @@ export default function Scanner() {
       )}
       {!erreur && !choix && (
         <div className="scan-etat" role="status">
-          {!pret ? 'Chargement…' : vue ? <><b>{nomAffiche(parId[vue.id])}</b> <span className="num">{Math.round(vue.score * 100)}{NBSP}%</span></> : 'Place la carte dans le cadre'}
+          {!pret ? 'Chargement…' : vue ? <b>{nomAffiche(parId[vue])}</b> : 'Place la carte dans le cadre'}
         </div>
       )}
       {choix && (

@@ -51,10 +51,10 @@ src/donnees/          logique : cartes, store (état central), firebase, local (
 src/composants/       briques réutilisables : en-tête, album, fiche de carte, fenêtres, toast, icônes Fluent…
 src/ecrans/           un fichier par onglet : Cartes, Collection, Decks, Echanges, Galerie
 src/styles/app.css    styles de l'appli
-public/               cards.json, visuels s/*.webp, icônes, manifeste, notes.json (notes de version)
+public/               cards.json, visuels s/*.webp, icônes, manifeste, notes.json (notes de version), empreintes.bin (scanner)
 legacy/index.html     ancienne page d'avant React, gardée comme référence (plus en ligne)
 firestore.rules       règles de la base, à coller à la main dans la console Firebase
-tools/                check-tokens.sh (thème), capture-reference.ps1 (captures), maj-prix.mjs (prix Cardmarket)
+tools/                check-tokens.sh (thème), capture-reference.ps1 (captures), maj-prix.mjs (prix Cardmarket), maj-decks.mjs (decks), maj-empreintes.mjs (scanner)
 docs/                 RETOURS.md (critiques de Florian), decisions/, RECETTE-REACT.md, reference/ (captures)
 ```
 
@@ -135,6 +135,8 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 - [2026-12-16] Foils (0.2.0) : champ `f` dans `players/{uid}/coll/{carte}`, compris dans `q` (absent = 0). Liste de souhaits : `players/{uid}/wish/{carte}` `{ q, at }`, q = exemplaires possédés au moment du souhait ; la carte sort de la liste dès qu'un exemplaire est ajouté ensuite. Hors connexion : entrées `foils` et `wish` dans `rbdb-v1`. Aucune migration, `firestore.rules` inchangé.
 - [2026-12-16] Méta : aucun site ne permet un relevé automatique (ExBurst, riftbound.zone, Piltover Archive l'interdisent ; TCG Contender refuse les robots ; Riftools ne l'autorise pas explicitement). Donc méta mise à jour à la main, à la demande de Florian, à chaque version. Captures d'écran : même interdiction, pas de contournement.
 - [2026-12-16] Base de cartes : 16 cartes de Radiance avaient une couleur, un type ou des tags faux ou absents (corrigés d’après les fiches de riftwatch.gg). Indice d’erreur : les numéros d’une extension suivent l’ordre des couleurs (Fureur, Calme, Esprit, Corps, Chaos, Ordre). Decks officiels et méta : `donnees-decks/*.txt` puis `npm run decks`.
+- [2026-12-22] Scanner (0.4.0) : reconnaissance par l'image dans le téléphone, sans dépendance ni envoi de photo → `docs/decisions/0003-scanner.md`. Nouvelles cartes ou nouveaux visuels → `npm run empreintes`, sinon le scanner ne les connaît pas.
+- [2026-12-22] Champs de bataille : 60 visuels sont droits avec des bandes grises, 17 sont déjà couchés dans les planches ; tout traitement d'image doit gérer les deux.
 
 ## 9. Liens
 
