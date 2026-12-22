@@ -15,6 +15,7 @@ export const useUi = create(() => ({
 
   // Fenêtres
   fiche: null,        // identifiant de la carte affichée
+  nomFr: null,        // nom français à valider ou corriger : { id, scan }
   compte: false,
   scanner: false,
   notifs: false,      // 'liste' | 'notes' | false

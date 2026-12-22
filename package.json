@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "bash tools/check-tokens.sh",
+    "check": "bash tools/check-tokens.sh && node tools/verifier-noms.mjs",
     "prix": "node tools/maj-prix.mjs",
     "decks": "node tools/maj-decks.mjs",
     "empreintes": "node tools/maj-empreintes.mjs"

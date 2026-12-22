@@ -1,5 +1,5 @@
 // Règles et calculs des decks, repris de l'ancienne page.
-import { cle, nomAffiche, prix, COUTS, NBSP, LIBELLES, championDe } from './cartes.js';
+import { cle, nomDe, nomAffiche, prix, COUTS, NBSP, LIBELLES, championDe } from './cartes.js';
 
 export const somme = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
 /** Section d'une carte dans un deck : runes, champs de bataille ou deck principal. */
@@ -54,10 +54,10 @@ export function controles(d, parId) {
   const trop = Object.keys(parNom).filter(k => parNom[k] > 3);
   out.push([!trop.length, trop.length ? 'Plus de 3 exemplaires' + c_ + ' ' + trop.join(', ') : '3 exemplaires maximum par carte']);
   const hors = [...main.map(x => x[0]), ...Object.keys(d.runes || {}), d.champ].filter(i => i && parId[i] && ld.length && !parId[i].d.every(x => x === 'colorless' || ld.includes(x)));
-  out.push([!hors.length, hors.length ? 'Hors des couleurs de la légende' + c_ + ' ' + [...new Set(hors.map(i => parId[i].n))].join(', ') : 'Cartes dans les couleurs de la légende']);
+  out.push([!hors.length, hors.length ? 'Hors des couleurs de la légende' + c_ + ' ' + [...new Set(hors.map(i => nomDe(parId[i])))].join(', ') : 'Cartes dans les couleurs de la légende']);
   const sig = main.filter(([i]) => (parId[i].st || []).includes('signature'));
   const sigN = sig.reduce((a, x) => a + x[1], 0), sigKo = sig.filter(([i]) => !(parId[i].g || []).includes(tag));
-  out.push([sigN <= 3 && !sigKo.length, `Cartes Signature${c_} ${sigN} sur 3 maximum` + (sigKo.length ? ', mauvais champion' + c_ + ' ' + sigKo.map(x => parId[x[0]].n).join(', ') : '')]);
+  out.push([sigN <= 3 && !sigKo.length, `Cartes Signature${c_} ${sigN} sur 3 maximum` + (sigKo.length ? ', mauvais champion' + c_ + ' ' + sigKo.map(x => nomDe(parId[x[0]])).join(', ') : '')]);
   const rN = somme(d.runes);
   out.push([rN === 12, `Runes${c_} ${rN} sur 12`]);
   const bf = Object.keys(d.bf || {}).filter(i => parId[i]), bfN = somme(d.bf);
@@ -131,5 +131,5 @@ export function texteExport(d, parId) {
   return L.join('\n');
 }
 
-export const libelleLegende = c => `${(c.g || ['?'])[0]}, ${c.n} (${c.d.map(x => LIBELLES.D[x] || x).join(' et ')})`;
+export const libelleLegende = c => `${(c.g || ['?'])[0]}, ${nomDe(c)} (${c.d.map(x => LIBELLES.D[x] || x).join(' et ')})`;
 export const libelleChampion = c => `${nomAffiche(c)}, coût ${c.e} (${c.c})`;

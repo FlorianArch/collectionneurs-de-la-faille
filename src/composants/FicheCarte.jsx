@@ -1,12 +1,13 @@
 import { Fragment } from 'react';
 import { useStore, basculerSouhait } from '../donnees/store.js';
 import { useUi, majUi } from '../donnees/ui.js';
-import { LIBELLES, cle, nomAffiche, euros, lienCardmarket, couleurDomaine, DATE_PRIX, NBSP } from '../donnees/cartes.js';
+import { LIBELLES, cle, nomDe, nomAffiche, euros, lienCardmarket, couleurDomaine, DATE_PRIX, NBSP } from '../donnees/cartes.js';
 import { ajouterAuDeck } from '../donnees/actionsDecks.js';
 import { Fenetre } from './Fenetre.jsx';
 import { Visuel } from './Visuel.jsx';
 import { Quantite, QuantiteFoil } from './Quantite.jsx';
 import { Icone } from './Icone.jsx';
+import { Langues } from './Langues.jsx';
 
 /** Texte de règles : [mot-clé], symboles :rb_…: (puissance, épuiser, énergie, runes). */
 function TexteRegles({ texte }) {
@@ -43,7 +44,7 @@ function ChezLesPotes({ carte }) {
 export function FicheCarte() {
   const id = useUi(s => s.fiche);
   const c = useStore(s => s.parId[id]);
-  const cartes = useStore(s => s.cartes), membre = useStore(s => s.membre);
+  const cartes = useStore(s => s.cartes), langue = useStore(s => s.langue), membre = useStore(s => s.membre);
   const deckOuvert = useUi(s => s.deck);
   const possedees = useStore(s => s.coll[id] || 0), souhaitee = useStore(s => id in s.souhaits);
   if (!id || !c) return null;
@@ -60,7 +61,7 @@ export function FicheCarte() {
   const ajoutPossible = deckOuvert && c.t !== 'legend' && c.t !== 'token';
 
   return (
-    <Fenetre titre={c.n} onFermer={fermer} contenu="dl" pied={<>
+    <Fenetre titre={nomDe(c)} onFermer={fermer} contenu="dl" pied={<>
       <div className="cpt">
         <span className="lib">Possédées</span><Quantite id={c.i} />
         {possedees > 0 && <><span className="lib foil"><Icone n="spark" />Dont foil</span><QuantiteFoil id={c.i} /></>}
@@ -72,7 +73,14 @@ export function FicheCarte() {
     }>
       <Visuel key={c.i} carte={c} label={nomAffiche(c)} immediat />
       <div style={{ display: 'grid', gap: 'var(--e5)', alignContent: 'start' }}>
-        {c.s && <div><div className="sub">{c.s}</div></div>}
+        <div className="noms">
+          <div>
+            {c.s && <div className="sub">{c.sous}</div>}
+            <div className="en">{langue === 'fr' ? c.n + (c.s ? ', ' + c.s : '') : c.nf + (c.s ? ', ' + c.sf : '')}</div>
+          </div>
+          <Langues />
+          {langue === 'fr' && <button className="btn ter" onClick={() => majUi({ nomFr: { id: c.i } })}><Icone n="edit" />{c.valide ? 'Corriger le nom' : 'Valider le nom français'}</button>}
+        </div>
         <div className="tx"><TexteRegles texte={c.x} /></div>
         <div>
           <h3>Cardmarket <small style={{ font: '400 var(--t-legende) var(--f-texte)', color: 'var(--texte-3)' }}>{DATE_PRIX}</small></h3>

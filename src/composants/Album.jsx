@@ -1,6 +1,6 @@
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../donnees/store.js';
-import { LIBELLES, NBSP, compte } from '../donnees/cartes.js';
+import { LIBELLES, NBSP, compte, sansAccents } from '../donnees/cartes.js';
 import { Icone } from './Icone.jsx';
 
 /* L'état de chaque album (extension, filtre, recherche, page) survit aux changements d'onglet. */
@@ -35,7 +35,7 @@ export function Album({ id, qte, filtres, vides = {}, carte, total, extra = 0, n
   useEffect(() => { if (setInitial && setInitial !== st.set) maj({ set: setInitial }); }, [setInitial]);
 
   const f = filtres.some(x => x[0] === st.f) ? st.f : filtres[0][0];
-  const q = useDeferredValue(st.q.trim().toLowerCase());
+  const q = useDeferredValue(sansAccents(st.q));
   const test = filtres.find(x => x[0] === f)[2];
   const base = cartes.filter(c => c.set === st.set && !c.v);
   const possedees = base.filter(c => qte(c.i)).length;

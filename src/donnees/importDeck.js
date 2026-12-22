@@ -3,7 +3,7 @@
 // Formats reconnus, une carte par ligne : « 3 Nom (OGN-001/298) », « 3 OGN-001 », « 3x Nom », « Nom x3 », « Nom ».
 // Les titres (Legend:, Champion:, Main deck:, Runes:, Battlefields:, Sideboard: et leurs équivalents français)
 // rangent les cartes ; sans titre, le type de la carte décide.
-import { cle } from './cartes.js';
+import { cle, sansAccents } from './cartes.js';
 
 const TITRES = [
   [/^(legend|légende|legende)\b/i, 'leg'],
@@ -14,11 +14,10 @@ const TITRES = [
   [/^(sideboard|side|réserve|reserve)\b/i, 'side'],
 ];
 const CODE = /\b([a-z]{2,4})-?(\d{1,3}[a-z*]*|sp\d+)(?:\/\d+)?\b/i;
-const sansAccents = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
 
 /** Index de recherche : par code (« ogn-001 », « ogn-001/298 ») et par nom (complet ou seul). */
 export function indexCartes(cartes) {
-  const parCode = new Map(), parNom = new Map();
+  const parCode = new Map(), parNom = new Map(), nomsFr = [];
   const ajouterNom = (k, c) => {
     const autre = parNom.get(k);
     // on préfère la version de base (ni variante, ni jeton) pour un nom donné
@@ -29,7 +28,11 @@ export function indexCartes(cartes) {
     parCode.set(c.c.toLowerCase().split('/')[0], c);
     ajouterNom(sansAccents(cle(c)), c);
     ajouterNom(sansAccents(c.n), c);
+    if (c.nf) nomsFr.push([c.sf ? c.nf + ' – ' + c.sf : c.nf, c], [c.nf, c]);
   }
+  // noms français ensuite : ils ne remplacent jamais un nom anglais
+  const anglais = new Set(parNom.keys());
+  for (const [nom, c] of nomsFr) if (!anglais.has(sansAccents(nom))) ajouterNom(sansAccents(nom), c);
   return { parCode, parNom };
 }
 
@@ -70,7 +73,8 @@ export function lireListe(texte, cartes, tagChampion) {
   const lignes = texte.split(/\r?\n/).map(l => l.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
 
   for (let l of lignes) {
-    const titre = TITRES.find(([re]) => re.test(l));
+    // « Main de Noxus » ou « Champ de mines » sont des cartes, pas des titres
+    const titre = !index.parNom.has(sansAccents(l)) && TITRES.find(([re]) => re.test(l));
     if (titre) {
       rubrique = titre[1];
       l = l.replace(titre[0], '').replace(/^[^:]*:\s*/, '').replace(/^\(\d+\)\s*/, '').trim();

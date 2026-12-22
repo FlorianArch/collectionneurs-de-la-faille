@@ -2,6 +2,7 @@
 import { lire, enregistrerDeck, supprimerDeck } from './store.js';
 import { ui, majUi, toast, allerA } from './ui.js';
 import { section, tagLegende, deckVide, nouvelId } from './decks.js';
+import { nomDe } from './cartes.js';
 import { lireListe } from './importDeck.js';
 
 export const deckOuvert = () => { const id = ui().deck; return id ? lire().decks[id] || null : null; };
@@ -45,7 +46,7 @@ export function ajouterAuDeck(id) {
     if (s === 'main' && !x.champ && (c.st || []).includes('champion') && (c.g || []).includes(tagLegende(x, parId))) x.champ = id;
     else { x[s] = x[s] || {}; x[s][id] = (x[s][id] || 0) + 1; }
   });
-  toast(c.n + ' ajouté au deck', () => enregistrerDeck(deckId, avant));
+  toast(nomDe(c) + ' ajouté au deck', () => enregistrerDeck(deckId, avant));
 }
 
 /** + ou − sur une carte d'une section du deck ouvert. */

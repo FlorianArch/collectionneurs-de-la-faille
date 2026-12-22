@@ -40,6 +40,12 @@ function toile(l, h) {
   return x;
 }
 
+/** Ouvre la carte scannée ; en français, un nom que personne n'a encore validé passe d'abord par sa validation. */
+function ouvrir(id) {
+  const { langue, parId } = lire();
+  majUi(langue === 'fr' && !parId[id].valide ? { nomFr: { id, scan: true } } : { fiche: id });
+}
+
 /** Scanner : la caméra lit la carte placée dans le cadre et ouvre sa fiche. */
 export default function Scanner() {
   const video = useRef(null), cadre = useRef(null);
@@ -47,15 +53,15 @@ export default function Scanner() {
   const [pret, setPret] = useState(false);
   const [vue, setVue] = useState(null);       // carte la plus probable (identifiant)
   const [choix, setChoix] = useState(null);   // versions presque identiques à départager
-  const parId = useStore(s => s.parId), fiche = useUi(s => s.fiche);
+  const parId = useStore(s => s.parId), ouverte = useUi(s => s.fiche || s.nomFr?.id);
   const pause = useRef(false);
-  pause.current = !!fiche || !!choix;
+  pause.current = !!ouverte || !!choix;
 
   const avant = useRef(null);
   useEffect(() => {
-    if (avant.current && !fiche) { setChoix(null); setVue(null); } // fiche refermée : on passe à la carte suivante
-    avant.current = fiche;
-  }, [fiche]);
+    if (avant.current && !ouverte) { setChoix(null); setVue(null); } // fiche refermée : on passe à la carte suivante
+    avant.current = ouverte;
+  }, [ouverte]);
 
   useEffect(() => {
     let fini = false, flux = null, minuteur = 0, base = false;
@@ -92,7 +98,7 @@ export default function Scanner() {
       derniere = nom;
       const proches = versions.filter(id => p[id]);
       if (proches.length > 1) setChoix(proches);
-      else majUi({ fiche: un.id });
+      else ouvrir(un.id);
     }
     travail.onmessage = ({ data }) => {
       if (fini) return;
@@ -149,7 +155,7 @@ export default function Scanner() {
           <div className="scan-tete"><b>Quelle version{NBSP}?</b><button className="btn ter" onClick={() => setChoix(null)}>Reprendre</button></div>
           <div className="scan-liste">
             {choix.map(id => (
-              <button key={id} onClick={() => majUi({ fiche: id })}>
+              <button key={id} onClick={() => ouvrir(id)}>
                 <Visuel carte={parId[id]} as="i" immediat /><span>{parId[id].c}</span>
               </button>
             ))}

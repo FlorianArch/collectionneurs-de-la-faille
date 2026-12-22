@@ -1,5 +1,5 @@
 // Base des cartes (public/cards.json) et outils qui en dépendent, repris de l'ancienne page.
-// L'appli est en français seulement : la bascule de langue de l'ancienne page était désactivée.
+// L'interface est en français ; seuls les noms de cartes existent dans les deux langues (noms.js).
 
 export const LIBELLES = {
   D: { fury: 'Fureur', calm: 'Calme', mind: 'Esprit', body: 'Corps', chaos: 'Chaos', order: 'Ordre', colorless: 'Sans couleur' },
@@ -22,9 +22,14 @@ export const euros = v => v == null ? '' : v.toLocaleString('fr-FR', { minimumFr
 /** « aucune carte », « 1 carte », « 3 cartes ». */
 export const compte = (n, singulier, pluriel) => n === 0 ? 'aucune ' + singulier : n + ' ' + (n > 1 ? pluriel : singulier);
 
-/** Nom complet de la carte (nom + sous-titre), sert aussi de clé entre variantes. */
+/** Texte sans accents ni majuscules, apostrophes unifiées : pour chercher et comparer. */
+export const sansAccents = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+
+/** Nom anglais complet de la carte (nom + sous-titre), sert aussi de clé entre variantes. */
 export const cle = c => c.n + (c.s ? ' – ' + c.s : '');
-export const nomAffiche = c => c.n + (c.s ? ', ' + c.s : '');
+/** Nom dans la langue choisie, seul puis avec le sous-titre. */
+export const nomDe = c => c.nom || c.n;
+export const nomAffiche = c => nomDe(c) + (c.s ? ', ' + (c.sous || c.s) : '');
 export const prix = c => c.px ? (c.px.trend ?? c.px.avg30 ?? c.px.trendFoil ?? null) : null;
 /** Prix d'un exemplaire foil : tendance foil, sinon le prix normal. */
 export const prixFoil = c => c.px?.trendFoil ?? prix(c);
@@ -65,6 +70,12 @@ export function champions(cartes) {
   return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 }
 
+/** Texte de recherche de la carte : noms dans les deux langues, règles, étiquettes, numéro. */
+export function preparerRecherche(c) {
+  c._s = sansAccents([c.n, c.s, c.nf, c.sf, c.x, ...(c.g || []), c.c].filter(Boolean).join(' '));
+  return c;
+}
+
 /**
  * Charge public/cards.json en signalant la progression (en Ko), puis prépare chaque carte
  * comme l'ancienne page : unités sans type classées, index par identifiant, texte de recherche.
@@ -87,7 +98,7 @@ export async function chargerCartes(progression) {
   cartes.forEach(c => {
     if (c.t === 'other' && c.m != null) c.t = 'unit';
     parId[c.i] = c;
-    c._s = (c.n + ' ' + (c.s || '') + ' ' + (c.fn || '') + ' ' + (c.fs || '') + ' ' + c.x + ' ' + (c.g || []).join(' ') + ' ' + c.c).toLowerCase();
+    preparerRecherche(c);
   });
   return { cartes, parId };
 }

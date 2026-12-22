@@ -4,7 +4,7 @@
 //   players/{uid}/coll/{carte}    { q, f }   f = foils parmi les q (absent = 0, ajouté en 0.2.0)
 //   players/{uid}/wish/{carte}    { q, at }  liste de souhaits ; q = exemplaires possédés au moment du souhait
 //   players/{uid}/decks/{id}      deck
-//   players/{uid}/names/{carte}   { n, s }
+//   players/{uid}/names/{carte}   { n, s }  noms français validés (lus aussi chez les potes)
 //   members/{uid}                 { code, at }
 //   trades/{id}                   proposition d'échange (from, to, status…)
 import { FIREBASE_CONFIG } from './config.js';
@@ -121,7 +121,7 @@ function suivrePotes() {
       const id = d.id;
       if (id === moi) return;
       vus.add(id);
-      potes[id] = { coll: {}, foils: {}, decks: {}, ...potes[id], name: d.data().name || '?', icon: d.data().icon || '' };
+      potes[id] = { coll: {}, foils: {}, decks: {}, names: {}, ...potes[id], name: d.data().name || '?', icon: d.data().icon || '' };
       if (!abonnementsPotes[id]) {
         const base = n => S.collection(db, 'players', id, n);
         const maj = (champ, valeur) => {
@@ -136,6 +136,7 @@ function suivrePotes() {
             maj('foils', f);
           }, () => {}),
           S.onSnapshot(base('decks'), s => { const c = {}; s.docs.forEach(x => { c[x.id] = x.data(); }); maj('decks', c); }, () => {}),
+          S.onSnapshot(base('names'), s => { const c = {}; s.docs.forEach(x => { c[x.id] = x.data(); }); maj('names', c); }, () => {}),
         ];
       }
     });

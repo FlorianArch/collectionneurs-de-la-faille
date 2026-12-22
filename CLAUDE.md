@@ -30,7 +30,7 @@ Détail et justifications : `STACK_TECH.md` (section « Décisions »), `docs/de
 ```bash
 npm install          # installer les dépendances (Node est nécessaire)
 npm run dev          # lancer en développement (http://localhost:5173)
-npm run check        # vérifier le thème (aucune couleur ni rayon en dur hors de theme.css)
+npm run check        # vérifier le thème (aucune couleur ni rayon en dur hors de theme.css) et les noms français manquants
 npm run build        # construire dans dist/ ; doit passer avant chaque push
 # Pas de tests automatisés : vérifier à la main (section 5) et sur la page #galerie.
 # Déploiement : push sur main -> GitHub Actions -> site en ligne.
@@ -47,14 +47,14 @@ index.html            point d'entrée (charge src/main.jsx)
 theme.css             seule source des couleurs, rayons et polices
 src/main.jsx          démarrage : cartes, puis Firebase
 src/App.jsx           coque : en-tête, onglets (#cartes, #collection, #decks, #echanges, #galerie), fenêtres
-src/donnees/          logique : cartes, store (état central), firebase, local (sauvegarde), decks, echanges, filtres, notifications, ui, config (version)
+src/donnees/          logique : cartes, noms (français/anglais), store (état central), firebase, local (sauvegarde), decks, echanges, filtres, notifications, ui, config (version)
 src/composants/       briques réutilisables : en-tête, album, fiche de carte, fenêtres, toast, icônes Fluent…
 src/ecrans/           un fichier par onglet : Cartes, Collection, Decks, Echanges, Galerie
 src/styles/app.css    styles de l'appli
-public/               cards.json, visuels s/*.webp, icônes, manifeste, notes.json (notes de version), empreintes.bin (scanner)
+public/               cards.json, visuels s/*.webp, icônes, manifeste, notes.json (notes de version), empreintes.bin (scanner), noms-fr.json (traductions des noms)
 legacy/index.html     ancienne page d'avant React, gardée comme référence (plus en ligne)
 firestore.rules       règles de la base, à coller à la main dans la console Firebase
-tools/                check-tokens.sh (thème), capture-reference.ps1 (captures), maj-prix.mjs (prix Cardmarket), maj-decks.mjs (decks), maj-empreintes.mjs (scanner)
+tools/                check-tokens.sh (thème), capture-reference.ps1 (captures), maj-prix.mjs (prix Cardmarket), maj-decks.mjs (decks), maj-empreintes.mjs (scanner), verifier-noms.mjs (traductions)
 docs/                 RETOURS.md (critiques de Florian), decisions/, RECETTE-REACT.md, reference/ (captures)
 ```
 
@@ -107,7 +107,7 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 
 - Ne jamais écrire de **secrets** dans le code ni dans Git (`.env` ignoré par Git). La configuration web Firebase de `src/donnees/config.js` n'est pas un secret ; le code du groupe vit seulement dans Firestore (`secret/group`), jamais dans le dépôt.
 - Ne jamais supprimer de données, de fichiers ou de décisions sans confirmation.
-- Ne pas changer les **chemins et champs Firestore** ni les **clés `localStorage`** (`rbdb-v1`, `rb-cols`, `rb-inv`, `rb-ddv`, `rb-seenv`…) sans plan de migration validé : les collections existantes doivent être relues sans perte.
+- Ne pas changer les **chemins et champs Firestore** ni les **clés `localStorage`** (`rbdb-v1`, `rb-cols`, `rb-inv`, `rb-ddv`, `rb-seenv`, `rb-lang`…) sans plan de migration validé : les collections existantes doivent être relues sans perte.
 - Si `firestore.rules` change, **prévenir Florian** : les règles ne se déploient pas toutes seules, il doit les recoller dans la console Firebase.
 - Rester **entièrement gratuit** (offre Firebase Spark, aucun service payant).
 
@@ -137,6 +137,7 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 - [2026-12-16] Base de cartes : 16 cartes de Radiance avaient une couleur, un type ou des tags faux ou absents (corrigés d’après les fiches de riftwatch.gg). Indice d’erreur : les numéros d’une extension suivent l’ordre des couleurs (Fureur, Calme, Esprit, Corps, Chaos, Ordre). Decks officiels et méta : `donnees-decks/*.txt` puis `npm run decks`.
 - [2026-12-22] Scanner (0.4.0) : reconnaissance par l'image dans le téléphone, sans dépendance ni envoi de photo → `docs/decisions/0003-scanner.md`. Nouvelles cartes ou nouveaux visuels → `npm run empreintes`, sinon le scanner ne les connaît pas.
 - [2026-12-22] Champs de bataille : 60 visuels sont droits avec des bandes grises, 17 sont déjà couchés dans les planches ; tout traitement d'image doit gérer les deux.
+- [2026-12-22] Noms français (0.5.0) : la galerie officielle de Riot garde les noms anglais, donc traductions provisoires dans `public/noms-fr.json`, remplacées par les noms validés au scan ou dans la fiche (`players/{uid}/names/{carte}` `{ n, s }`, champ d'origine, règles inchangées). Priorité : mon nom, puis le plus fréquent chez les potes, puis la traduction. **`c.n` / `c.s` restent en anglais** (clés, decks, Cardmarket) : afficher avec `nomDe` / `nomAffiche`. Nouvelles cartes → compléter `noms-fr.json`.
 
 ## 9. Liens
 

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../donnees/store.js';
 import { useUi, majUi, toast } from '../donnees/ui.js';
-import { NBSP, nomAffiche, euros, lienCardmarket, cle, championDe, cleChampion, illustration } from '../donnees/cartes.js';
+import { NBSP, nomDe, nomAffiche, euros, lienCardmarket, cle, championDe, cleChampion, illustration } from '../donnees/cartes.js';
 import {
   somme, nbPrincipal, tagLegende, legendes, championsPossibles, controles, courbe, manquantes, texteExport,
   besoinDe, possedesParNom, libelleLegende, libelleChampion, chancesParCout, tirerMain, TAILLE_MAIN,
@@ -220,9 +220,9 @@ function CartesDuDeck({ d, lecture }) {
                 <Visuel carte={c} label={`${nomAffiche(c)}, ${qq}`} onClick={() => majUi({ fiche: i })} />
                 {estChamp ? <i className="chp">Champion</i> : manque > 0 && <i className="ms">manque {manque}</i>}
                 {lecture ? <b className="tag">{qq}</b> : <div className="dq">
-                  <button aria-label={'Retirer un ' + c.n} onClick={() => changerDansDeck(i, dSec, -1)}><Icone n="minus" /></button>
+                  <button aria-label={'Retirer un ' + nomDe(c)} onClick={() => changerDansDeck(i, dSec, -1)}><Icone n="minus" /></button>
                   <output>{qq}</output>
-                  <button aria-label={'Ajouter un ' + c.n} onClick={() => changerDansDeck(i, dSec, 1)}><Icone n="plus" /></button>
+                  <button aria-label={'Ajouter un ' + nomDe(c)} onClick={() => changerDansDeck(i, dSec, 1)}><Icone n="plus" /></button>
                 </div>}
               </div>
             </article>
@@ -297,7 +297,7 @@ function Achats({ d, exporter }) {
           return (
             <div className="row" key={id}>
               <span className="c">{manque}</span>
-              <button className="n" onClick={() => majUi({ fiche: id })}>{c.n}<small>{c.c}</small></button>
+              <button className="n" onClick={() => majUi({ fiche: id })}>{nomDe(c)}<small>{c.c}</small></button>
               {prix != null && <span className="pr">{euros(prix)}</span>}
               <a className="btn ter" href={lienCardmarket(c, true)} target="_blank" rel="noopener" aria-label="Cardmarket"><Icone n="ext" /></a>
             </div>

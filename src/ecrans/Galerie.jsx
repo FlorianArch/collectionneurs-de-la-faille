@@ -1,4 +1,5 @@
 import { Icone } from '../composants/Icone.jsx';
+import { Langues } from '../composants/Langues.jsx';
 
 const COULEURS = 'fond surface surface-2 trait trait-fort texte texte-2 texte-3 accent accent-fond ok alerte erreur info'.split(' ');
 
@@ -24,7 +25,7 @@ export function Galerie() {
           <h3>Boutons</h3>
           <div className="rowb">
             <button className="btn pri">Principal</button><button className="btn">Secondaire</button><button className="btn ter">Tertiaire</button>
-            <button className="btn dgr">Supprimer</button><button className="btn" disabled style={{ opacity: 0.5 }}>Désactivé</button>
+            <button className="btn dgr">Supprimer</button><button className="btn" disabled>Désactivé</button>
           </div>
         </div>
         <div style={{ maxWidth: 360 }}>
@@ -44,6 +45,10 @@ export function Galerie() {
             <span className="badge"><i className="dot" style={{ background: 'var(--erreur)' }} />Incomplet</span>
             <div className="qty has"><button><Icone n="minus" /></button><output>2</output><button><Icone n="plus" /></button></div>
           </div>
+        </div>
+        <div>
+          <h3>Langue des noms</h3>
+          <Langues />
         </div>
         <div>
           <h3>États</h3>

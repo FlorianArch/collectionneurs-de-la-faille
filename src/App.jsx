@@ -5,6 +5,7 @@ import { Entete } from './composants/Entete.jsx';
 import { BarreOnglets } from './composants/BarreOnglets.jsx';
 import { Toast } from './composants/Toast.jsx';
 import { FicheCarte } from './composants/FicheCarte.jsx';
+import { NomFrancais } from './composants/NomFrancais.jsx';
 import { Compte } from './composants/Compte.jsx';
 import { Notifications } from './composants/Notifications.jsx';
 import { FenetreEchange } from './composants/FenetreEchange.jsx';
@@ -32,7 +33,7 @@ function useVue() {
     // les styles dépendent de l'écran affiché (body[data-v=…])
     document.body.dataset.v = vue;
     // changer d'onglet ferme la fiche ; l'ajout au deck et l'ajout rapide ne valent que dans Cartes
-    const p = { fiche: null, scanner: false };
+    const p = { fiche: null, nomFr: null, scanner: false };
     if (vue !== 'cartes') { p.saisie = false; p.ajoutDeck = false; }
     majUi(p);
   }, [vue]);
@@ -59,6 +60,7 @@ export default function App() {
       <Toast />
       {scanner && <Suspense fallback={null}><Scanner /></Suspense>}
       <FicheCarte />
+      <NomFrancais />
       <FenetreEchange />
       <Compte />
       <Notifications />

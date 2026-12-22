@@ -1,5 +1,16 @@
 [
  {
+  "v": "0.5.0",
+  "tag": "bêta",
+  "date": "2026-12-22",
+  "items": [
+   "Noms des cartes en français ou en anglais : choisis avec les drapeaux, dans Cartes ou dans la fiche d’une carte.",
+   "Les noms français sont des traductions provisoires : ils peuvent différer de ta carte.",
+   "Scanner : la première fois qu’une carte est scannée, vérifie son nom français, corrige-le si besoin et valide. Tes potes en profitent si tu partages ta collection.",
+   "La recherche et l’import de decks comprennent les deux langues, avec ou sans accents."
+  ]
+ },
+ {
   "v": "0.4.0",
   "tag": "bêta",
   "date": "2026-12-22",

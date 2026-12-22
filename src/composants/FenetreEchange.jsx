@@ -4,7 +4,7 @@ import { useUi, majUi } from '../donnees/ui.js';
 import { estAMoi, faitParMoi, faitParLui, aValider } from '../donnees/notifications.js';
 import { envoyer, accepter, refuser, annuler, valider, contreProposer } from '../donnees/echanges.js';
 import { somme } from '../donnees/decks.js';
-import { nomAffiche, prix, euros, compte } from '../donnees/cartes.js';
+import { nomDe, nomAffiche, prix, euros, compte } from '../donnees/cartes.js';
 import { Fenetre } from './Fenetre.jsx';
 import { Visuel } from './Visuel.jsx';
 import { Icone } from './Icone.jsx';
@@ -47,7 +47,7 @@ export function FenetreEchange() {
     countered: ['', moi ? `${autre} a répondu par une contre-proposition` : 'Tu as répondu par une contre-proposition'],
     draft: ['', 'Vérifie avant d’envoyer'],
   }[t.status];
-  const manque = !moi && t.status === 'pending' ? Object.entries(donne).filter(([i, q]) => (coll[i] || 0) < q).map(([i]) => parId[i]?.n) : [];
+  const manque = !moi && t.status === 'pending' ? Object.entries(donne).filter(([i, q]) => (coll[i] || 0) < q).map(([i]) => parId[i] && nomDe(parId[i])) : [];
   const agir = f => async () => { setOccupe(true); await f(t); setOccupe(false); };
 
   let actions;

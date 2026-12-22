@@ -1,5 +1,6 @@
 import { useStore, lire, fixerQuantite, fixerFoils } from '../donnees/store.js';
 import { toast } from '../donnees/ui.js';
+import { nomDe } from '../donnees/cartes.js';
 import { Icone } from './Icone.jsx';
 
 /** Ajoute ou retire des exemplaires d'une carte, avec « Annuler » dans le message. */
@@ -9,7 +10,7 @@ export function changerQuantite(id, pas) {
   const avant = coll[id] || 0;
   fixerQuantite(id, avant + pas);
   const apres = lire().coll[id] || 0;
-  if (apres !== avant) toast(`${parId[id].n} : ${apres}`, () => fixerQuantite(id, avant));
+  if (apres !== avant) toast(`${nomDe(parId[id])} : ${apres}`, () => fixerQuantite(id, avant));
 }
 
 /** Contrôle − foils + : combien des exemplaires possédés sont foil. */

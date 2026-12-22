@@ -1,5 +1,5 @@
 // Filtres et tri de l'onglet Cartes, repris de l'ancienne page.
-import { PROVING_GROUNDS, nomAffiche, prix } from './cartes.js';
+import { PROVING_GROUNDS, nomAffiche, prix, sansAccents } from './cartes.js';
 import { domainesLegende } from './decks.js';
 
 /** Nombre de filtres actifs dans le panneau (pastille du bouton Filtres). */
@@ -12,7 +12,7 @@ const dansExtension = (c, f) => f.s.includes(c.set) || (f.s.includes('OGS') && P
  * deckAjout = deck ouvert quand on ajoute des cartes (seulement ses couleurs, pas de légendes ni jetons).
  */
 export function filtrer(cartes, f, ctx) {
-  const q = f.q.trim().toLowerCase();
+  const q = sansAccents(f.q);
   const ld = ctx.deckAjout ? domainesLegende(ctx.deckAjout, ctx.parId) : null;
   return cartes.filter(c => {
     if (c.v && !f.var) return false;

@@ -1,7 +1,8 @@
 // État central de l'appli. Firebase et la sauvegarde locale y écrivent ; les écrans le lisent
 // et se mettent à jour seuls (plus de renderX() à appeler à la main).
 import { create } from 'zustand';
-import { ecrireSauvegarde } from './local.js';
+import { ecrireSauvegarde, lireTexte } from './local.js';
+import { cle } from './cartes.js';
 
 export const useStore = create(() => ({
   // chargement : load, conn, sync, local, out, cut, fail, nocards (textes dans STATUTS)
@@ -16,7 +17,7 @@ export const useStore = create(() => ({
   foils: {},     // carte -> nombre d'exemplaires foil (compris dans coll)
   souhaits: {},  // carte -> exemplaires possédés au moment du souhait
   decks: {},
-  names: {},
+  names: {},     // noms français validés : carte -> { n, s }
 
   // compte et groupe
   firebaseDispo: false,
@@ -32,6 +33,7 @@ export const useStore = create(() => ({
   notes: [],
   decksPublics: null, // public/decks.json : { officiels: [...], meta: {...} }, chargé à la première visite de Decks
   versionDD: '',
+  langue: lireTexte('rb-lang') === 'en' ? 'en' : 'fr', // langue des noms de cartes
 }));
 
 export const STATUTS = {
@@ -155,9 +157,10 @@ export function supprimerDeck(id) {
   else sauverLocal();
 }
 
-/** Nom français saisi pour une carte ({ n, s }) ; vide pour l'effacer. */
+/** Nom français validé pour une carte ({ n, s }), valable pour toutes ses versions ; vide pour l'effacer. */
 export function enregistrerNom(id, v) {
-  const names = { ...lire().names };
+  const { parId } = lire(), names = { ...lire().names };
+  id = Object.keys(names).find(i => parId[i] && cle(parId[i]) === cle(parId[id])) ?? id; // déjà nommée sous une autre version
   if (v.n || v.s) names[id] = v; else delete names[id];
   ecrire({ names });
   if (depot) ecrireFirebase('n' + id, () => v.n || v.s ? depot.set('names', id, v) : depot.del('names', id));

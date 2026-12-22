@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../donnees/store.js';
 import { useUi, majUi, majFiltres, basculerFiltre, effacerFiltres, basculerColonnes, masquerInvite } from '../donnees/ui.js';
-import { LIBELLES, DOMAINES, COUTS, PROVING_GROUNDS, couleurDomaine, nomAffiche, prix, euros, compte, NBSP } from '../donnees/cartes.js';
+import { LIBELLES, DOMAINES, COUTS, PROVING_GROUNDS, couleurDomaine, nomDe, nomAffiche, prix, euros, compte, NBSP } from '../donnees/cartes.js';
 import { filtrer, trier, nbFiltresActifs } from '../donnees/filtres.js';
 import { qteDansDeck, nbPrincipal } from '../donnees/decks.js';
 import { ajouterAuDeck, finAjout } from '../donnees/actionsDecks.js';
@@ -9,6 +9,7 @@ import { changerQuantite } from '../composants/Quantite.jsx';
 import { connexion } from '../composants/Compte.jsx';
 import { Visuel } from '../composants/Visuel.jsx';
 import { Icone } from '../composants/Icone.jsx';
+import { Langues } from '../composants/Langues.jsx';
 
 const PAR_LOT = 48;
 
@@ -37,6 +38,7 @@ export function BarreCartes() {
           <button key={k} className="dm" aria-pressed={f.d.includes(k)} aria-label={LIBELLES.D[k]} title={LIBELLES.D[k]}
             style={{ background: couleurDomaine(k) }} onClick={() => basculerFiltre('d', k)} />
         ))}
+        <Langues />
       </div>
     </div>
   );
@@ -110,11 +112,11 @@ function Tuile({ c, deck, saisie, nommee, ogs }) {
         <Visuel carte={c} onClick={action} label={nomAffiche(c) + (q ? `, ${q} possédée${q > 1 ? 's' : ''}` : '')} />
         {badge > 0 && <b className="tag">{badge}</b>}
         {deck && !q && c.t !== 'rune' && <i className="buy">à acheter</i>}
-        {saisie && !deck && q > 0 && <button className="mn" aria-label={'Retirer un ' + c.n} onClick={() => changerQuantite(c.i, -1)}><Icone n="minus" /></button>}
-        {(deck || saisie) && <button className="inf" aria-label={'Fiche de ' + c.n} onClick={ouvrir}><Icone n="info" /></button>}
+        {saisie && !deck && q > 0 && <button className="mn" aria-label={'Retirer un ' + nomDe(c)} onClick={() => changerQuantite(c.i, -1)}><Icone n="minus" /></button>}
+        {(deck || saisie) && <button className="inf" aria-label={'Fiche de ' + nomDe(c)} onClick={ouvrir}><Icone n="info" /></button>}
         {ogs && PROVING_GROUNDS.has(c.i) && <i className="ori">Origins</i>}
       </div>
-      {nommee && <span className="nmx"><b>{c.n}</b>{p != null ? euros(p) : 'Pas de prix'}</span>}
+      {nommee && <span className="nmx"><b>{nomDe(c)}</b>{p != null ? euros(p) : 'Pas de prix'}</span>}
     </article>
   );
 }

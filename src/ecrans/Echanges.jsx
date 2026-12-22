@@ -4,7 +4,7 @@ import { useUi, majUi, ui } from '../donnees/ui.js';
 import { modifierMoi } from '../donnees/firebase.js';
 import { estAMoi, aValider, faitParMoi, faitParLui } from '../donnees/notifications.js';
 import { somme, possedesParNom } from '../donnees/decks.js';
-import { cle, nomAffiche, LIBELLES, NBSP } from '../donnees/cartes.js';
+import { cle, nomDe, nomAffiche, LIBELLES, NBSP } from '../donnees/cartes.js';
 import { connexion } from '../composants/Compte.jsx';
 import { Album, extensionDe } from '../composants/Album.jsx';
 import { Avatar } from '../composants/Avatar.jsx';
@@ -159,7 +159,7 @@ function Echanger({ id, pote }) {
                 <Visuel carte={c} label={`${nomAffiche(c)} : en choisir un (${k} sur ${n})`} onClick={() => choisir(c.i, 1)} />
                 <b className="tag">{k ? k + '/' + n : n}</b>
                 {k > 0 && <button className="mn" aria-label="En retirer un" onClick={() => choisir(c.i, -1)}><Icone n="minus" /></button>}
-                <button className="inf" aria-label={'Fiche de ' + c.n} onClick={() => majUi({ fiche: c.i })}><Icone n="info" /></button>
+                <button className="inf" aria-label={'Fiche de ' + nomDe(c)} onClick={() => majUi({ fiche: c.i })}><Icone n="info" /></button>
               </div>
             </article>
           );
