@@ -1,5 +1,5 @@
 // Base des cartes (public/cards.json) et outils qui en dépendent, repris de l'ancienne page.
-// L'interface est en français ; seuls les noms de cartes existent dans les deux langues (noms.js).
+// L'interface est en français ; seuls les noms et les effets des cartes existent dans les deux langues (noms.js).
 
 export const LIBELLES = {
   D: { fury: 'Fureur', calm: 'Calme', mind: 'Esprit', body: 'Corps', chaos: 'Chaos', order: 'Ordre', colorless: 'Sans couleur' },
@@ -10,7 +10,7 @@ export const LIBELLES = {
 };
 export const DOMAINES = ['fury', 'calm', 'mind', 'body', 'chaos', 'order'];
 export const COUTS = ['0', '1', '2', '3', '4', '5', '6', '7+'];
-export const DATE_PRIX = '21/12/2026';
+export const DATE_PRIX = '22/12/2026';
 export const NBSP = ' ';
 
 /** Couleur CSS d'un domaine (jetons de theme.css). */
@@ -27,6 +27,12 @@ export const sansAccents = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '
 
 /** Nom anglais complet de la carte (nom + sous-titre), sert aussi de clé entre variantes. */
 export const cle = c => c.n + (c.s ? ' – ' + c.s : '');
+/** Clé courte d'un effet anglais, pour retrouver sa traduction : si Riot change le texte, la clé change et l'anglais s'affiche. */
+export function cleTexte(x) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < x.length; i++) h = Math.imul(h ^ x.charCodeAt(i), 0x01000193) >>> 0;
+  return h.toString(36) + x.length.toString(36);
+}
 /** Nom dans la langue choisie, seul puis avec le sous-titre. */
 export const nomDe = c => c.nom || c.n;
 export const nomAffiche = c => nomDe(c) + (c.s ? ', ' + (c.sous || c.s) : '');
@@ -34,10 +40,11 @@ export const prix = c => c.px ? (c.px.trend ?? c.px.avg30 ?? c.px.trendFoil ?? n
 /** Prix d'un exemplaire foil : tendance foil, sinon le prix normal. */
 export const prixFoil = c => c.px?.trendFoil ?? prix(c);
 
-/** Lien Cardmarket de la carte ; enFrancais ajoute le filtre de langue. */
+/** Lien Cardmarket de la carte ; enFrancais ajoute le filtre de langue.
+ *  Les adresses en « -V2- » peuvent changer quand Cardmarket ajoute une version : on passe alors par le numéro de produit. */
 export function lienCardmarket(c, enFrancais) {
   const base = 'https://www.cardmarket.com/fr/Riftbound/';
-  const u = c.cp ? base + c.cp.split('/').map(encodeURIComponent).join('/')
+  const u = c.cp && !(c.cm && /-V\d+-/.test(c.cp)) ? base + c.cp.split('/').map(encodeURIComponent).join('/')
     : c.cm ? base + 'Products?idProduct=' + c.cm
       : base + 'Products/Search?searchString=' + encodeURIComponent(c.n);
   return enFrancais ? u + (u.includes('?') ? '&' : '?') + 'language=2' : u;
@@ -53,16 +60,18 @@ export const PROVING_GROUNDS = new Set(['005', '007', '013', '042', '046', '048'
 /* Étiquettes qui ne sont pas des champions (régions, peuples). */
 export const PAS_CHAMPION = new Set(['Yordle', 'Dog', 'Shurima', 'Noxus', 'Demacia', 'Ionia', 'Piltover', 'Zaun', 'Bilgewater', 'Freljord', 'Targon', 'Ixtal', 'Void', 'Shadow Isles', 'Bandle City']);
 /* Noms Data Dragon (Riot) qui diffèrent du nom du champion. */
-const DATA_DRAGON = { 'Jarvan IV': 'JarvanIV', "K'Sante": 'KSante', "Kai'Sa": 'Kaisa', "Kha'Zix": 'Khazix', LeBlanc: 'Leblanc', 'Lee Sin': 'LeeSin', 'Master Yi': 'MasterYi', 'Miss Fortune': 'MissFortune', "Rek'Sai": 'RekSai', 'Renata Glasc': 'Renata' };
+const DATA_DRAGON = { 'Jarvan IV': 'JarvanIV', "K'Sante": 'KSante', "Kai'Sa": 'Kaisa', "Kha'Zix": 'Khazix', LeBlanc: 'Leblanc', 'Lee Sin': 'LeeSin', 'Master Yi': 'MasterYi', 'Miss Fortune': 'MissFortune', "Rek'Sai": 'RekSai', 'Renata Glasc': 'Renata', "Vel'Koz": 'Velkoz' };
 export const cleChampion = ch => DATA_DRAGON[ch] || ch.replace(/[^A-Za-z]/g, '');
 /** Tag de champion d'une légende (ex. Kennen pour « Yordle, Kennen »). */
 export const championDe = legende => legende && legende.g ? (legende.g.find(g => !PAS_CHAMPION.has(g)) || null) : null;
 export const portrait = (version, k) => `https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${k}.png`;
 export const illustration = k => `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${k}_0.jpg`;
 
-/** Champions des légendes, pour le choix de l'icône du compte : [[nom, clé Data Dragon], …] triés. */
+/* Champions sans légende, proposés aussi comme icône. */
+const CHAMPIONS_EN_PLUS = ["Vel'Koz"];
+/** Champions des légendes et ajouts, pour le choix de l'icône du compte : [[nom, clé Data Dragon], …] triés. */
 export function champions(cartes) {
-  const m = new Map();
+  const m = new Map(CHAMPIONS_EN_PLUS.map(ch => [ch, cleChampion(ch)]));
   cartes.filter(c => c.t === 'legend' && !c.v).forEach(c => {
     const ch = championDe(c);
     if (ch && !m.has(ch)) m.set(ch, cleChampion(ch));
@@ -70,9 +79,9 @@ export function champions(cartes) {
   return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 }
 
-/** Texte de recherche de la carte : noms dans les deux langues, règles, étiquettes, numéro. */
+/** Texte de recherche de la carte : noms et effets dans les deux langues, étiquettes, numéro. */
 export function preparerRecherche(c) {
-  c._s = sansAccents([c.n, c.s, c.nf, c.sf, c.x, ...(c.g || []), c.c].filter(Boolean).join(' '));
+  c._s = sansAccents([c.n, c.s, c.nf, c.sf, c.x, c.xf, ...(c.g || []), c.c].filter(Boolean).join(' '));
   return c;
 }
 

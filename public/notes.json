@@ -1,5 +1,18 @@
 [
  {
+  "v": "0.6.0",
+  "tag": "bêta",
+  "date": "2026-12-22",
+  "items": [
+   "Effets des cartes en français : les drapeaux changent maintenant le nom et l’effet.",
+   "Ce sont nos traductions, avec le vocabulaire officiel : en cas de doute, la carte fait foi.",
+   "Une centaine de noms français corrigés d’après les documents officiels de Riot.",
+   "La recherche comprend aussi les effets en français.",
+   "Nouvelle icône de compte : Vel’Koz.",
+   "Cardmarket : près de 200 cartes ouvraient une version promo ou d’une autre extension. Leurs liens et leurs prix sont corrigés, la cote de ta collection peut donc changer."
+  ]
+ },
+ {
   "v": "0.5.0",
   "tag": "bêta",
   "date": "2026-12-22",

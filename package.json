@@ -7,8 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "bash tools/check-tokens.sh && node tools/verifier-noms.mjs",
+    "check": "bash tools/check-tokens.sh && node tools/verifier-noms.mjs && node tools/textes-fr.mjs --verifier",
     "prix": "node tools/maj-prix.mjs",
+    "liens": "node tools/lier-cardmarket.mjs",
+    "textes": "node tools/textes-fr.mjs",
     "decks": "node tools/maj-decks.mjs",
     "empreintes": "node tools/maj-empreintes.mjs"
   },

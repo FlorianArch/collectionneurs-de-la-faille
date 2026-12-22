@@ -51,10 +51,10 @@ src/donnees/          logique : cartes, noms (français/anglais), store (état c
 src/composants/       briques réutilisables : en-tête, album, fiche de carte, fenêtres, toast, icônes Fluent…
 src/ecrans/           un fichier par onglet : Cartes, Collection, Decks, Echanges, Galerie
 src/styles/app.css    styles de l'appli
-public/               cards.json, visuels s/*.webp, icônes, manifeste, notes.json (notes de version), empreintes.bin (scanner), noms-fr.json (traductions des noms)
+public/               cards.json, visuels s/*.webp, icônes, manifeste, notes.json (notes de version), empreintes.bin (scanner), noms-fr.json (traductions des noms), textes-fr.json (effets, généré)
 legacy/index.html     ancienne page d'avant React, gardée comme référence (plus en ligne)
 firestore.rules       règles de la base, à coller à la main dans la console Firebase
-tools/                check-tokens.sh (thème), capture-reference.ps1 (captures), maj-prix.mjs (prix Cardmarket), maj-decks.mjs (decks), maj-empreintes.mjs (scanner), verifier-noms.mjs (traductions)
+tools/                check-tokens.sh (thème), capture-reference.ps1 (captures), maj-prix.mjs (prix Cardmarket), maj-decks.mjs (decks), maj-empreintes.mjs (scanner), verifier-noms.mjs (traductions), textes-fr.mjs (effets : `npm run textes`), lier-cardmarket.mjs (liens : `npm run liens`)
 docs/                 RETOURS.md (critiques de Florian), decisions/, RECETTE-REACT.md, reference/ (captures)
 ```
 
@@ -138,6 +138,8 @@ Si la version change : mettre à jour `APP_VERSION` dans `src/donnees/config.js`
 - [2026-12-22] Scanner (0.4.0) : reconnaissance par l'image dans le téléphone, sans dépendance ni envoi de photo → `docs/decisions/0003-scanner.md`. Nouvelles cartes ou nouveaux visuels → `npm run empreintes`, sinon le scanner ne les connaît pas.
 - [2026-12-22] Champs de bataille : 60 visuels sont droits avec des bandes grises, 17 sont déjà couchés dans les planches ; tout traitement d'image doit gérer les deux.
 - [2026-12-22] Noms français (0.5.0) : la galerie officielle de Riot garde les noms anglais, donc traductions provisoires dans `public/noms-fr.json`, remplacées par les noms validés au scan ou dans la fiche (`players/{uid}/names/{carte}` `{ n, s }`, champ d'origine, règles inchangées). Priorité : mon nom, puis le plus fréquent chez les potes, puis la traduction. **`c.n` / `c.s` restent en anglais** (clés, decks, Cardmarket) : afficher avec `nomDe` / `nomAffiche`. Nouvelles cartes → compléter `noms-fr.json`.
+- [2026-12-22] Effets français (0.6.0) : Riot ne publie pas les effets en français, donc nos traductions avec le vocabulaire des règles officielles françaises. Source `tools/textes-fr.source.json` (une traduction par phrase anglaise, `{M}` puissance, `{E}` épuiser, `{A}` rune au choix) → `npm run textes` génère `public/textes-fr.json`. **`c.x` reste en anglais**, `c.xf` = français, afficher `c.effet`. Texte anglais modifié = clé différente = anglais affiché ; `npm run check` signale les phrases à traduire.
+- [2026-12-22] Liens Cardmarket : 198 cartes pointaient vers une promo ou une autre extension (lien et prix faux). `npm run liens` contrôle, `npm run liens -- --corriger` puis `npm run prix` corrige. À lancer à chaque nouvelle extension (ajouter son numéro dans `tools/lier-cardmarket.mjs`). Les adresses « -V2- » ne sont plus utilisées : lien par numéro de produit.
 
 ## 9. Liens
 

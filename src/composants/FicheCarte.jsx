@@ -12,6 +12,7 @@ import { Langues } from './Langues.jsx';
 /** Texte de règles : [mot-clé], symboles :rb_…: (puissance, épuiser, énergie, runes). */
 function TexteRegles({ texte }) {
   if (!texte) return 'Pas de texte.';
+  texte = texte.replace(/([—:])\s*•/g, '$1\n•'); // choix : une ligne par option
   const morceaux = [], re = /\[([^\]]+)\]|:rb_might:|:rb_exhaust:|:rb_rune_rainbow:|:rb_energy_(\d+):|:rb_rune_(\w+):|:rb_\w+:/g;
   let i = 0, m, k = 0;
   while ((m = re.exec(texte))) {
@@ -81,7 +82,7 @@ export function FicheCarte() {
           <Langues />
           {langue === 'fr' && <button className="btn ter" onClick={() => majUi({ nomFr: { id: c.i } })}><Icone n="edit" />{c.valide ? 'Corriger le nom' : 'Valider le nom français'}</button>}
         </div>
-        <div className="tx"><TexteRegles texte={c.x} /></div>
+        <div className="tx"><TexteRegles texte={c.effet || c.x} /></div>
         <div>
           <h3>Cardmarket <small style={{ font: '400 var(--t-legende) var(--f-texte)', color: 'var(--texte-3)' }}>{DATE_PRIX}</small></h3>
           {prixL.length

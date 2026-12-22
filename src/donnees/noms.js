@@ -1,21 +1,26 @@
-// Noms français des cartes. Le nom anglais (c.n, c.s) reste la référence : clés, decks, Cardmarket.
+// Noms et effets français des cartes. Le nom anglais (c.n, c.s) reste la référence : clés, decks, Cardmarket.
 // Pour chaque carte, dans l'ordre : le nom que j'ai validé, celui validé par le plus de potes, la traduction
 // provisoire (public/noms-fr.json), l'anglais.
 //   c.nf, c.sf : nom et sous-titre français    c.valide : nom validé par quelqu'un du groupe
 //   c.nom, c.sous : nom et sous-titre dans la langue choisie
-import { cle, preparerRecherche } from './cartes.js';
+//   c.xf : effet français (public/textes-fr.json)    c.effet : effet dans la langue choisie
+import { cle, cleTexte, preparerRecherche } from './cartes.js';
 import { useStore, lire, ecrire } from './store.js';
 import { ecrireTexte } from './local.js';
 
-let traductions = { noms: {}, sous: {} };
+let traductions = { noms: {}, sous: {} }, textes = {};
 
-/** Charge les traductions ; sans elles, les cartes gardent leur nom anglais. */
-export async function chargerTraductions() {
+async function charger(fichier, defaut) {
   try {
-    const r = await fetch('/noms-fr.json');
-    if (!r.ok) throw new Error('noms-fr.json ' + r.status);
-    traductions = await r.json();
-  } catch (e) { console.error(e); }
+    const r = await fetch('/' + fichier);
+    if (!r.ok) throw new Error(fichier + ' ' + r.status);
+    return await r.json();
+  } catch (e) { console.error(e); return defaut; }
+}
+
+/** Charge les traductions ; sans elles, les cartes gardent leur nom et leur effet anglais. */
+export async function chargerTraductions() {
+  [traductions, textes] = await Promise.all([charger('noms-fr.json', traductions), charger('textes-fr.json', textes)]);
 }
 
 /** Noms saisis par un joueur, rangés par carte toutes versions confondues : { clé: { n, s } }. */
@@ -45,8 +50,8 @@ function nomsValides({ names, potes, parId }) {
 function nommer(c, valide, langue) {
   const nf = valide?.n || traductions.noms[c.n] || c.n;
   const sf = c.s ? valide?.s || traductions.sous[cle(c)] || traductions.sous[c.s] || c.s : '';
-  const fr = langue === 'fr';
-  return preparerRecherche({ ...c, nf, sf, valide: !!valide, nom: fr ? nf : c.n, sous: fr ? sf : c.s });
+  const xf = c.x && textes[cleTexte(c.x)], fr = langue === 'fr';
+  return preparerRecherche({ ...c, nf, sf, xf, valide: !!valide, nom: fr ? nf : c.n, sous: fr ? sf : c.s, effet: fr && xf || c.x });
 }
 
 let signature = '';
@@ -68,7 +73,7 @@ export function suivreNoms() {
   });
 }
 
-/** Langue des noms de cartes : 'fr' ou 'en'. */
+/** Langue des cartes (noms et effets) : 'fr' ou 'en'. */
 export function choisirLangue(langue) {
   ecrireTexte('rb-lang', langue);
   ecrire({ langue });

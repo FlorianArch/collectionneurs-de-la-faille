@@ -11,4 +11,4 @@ export const FIREBASE_CONFIG = {
 };
 
 // Version affichée et notes de patch (public/notes.json). Voir CLAUDE.md pour le versionnage.
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '0.6.0';
