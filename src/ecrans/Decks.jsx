@@ -14,15 +14,19 @@ import { Visuel } from '../composants/Visuel.jsx';
 import { Icone } from '../composants/Icone.jsx';
 import { Fenetre } from '../composants/Fenetre.jsx';
 
-/** Illustration d'une légende : splash du champion (Data Dragon), sinon le haut de la carte ; jamais déformée. */
+/**
+ * Illustration d'une légende : splash du champion (Data Dragon), sinon le haut de la carte ; jamais déformée.
+ * La carte n'est chargée que si le splash manque : sa planche de 100 visuels pèse 2 Mo et 57 Mo en mémoire.
+ */
 function Illustration({ legende }) {
   const [rate, setRate] = useState(false);
   if (!legende) return <div className="art" />;
   const ch = championDe(legende), k = ch ? cleChampion(ch) : '';
   return (
     <div className="art">
-      <Visuel carte={legende} as="i" immediat />
-      {k && !rate && <img src={illustration(k)} alt="" loading="lazy" onError={() => setRate(true)} />}
+      {k && !rate
+        ? <img src={illustration(k)} alt="" loading="lazy" decoding="async" onError={() => setRate(true)} />
+        : <Visuel carte={legende} as="i" />}
     </div>
   );
 }
